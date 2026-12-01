@@ -145,7 +145,8 @@ const config: Config = {
       additionalLanguages: ['bash', 'java', 'sql', 'toml', 'yaml'],
     },
     mermaid: {
-      theme: {light: 'neutral', dark: 'dark'},
+      // The palette of each mode is set in src/theme/Mermaid/palettes.ts.
+      theme: {light: 'base', dark: 'base'},
       options: {
         // The graphs were designed with the dagre layout, the default of
         // mermaid 11. Mermaid 12 changed the default and breaks their order.

@@ -1,0 +1,115 @@
+.container {
+  max-width: 100%;
+}
+
+.container > svg {
+  max-width: 100%;
+}
+
+.wrapper {
+  position: relative;
+  /* The sticky toolbar would overflow the end of the diagram by its height.
+     Unlike hidden, clip does not create a scroll container: sticky works. */
+  overflow: clip;
+}
+
+/* Sticks under the navbar so the toolbar stays reachable on diagrams taller
+   than the screen. The negative margin cancels its height: the diagram is
+   not pushed down. */
+.toolbarAnchor {
+  --toolbar-height: 2.5rem;
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 0.5rem);
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  height: var(--toolbar-height);
+  margin-bottom: calc(-1 * var(--toolbar-height));
+  padding: 0.25rem;
+  /* Only the buttons catch the clicks, not the empty part of the anchor. */
+  pointer-events: none;
+}
+
+/* Shown on hover and keyboard focus, like the copy button of code blocks. */
+.toolbar {
+  display: flex;
+  gap: 0.25rem;
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity var(--ifm-transition-fast);
+}
+
+.toolbarButton {
+  display: flex;
+  padding: 0.4rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--nh-page-background);
+  color: var(--ifm-font-color-base);
+}
+
+.toolbarButton:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.wrapper:hover .toolbar,
+.toolbar:focus-within,
+.wrapper:fullscreen .toolbar,
+.overlay .toolbar {
+  opacity: 1;
+}
+
+/* Touch screens have no hover. */
+@media (hover: none) {
+  .toolbar {
+    opacity: 1;
+  }
+}
+
+/* Fullscreen: the whole diagram is fitted to the screen, then it can be
+   zoomed and panned (see fullscreen.tsx). */
+.wrapper:fullscreen,
+.overlay {
+  display: flex;
+  background: var(--nh-page-background);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ifm-z-index-overlay);
+}
+
+.wrapper:fullscreen .toolbarAnchor,
+.overlay .toolbarAnchor {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.wrapper:fullscreen .container,
+.overlay .container {
+  flex: 1;
+  min-height: 0;
+  /* The margin is inside the clipped area: a zoomed diagram uses the whole
+     screen. */
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.wrapper:fullscreen .container > svg,
+.overlay .container > svg {
+  /* mermaid sets an inline max-width on the svg */
+  max-width: 100% !important;
+  width: 100%;
+  height: 100%;
+}
+
+@media print {
+  .toolbar {
+    display: none;
+  }
+}

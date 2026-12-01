@@ -19,5 +19,25 @@
   },
   "home.heading": {
     "message": "Manuels NumaHOP"
+  },
+  "mermaid.fullscreen.enter": {
+    "message": "Afficher le diagramme en plein écran",
+    "description": "Label of the button displaying a diagram in fullscreen"
+  },
+  "mermaid.fullscreen.exit": {
+    "message": "Quitter le plein écran",
+    "description": "Label of the button closing a fullscreen diagram"
+  },
+  "mermaid.zoom.out": {
+    "message": "Dézoomer (-)",
+    "description": "Label of the button zooming out of a diagram"
+  },
+  "mermaid.zoom.reset": {
+    "message": "Ajuster le diagramme à l’écran (0)",
+    "description": "Label of the button resetting the zoom of a diagram"
+  },
+  "mermaid.zoom.in": {
+    "message": "Zoomer (+)",
+    "description": "Label of the button zooming in a diagram"
   }
 }
