@@ -19,7 +19,7 @@ flowchart TB
       rep[Repository]
     end
     es[(Elastic Search)]
-    db[("MermaidDB")]
+    db[("MariaDB")]
     fs@{ shape: lin-cyl, label: "disk storage"}
   end
 
@@ -39,12 +39,18 @@ flowchart TB
 
 ```mermaid
 flowchart LR
+    classDef wishNode stroke:#982135, stroke-width: 3, stroke-dasharray: 9,5, stoke-dashoffset: 900, animation: dash 25s linear infinite;
+
     subgraph l[Legend]
-        direction LR
+        direction TB
         wio[Connection Wished]:::wishNode
         prot@{shape: das, label: "Protocol"}
         dc>DataCategory]
     end
+    style l fill:none,stroke:#D5D9DE,stroke-dasharray:4 4
+```
+```mermaid
+flowchart LR
     subgraph in[Inputs]
         koha[Koha]
         ho[Horizon]
@@ -65,13 +71,13 @@ flowchart LR
     subgraph out[Outputs]
         man@{shape: das, label: "Manual"}
         dsftp@{shape: das, label: "Dedicated SFTP"}
-        sftp[Basic SFTP]
-        s3[S3 API]
+        sftp@{shape: das, label: "Basic SFTP"}
+        s3@{shape: das, label: "S3 API"}
         ia[Internet Archive]
         omk[OmekaS]
         lg[Limgalery]
         c[Cantaloup]
-        s3[S3 Buckets]
+        s3b[S3 Buckets]
         cines[CINES]
         cs[Custom Server]
     end
@@ -93,7 +99,8 @@ flowchart LR
     nh === sftp
 
     nh === s3
-    s3 ==> ia
+    nh === man
+    s3 ==> ia & s3b
     sftp ==> c & lg & cs
     dsftp e2@==> c
     dsftp ==> omk & cines
