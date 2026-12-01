@@ -88,6 +88,11 @@ const config: Config = {
     colorMode: {
       respectPrefersColorScheme: true,
     },
+    docs: {
+      // Button at the bottom of the sidebar to hide it, for the wide pages
+      // (database tables, diagrams).
+      sidebar: {hideable: true},
+    },
     navbar: {
       title: 'NumaHOP',
       logo: {
