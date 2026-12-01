@@ -75,6 +75,47 @@
   color: var(--nh-yellow);
 }
 
+/* Search bar centered in the navbar. Below 1280px it would overlap the left
+   items (they end at 510px in french), so it stays on the right. Check this
+   width when adding navbar items. */
+@media (min-width: 1280px) {
+  .navbar__inner {
+    position: relative;
+  }
+
+  .theme-layout-navbar-right > :has(> .navbar__search) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Spacing meant for the right side, it would offset the center. */
+    padding: 0;
+  }
+
+  .theme-layout-navbar-right .navbar__search {
+    margin-left: 0;
+  }
+
+  /* Wider search bar when there is room: the left items end 494px after
+     the start of the navbar (french labels), keep 24px between them and the
+     centered search bar. cqi is the width of .navbar__inner. */
+  .navbar__inner {
+    container-type: inline-size;
+  }
+
+  .theme-layout-navbar-right .navbar__search-input {
+    width: clamp(12.5rem, calc(100cqi - 2 * (494px + 24px)), 25rem);
+  }
+
+  /* The search plugin aligns its results on the right of the search bar,
+     center them under it instead. */
+  .theme-layout-navbar-right .navbar__search [class*='dropdownMenu'] {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+  }
+}
+
 /* Keep the logo readable on dark backgrounds. */
 .nh-logo {
   background-color: var(--nh-white);
