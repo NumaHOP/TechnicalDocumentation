@@ -54,6 +54,15 @@
   border-spacing: 0;
 }
 
+/* Stripes on the shown rows only (the filter hides the rows). */
+.table tbody tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+.table tbody tr:nth-child(2n of :not([hidden])) {
+  background-color: var(--ifm-table-stripe-background);
+}
+
 .table th,
 .table td {
   padding: 0.5rem 0.75rem;
@@ -104,7 +113,7 @@ th[aria-sort] .sortIndicator {
   scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
 }
 
-tr:has(.anchor:target) {
+.table tbody tr:has(.anchor:target) {
   background: var(--ifm-color-primary-contrast-background);
 }
 
