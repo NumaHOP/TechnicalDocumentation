@@ -119,6 +119,11 @@ the browser), clicking the title of a table opens its page (`src/components/DbSc
 and `common.tsx`). Both rely on the ids of the mermaid 12 SVG: check them when
 upgrading mermaid.
 
+The insertion order (`order.mdx`) lists the parents before their children,
+level by level; the deletion order is the reverse one. A cycle of foreign keys
+is broken on the nullable foreign keys of the table the most others wait for,
+these foreign keys are listed on the page (`insertionOrder` in `data.ts`).
+
 ## Generated documentation.
 
 The API pages in `docs/code/api/` are generated:

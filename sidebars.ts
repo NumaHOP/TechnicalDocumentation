@@ -55,6 +55,7 @@ const sidebars: SidebarsConfig = {
             'database/schema/columns',
             'database/schema/foreign-keys',
             'database/schema/relationships',
+            'database/schema/order',
             {
               type: 'category',
               label: 'Tables',

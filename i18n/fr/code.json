@@ -294,5 +294,28 @@
   "dbSchema.diagram.highlight": {
     "message": "Mettre en évidence les relations au survol",
     "description": "Label of the toggle button of the database diagrams highlighting the relationships under the mouse"
+  },
+  "dbSchema.order.title": {
+    "message": "Ordre d'insertion"
+  },
+  "dbSchema.order.intro": {
+    "message": "L'ordre dans lequel insérer les lignes des tables, les parents avant leurs enfants, et les supprimer, les enfants d'abord. Les tables sont créées et supprimées dans le même ordre.",
+    "description": "Introduction of the page giving the insertion and deletion order of the database tables"
+  },
+  "dbSchema.order.deferred": {
+    "message": "Ces clés étrangères forment un cycle : insérez leurs lignes avec NULL dans ces colonnes et renseignez-les une fois les lignes référencées insérées. Remettez-les à NULL avant de supprimer les lignes.",
+    "description": "Explanation of the foreign keys of a cycle, listed below"
+  },
+  "dbSchema.order.selfReferencing": {
+    "message": "Ces {tables} se référencent elles-mêmes, une ligne est insérée après la ligne qu'elle référence : {list}.",
+    "description": "Explanation of the database tables referencing themselves, listed after"
+  },
+  "dbSchema.order.insertion": {
+    "message": "Ordre d'insertion",
+    "description": "Title of the list of the database tables in insertion order"
+  },
+  "dbSchema.order.deletion": {
+    "message": "Ordre de suppression",
+    "description": "Title of the list of the database tables in deletion order"
   }
 }
