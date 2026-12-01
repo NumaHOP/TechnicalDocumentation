@@ -36,12 +36,11 @@
   font-size: 0.9rem;
 }
 
-/* The table scrolls in both directions in its own box, one screen high at
-   most: its header stays visible and the wide tables (Infima tables are
-   blocks scrolling horizontally) don't widen the page. */
+/* The wide tables scroll horizontally in their own box (Infima tables are
+   blocks scrolling horizontally), they don't widen the page. The header
+   can't be sticky: the box would be its scroll container. */
 .scroller {
-  max-height: calc(100vh - var(--ifm-navbar-height) - 2rem);
-  overflow: auto;
+  overflow-x: auto;
   margin-bottom: var(--ifm-spacing-vertical);
   border: 1px solid var(--ifm-table-border-color);
 }
@@ -53,7 +52,6 @@
   border-style: hidden;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.9375rem;
 }
 
 .table th,
@@ -63,9 +61,6 @@
 }
 
 .table thead th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   background: var(--nh-page-background);
   border-bottom: 2px solid var(--ifm-table-border-color);
   vertical-align: bottom;
@@ -104,10 +99,9 @@ th[aria-sort] .sortIndicator {
   list-style: none;
 }
 
-/* Keep the targeted column visible under the navbar and the header of the
-   table. */
+/* Keep the targeted column visible under the navbar. */
 .anchor {
-  scroll-margin-top: calc(var(--ifm-navbar-height) + 3rem);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
 }
 
 tr:has(.anchor:target) {
