@@ -42,6 +42,18 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
+/* Larger body text in the pages (16px -> 18px). Headings are sized
+   in rem and keep their size, as do the navbar and the sidebar. */
+.markdown {
+  font-size: 1.125rem;
+}
+
+/* Code blocks keep the size they had with a 16px text, long commands would
+   overflow. */
+.markdown .theme-code-block {
+  font-size: 1rem;
+}
+
 .navbar {
   background-color: var(--nh-dark-red);
 }
