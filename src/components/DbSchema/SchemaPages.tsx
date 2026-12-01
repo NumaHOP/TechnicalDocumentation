@@ -1,6 +1,6 @@
 /**
- * Pages listing the whole schema: tables, columns, foreign keys and
- * relationships. Their text is translated with the UI strings (code.json).
+ * Pages listing the whole schema: tables, columns, foreign keys,
+ * relationships and insertion order. Their text is translated with the UI strings (code.json).
  */
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
@@ -19,7 +19,9 @@ import {
 import {
   childNames,
   foreignKeys,
+  insertionOrder,
   parentNames,
+  selfReferencing,
   tables,
   type Column,
   type Table,
@@ -52,6 +54,11 @@ function SchemaLinks(): ReactNode {
       <li>
         <Link to={useDocPath('database/schema/relationships')}>
           <Translate id="dbSchema.relationships.title">Relationships</Translate>
+        </Link>
+      </li>
+      <li>
+        <Link to={useDocPath('database/schema/order')}>
+          <Translate id="dbSchema.order.title">Insertion order</Translate>
         </Link>
       </li>
     </ul>
@@ -258,6 +265,97 @@ export function RelationshipsPage(): ReactNode {
           </li>
         ))}
       </ul>
+    </>
+  );
+}
+
+function TableList({tables: list}: {tables: Table[]}): ReactNode {
+  return (
+    <ol>
+      {list.map((table) => (
+        <li key={table.name}>
+          <TableLink table={table.name} />
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function OrderPage(): ReactNode {
+  const tablesCount = useTablesCount();
+  const {tables: order, deferred} = insertionOrder;
+  return (
+    <>
+      <p>
+        <Translate
+          id="dbSchema.order.intro"
+          description="Introduction of the page giving the insertion and deletion order of the database tables">
+          {'The order in which to insert the rows of the tables, the parents before their children, and to delete them, the children first. The tables are created and dropped in the same order.'}
+        </Translate>
+      </p>
+      <SchemaLinks />
+      {deferred.length > 0 && (
+        <>
+          <p>
+            <Translate
+              id="dbSchema.order.deferred"
+              description="Explanation of the foreign keys of a cycle, listed below">
+              {'These foreign keys form a cycle: insert their rows with NULL in these columns and set them once the referenced rows are inserted. Set them to NULL before deleting the rows.'}
+            </Translate>
+          </p>
+          <ul>
+            {deferred.flatMap((fk) =>
+              fk.columns.map((column, i) => (
+                <li key={`${fk.name}.${column}`}>
+                  <TableLink table={fk.table} column={column} />
+                  {' → '}
+                  <TableLink table={fk.referencedTable} column={fk.referencedColumns[i]} />
+                </li>
+              )),
+            )}
+          </ul>
+        </>
+      )}
+      {selfReferencing.length > 0 && (
+        <p>
+          <Translate
+            id="dbSchema.order.selfReferencing"
+            description="Explanation of the database tables referencing themselves, listed after"
+            values={{
+              tables: tablesCount(selfReferencing.length),
+              list: (
+                <>
+                  {selfReferencing.map((table, i) => (
+                    <React.Fragment key={table.name}>
+                      {i > 0 && ', '}
+                      <TableLink table={table.name} />
+                    </React.Fragment>
+                  ))}
+                </>
+              ),
+            }}>
+            {'These {tables} reference themselves, a row is inserted after the row it references: {list}.'}
+          </Translate>
+        </p>
+      )}
+      <div className={styles.orders}>
+        <section>
+          <Heading as="h2" id="insertion">
+            <Translate id="dbSchema.order.insertion" description="Title of the list of the database tables in insertion order">
+              Insertion order
+            </Translate>
+          </Heading>
+          <TableList tables={order} />
+        </section>
+        <section>
+          <Heading as="h2" id="deletion">
+            <Translate id="dbSchema.order.deletion" description="Title of the list of the database tables in deletion order">
+              Deletion order
+            </Translate>
+          </Heading>
+          <TableList tables={[...order].reverse()} />
+        </section>
+      </div>
     </>
   );
 }

@@ -194,3 +194,9 @@ tr:has(.anchor:target) {
   color: var(--ifm-color-emphasis-700);
   font-size: 0.9rem;
 }
+
+.orders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 0 2rem;
+}

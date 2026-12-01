@@ -80,6 +80,62 @@ export function isPrimaryKey(table: Table, column: string): boolean {
   );
 }
 
+function isNullable(fk: ForeignKey): boolean {
+  const table = getTable(fk.table);
+  return fk.columns.every(
+    (name) => table.columns.find((column) => column.name === name)?.nullable,
+  );
+}
+
+/** Tables referencing themselves: a parent row is inserted before its children. */
+export const selfReferencing: Table[] = tables.filter((table) =>
+  table.foreignKeys.some((fk) => fk.referencedTable === table.name),
+);
+
+/**
+ * Order in which to insert the rows of the tables (and to create them): the
+ * parents before their children, by levels sorted by name. The deletion
+ * order is the reverse one.
+ *
+ * A cycle of foreign keys is broken by inserting first the table which the
+ * most remaining tables wait for, with NULL in its foreign keys to the cycle:
+ * these deferred foreign keys are set once their parents are inserted.
+ */
+function computeInsertionOrder(): {tables: Table[]; deferred: ForeignKey[]} {
+  const order: Table[] = [];
+  const deferred: ForeignKey[] = [];
+  const inserted = new Set<string>();
+  const waiting = (table: Table) =>
+    table.foreignKeys.filter(
+      (fk) => fk.referencedTable !== table.name && !inserted.has(fk.referencedTable),
+    );
+  let left = tables;
+  while (left.length) {
+    let ready = left.filter((table) => !waiting(table).length);
+    if (!ready.length) {
+      // A cycle. A cycle of NOT NULL foreign keys can't be inserted anyway:
+      // break it like the others.
+      const nullable = left.filter((table) => waiting(table).every(isNullable));
+      const awaited = (table: Table) =>
+        left.filter((t) => waiting(t).some((fk) => fk.referencedTable === table.name))
+          .length;
+      const first = (nullable.length ? nullable : left).reduce((best, table) =>
+        awaited(table) > awaited(best) ? table : best,
+      );
+      deferred.push(...waiting(first));
+      ready = [first];
+    }
+    for (const table of ready) {
+      order.push(table);
+      inserted.add(table.name);
+    }
+    left = left.filter((table) => !inserted.has(table.name));
+  }
+  return {tables: order, deferred};
+}
+
+export const insertionOrder = computeInsertionOrder();
+
 /**
  * Tables at most `degree` foreign keys away from the table, itself included,
  * with their distance to it.
