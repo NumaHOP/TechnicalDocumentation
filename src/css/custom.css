@@ -16,6 +16,10 @@
   --nh-light-grey: #c8c9db;
   --nh-white: #fff;
 
+  /* Opaque page background (Infima's --ifm-background-color is transparent
+     in light mode). */
+  --nh-page-background: var(--nh-white);
+
   --ifm-color-primary: #982135;
   --ifm-color-primary-dark: #891e30;
   --ifm-color-primary-darker: #811c2d;
@@ -38,6 +42,7 @@
   --ifm-color-primary-lightest: #ff925d;
   --ifm-font-color-base: var(--nh-white);
   --ifm-background-color: var(--nh-dark-grey);
+  --nh-page-background: var(--nh-dark-grey);
   --ifm-background-surface-color: #2f2f2f;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }

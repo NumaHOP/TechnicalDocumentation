@@ -36,7 +36,7 @@ flowchart LR
         L3[\Manual mandatory/]:::manMand
         L4[\Manual optional/]:::manOpt
     end
-    style LG fill:none,stroke:#D5D9DE,stroke-dasharray:4 4,color:#6B7280
+    style LG fill:none,stroke:#D5D9DE,stroke-dasharray:4 4
 ```
 ```mermaid
 flowchart TB
@@ -80,10 +80,10 @@ flowchart TB
     end
     _end[" End of the workflow "]:::terminal
 
-    style PN fill:none,stroke:#D5D9DE,stroke-dasharray:4 4,color:#6B7280
-    style NUM fill:none,stroke:#D5D9DE,stroke-dasharray:4 4,color:#6B7280
-    style DIFF fill:none,stroke:#D5D9DE,stroke-dasharray:4 4,color:#6B7280
-    style HWF fill:none,stroke:#D5D9DE,stroke-dasharray:4 4,color:#6B7280
+    style PN fill:none,stroke:#D5D9DE,stroke-dasharray:4 4
+    style NUM fill:none,stroke:#D5D9DE,stroke-dasharray:4 4
+    style DIFF fill:none,stroke:#D5D9DE,stroke-dasharray:4 4
+    style HWF fill:none,stroke:#D5D9DE,stroke-dasharray:4 4
 
     import --> start
 
