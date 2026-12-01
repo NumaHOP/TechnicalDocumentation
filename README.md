@@ -119,6 +119,12 @@ declares the version for mermaid 11 as peer dependency, the `overrides` of
 `package.json` accepts the one for mermaid 12: remove it once Docusaurus
 declares `^1.0.0`.
 
+The filters of the tables keep the rows having every word in one of their
+cells. Unless a column is sorted, the rows are ranked: first the matches in the
+columns of highest `weight` (column name, then table name), then the whole
+names, the starts of words (separated by `_` or `.`) and the other matches
+(`FilterableTable.tsx`).
+
 Hovering a relationship (line or label) or a table highlights it and dims the
 others (a toolbar button of the diagrams disables it, the choice is stored in
 the browser), clicking the title of a table opens its page (`src/components/DbSchema/highlight.ts`

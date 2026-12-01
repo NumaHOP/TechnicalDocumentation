@@ -60,6 +60,7 @@ function columnsColumns(table: Table): TableColumn<Column>[] {
       id: 'name',
       label: labels.column(),
       text: (column) => column.name,
+      weight: 1,
       render: (column) => <ColumnName column={column.name} />,
     },
     {id: 'type', label: labels.type(), text: (c) => c.type, render: (c) => <Code>{c.type}</Code>},

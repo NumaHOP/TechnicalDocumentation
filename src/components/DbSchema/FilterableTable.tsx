@@ -5,6 +5,10 @@
  * The filter hides the rows instead of removing them: the large tables (1371
  * columns, each with links) would be mounted again when the filter is
  * cleared. It is applied in a deferred render, the field stays responsive.
+ *
+ * The filtered rows are ranked, unless the table is sorted by a column: first
+ * the rows matching in the columns of highest weight, then the best matches
+ * (the whole text, the start of a word, inside a word).
  */
 import React, {
   memo,
@@ -27,9 +31,26 @@ export type TableColumn<T> = {
   /** Content of the cell, the text by default. */
   render?: (row: T) => ReactNode;
   numeric?: boolean;
+  /** Priority of the matches in this column, in the ranking of the rows. */
+  weight?: number;
 };
 
 type Sort = {column: string; descending: boolean} | null;
+
+/**
+ * Quality of the match of a term in a text: 3 the whole text, 2 the start of
+ * a word (words of the names are separated by _ or .), 1 inside a word, 0 no
+ * match.
+ */
+function matchQuality(text: string, term: string): number {
+  if (text === term) return 3;
+  let index = text.indexOf(term);
+  if (index < 0) return 0;
+  for (; index >= 0; index = text.indexOf(term, index + 1)) {
+    if (index === 0 || ' _.'.includes(text[index - 1])) return 2;
+  }
+  return 1;
+}
 
 type RowProps = {row: unknown; columns: TableColumn<unknown>[]};
 
@@ -83,15 +104,34 @@ export default function FilterableTable<T>({
     return [...rows].sort((a, b) => (sort.descending ? compare(b, a) : compare(a, b)));
   }, [rows, columns, sort]);
 
-  // Rows having every term of the filter in one of their cells.
-  const shown = useMemo(() => {
+  // Score of the rows having every term of the filter in one of their cells:
+  // for each term, its best match, the weight of the column first.
+  const scores = useMemo(() => {
     const terms = deferredQuery.toLowerCase().split(/\s+/).filter(Boolean);
-    return new Set(
-      rows.filter((row) =>
-        terms.every((term) => texts.get(row)!.some((text) => text.includes(term))),
-      ),
-    );
-  }, [rows, texts, deferredQuery]);
+    const result = new Map<T, number>();
+    for (const row of rows) {
+      let score = 0;
+      for (const term of terms) {
+        let best = 0;
+        texts.get(row)!.forEach((text, i) => {
+          const quality = matchQuality(text, term);
+          if (quality) best = Math.max(best, (columns[i].weight ?? 0) * 4 + quality);
+        });
+        if (!best) break;
+        score += best;
+      }
+      if (score || !terms.length) result.set(row, score);
+    }
+    return result;
+  }, [rows, columns, texts, deferredQuery]);
+
+  // The shown rows ranked (stable sort), then the hidden ones.
+  const ordered = useMemo(() => {
+    if (sort || !deferredQuery.trim()) return sorted;
+    const shown = sorted.filter((row) => scores.has(row));
+    shown.sort((a, b) => scores.get(b)! - scores.get(a)!);
+    return [...shown, ...sorted.filter((row) => !scores.has(row))];
+  }, [sorted, scores, sort, deferredQuery]);
 
   const toggleSort = (id: string) =>
     setSort((current) =>
@@ -125,7 +165,7 @@ export default function FilterableTable<T>({
           />
           <span className={styles.filterCount} aria-live="polite">
             {selectMessage(
-              shown.size,
+              scores.size,
               translate(
                 {
                   id: 'dbSchema.filter.count',
@@ -133,7 +173,7 @@ export default function FilterableTable<T>({
                   description:
                     'Number of rows displayed by a filtered table of the database schema, plural forms (of the displayed rows) separated by |',
                 },
-                {shown: shown.size, total: rows.length},
+                {shown: scores.size, total: rows.length},
               ),
             )}
           </span>
@@ -171,15 +211,15 @@ export default function FilterableTable<T>({
             </tr>
           </thead>
           <tbody>
-            {sorted.map((row) => (
+            {ordered.map((row) => (
               <Row
                 key={rowKey(row)}
                 row={row}
                 columns={columns as TableColumn<unknown>[]}
-                hidden={!shown.has(row)}
+                hidden={!scores.has(row)}
               />
             ))}
-            {!shown.size && (
+            {!scores.size && (
               <tr>
                 <td colSpan={columns.length} className={styles.empty}>
                   <Translate

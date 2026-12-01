@@ -75,6 +75,7 @@ export function SchemaPage(): ReactNode {
       id: 'name',
       label: labels.table(),
       text: (table) => table.name,
+      weight: 1,
       render: (table) => <TableLink table={table.name} />,
     },
     {
@@ -155,12 +156,16 @@ function ColumnsSearch(): ReactNode {
       id: 'table',
       label: labels.table(),
       text: (row) => row.table.name,
+      // The column names first: searching a column finds it before the
+      // columns of the tables with this word in their name.
+      weight: 1,
       render: (row) => <TableLink table={row.table.name} />,
     },
     {
       id: 'column',
       label: labels.column(),
       text: (row) => row.column.name,
+      weight: 2,
       render: (row) => (
         <TableLink table={row.table.name} column={row.column.name}>
           {row.column.name}
@@ -208,7 +213,7 @@ function ColumnsSearch(): ReactNode {
           id="dbSchema.columns.intro"
           description="Introduction of the page listing the columns of every database table"
           values={{count: rows.length}}>
-          {'The {count} columns of the tables. Filter them by name, type or table, several words narrow the search.'}
+          {'The {count} columns of the tables. Filter them by name, type or table, several words narrow the search. The columns whose name matches come first, then the columns of the tables whose name matches.'}
         </Translate>
       </p>
       <FilterableTable

@@ -29,6 +29,7 @@ export function foreignKeyColumns(): TableColumn<ForeignKey>[] {
         description: 'Header of the column holding a foreign key',
       }),
       text: (fk) => fk.columns.map((c) => `${fk.table}.${c}`).join(' '),
+      weight: 2,
       render: (fk) => (
         <CellList>
           {fk.columns.map((c) => <TableLink key={c} table={fk.table} column={c} />)}
@@ -43,6 +44,7 @@ export function foreignKeyColumns(): TableColumn<ForeignKey>[] {
         description: 'Header of the column referenced by a foreign key',
       }),
       text: (fk) => fk.referencedColumns.map((c) => `${fk.referencedTable}.${c}`).join(' '),
+      weight: 1,
       render: (fk) => (
         <CellList>
           {fk.referencedColumns.map((c) => (

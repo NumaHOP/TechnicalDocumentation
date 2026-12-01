@@ -81,7 +81,7 @@
     "description": "Search plugin (@easyops-cn/docusaurus-search-local)"
   },
   "dbSchema.columns.intro": {
-    "message": "Les {count} colonnes des tables. Filtrez-les par nom, type ou table ; plusieurs mots affinent la recherche.",
+    "message": "Les {count} colonnes des tables. Filtrez-les par nom, type ou table ; plusieurs mots affinent la recherche. Les colonnes dont le nom correspond viennent en premier, puis les colonnes des tables dont le nom correspond.",
     "description": "Introduction of the page listing the columns of every database table"
   },
   "dbSchema.columns.title": {
