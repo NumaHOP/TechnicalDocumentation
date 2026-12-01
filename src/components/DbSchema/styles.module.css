@@ -1,0 +1,196 @@
+.code {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.9em;
+}
+
+.filterableTable {
+  margin-bottom: var(--ifm-leading);
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.filter {
+  flex: 0 1 22rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.filter:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -1px;
+}
+
+.filterCount {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+}
+
+/* The table scrolls in both directions in its own box, one screen high at
+   most: its header stays visible and the wide tables (Infima tables are
+   blocks scrolling horizontally) don't widen the page. */
+.scroller {
+  max-height: calc(100vh - var(--ifm-navbar-height) - 2rem);
+  overflow: auto;
+  margin-bottom: var(--ifm-spacing-vertical);
+  border: 1px solid var(--ifm-table-border-color);
+}
+
+.table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-style: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+}
+
+.table th,
+.table td {
+  padding: 0.5rem 0.75rem;
+  border-width: 0 1px 1px 0;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--nh-page-background);
+  border-bottom: 2px solid var(--ifm-table-border-color);
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.sortButton {
+  font-weight: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.sortIndicator {
+  margin-left: 0.3em;
+  color: var(--ifm-color-emphasis-500);
+  font-size: 0.8em;
+}
+
+th[aria-sort] .sortIndicator {
+  color: var(--ifm-color-primary);
+}
+
+.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  text-align: center;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.cellList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Keep the targeted column visible under the navbar and the header of the
+   table. */
+.anchor {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 3rem);
+}
+
+tr:has(.anchor:target) {
+  background: var(--ifm-color-primary-contrast-background);
+}
+
+.properties {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.properties dt {
+  font-weight: var(--ifm-font-weight-semibold);
+}
+
+.properties dd {
+  margin: 0;
+}
+
+.schemaLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.orphans {
+  columns: 16rem;
+}
+
+.degrees {
+  margin-bottom: 1rem;
+}
+
+.diagram {
+  margin: 0 0 var(--ifm-leading);
+}
+
+/* The title of a table opens its page, a table without columns is only a
+   title (see SchemaDiagram). */
+.diagramClickable :global(g.node[id*='-entity-'] .label.name),
+.diagramClickable :global(g.node[id*='-entity-'] .outer-path),
+.diagramClickable :global(g.node[id*='-entity-']:not(:has(.outer-path))) {
+  cursor: pointer;
+}
+
+/* Highlight of the relationships on hover (see highlight.ts). The styles of
+   mermaid are set with the id of the svg, hence the !important. */
+.diagramClickable :global(.nh-edge-hit-area) {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12px;
+  pointer-events: stroke;
+}
+
+.diagramClickable :global(.relationshipLine),
+.diagramClickable :global(g.edgeLabel),
+.diagramClickable :global(g.node) {
+  transition: opacity 0.15s;
+}
+
+.diagramClickable :global(.nh-has-highlight .relationshipLine:not(.nh-highlighted)),
+.diagramClickable :global(.nh-has-highlight g.edgeLabel:not(.nh-highlighted)) {
+  opacity: 0.15;
+}
+
+.diagramClickable :global(.nh-has-highlight g.node:not(.nh-highlighted)) {
+  opacity: 0.45;
+}
+
+.diagramClickable :global(.relationshipLine.nh-highlighted) {
+  stroke: var(--ifm-color-primary) !important;
+  stroke-width: 3px !important;
+}
+
+/* Not in bold: mermaid sizes the labels for their font weight. */
+.diagramClickable :global(g.edgeLabel.nh-highlighted) * {
+  color: var(--ifm-color-primary) !important;
+}
+
+.legend {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+}

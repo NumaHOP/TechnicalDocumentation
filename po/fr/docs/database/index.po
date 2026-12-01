@@ -16,3 +16,7 @@ msgstr "NumaHOP utilise MariaDB par défaut. Une autre base de données pourrait
 #: docs/database/index.md:block 3 (paragraph)
 msgid "The documentation for MariaDB is available [here](https://mariadb.com/docs/)."
 msgstr "La documentation pour MariaDB est disponible [ici](https://mariadb.com/docs/)."
+
+#: docs/database/index.md:block 4 (paragraph)
+msgid "The [database schema](schema/index.mdx) describes its tables, their columns, indexes and foreign keys."
+msgstr "Le [schéma de la base de données](schema/index.mdx) décrit ses tables, leurs colonnes, index et clés étrangères."

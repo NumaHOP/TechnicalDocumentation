@@ -1,0 +1,12 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. front matter: title
+#: docs/database/schema/index.mdx:2
+msgctxt "front-matter"
+msgid "Database schema"
+msgstr "Schéma de la base de données"

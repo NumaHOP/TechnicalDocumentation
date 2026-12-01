@@ -10,6 +10,9 @@ PO files and the translated pages are generated before the Docusaurus build.
 Page text is handled by mdpo. Front matter titles and mermaid labels, which
 mdpo doesn't understand, are added to the same PO files with the msgctxt
 "front-matter" and "mermaid".
+
+Only the front matter of the MDX pages is translated: their body displays
+components, whose text is translated with the UI strings (code.json).
 """
 
 import contextlib
@@ -76,8 +79,9 @@ def translate_front_matter(front_matter: str, translations: dict) -> str:
 def source_pages():
     """Yield (section, path relative to the section) of every page."""
     for section in SECTIONS:
-        for page in sorted((ROOT / section).rglob('*.md')):
-            yield section, page.relative_to(ROOT / section)
+        for page in sorted((ROOT / section).rglob('*.md*')):
+            if page.suffix in ('.md', '.mdx'):
+                yield section, page.relative_to(ROOT / section)
 
 
 def is_skipped(markdown: str) -> bool:
@@ -93,6 +97,8 @@ def build_template(section: str, page: Path) -> polib.POFile:
     source = f'{section}/{page.as_posix()}'
     front_matter, body = split_front_matter((ROOT / source).read_text())
     offset = front_matter.count('\n')
+    if page.suffix == '.mdx':
+        body = ''
 
     # md2po names the locations after the path it is given: parse a copy of
     # the body (without front matter) stored under the same relative path.
@@ -131,6 +137,8 @@ def extract(lang: str):
             continue
         template = build_template(section, page)
         template.wrapwidth = 0
+        if not template:
+            continue  # MDX page without title
         target = po_path(lang, section, page)
         expected.add(target)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -165,9 +173,11 @@ def load_translations(path: Path) -> dict:
     }
 
 
-def translate_page(markdown: str, translations: dict) -> str:
+def translate_page(markdown: str, translations: dict, mdx: bool) -> str:
     front_matter, body = split_front_matter(markdown)
     front_matter = translate_front_matter(front_matter, translations)
+    if mdx:
+        return front_matter + body
     body = mermaid_labels.translate(body, {
         msgid: msgstr for (ctxt, msgid), msgstr in translations.items()
         if ctxt == CTXT_MERMAID
@@ -207,7 +217,8 @@ def generate(lang: str):
         # Untranslated pages are copied too: links from translated pages
         # to them must resolve inside the locale.
         target.write_text(
-            translate_page(markdown, translations) if translations else markdown,
+            translate_page(markdown, translations, page.suffix == '.mdx')
+            if translations else markdown,
         )
 
 

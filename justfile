@@ -3,12 +3,12 @@ install:
 	npm ci
 
 alias b := build
-build: (generate-translations "fr")
+build: generate-schema (generate-translations "fr")
 	npm run build
 
 # Serve the site with live reload (one locale at a time, default: en).
 alias s := serve
-serve locale="en":
+serve locale="en": generate-schema
 	if [ "{{locale}}" != "en" ]; then python3 build_scripts/i18n generate {{locale}}; fi
 	npm run start -- --locale {{locale}}
 
@@ -26,6 +26,11 @@ extract-translations locale="fr":
 alias gt := generate-translations
 generate-translations locale="fr":
 	python3 build_scripts/i18n generate {{locale}}
+
+# Write the database schema pages from schema/*.xml (python3 only).
+alias gs := generate-schema
+generate-schema:
+	python3 build_scripts/db_schema
 
 # Extract the translatable UI strings (navbar, sidebar, pages) for a locale.
 alias wt := write-translations
