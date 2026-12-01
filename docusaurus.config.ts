@@ -146,6 +146,11 @@ const config: Config = {
     },
     mermaid: {
       theme: {light: 'neutral', dark: 'dark'},
+      options: {
+        // The graphs were designed with the dagre layout, the default of
+        // mermaid 11. Mermaid 12 changed the default and breaks their order.
+        layout: 'dagre',
+      },
     },
   } satisfies Preset.ThemeConfig,
 };
