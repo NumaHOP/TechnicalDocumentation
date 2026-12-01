@@ -18,7 +18,10 @@ The user documentation is no longer maintained here.
 | `sidebars.ts`              | Sidebar of the developer manual.                                |
 | `sidebars-release-notes.ts`| Sidebar of the release notes, add new releases here.            |
 | `build_scripts/i18n/`      | PO extraction and translated pages generation (mdpo).           |
-| `developper_manual/`       | API scraper and database schema tooling (not migrated yet).     |
+| `schema/`                  | MariaDB XML dumps the database schema pages are generated from. |
+| `build_scripts/db_schema/` | Database schema pages generation.                               |
+| `src/components/DbSchema/` | Components displaying the database schema.                      |
+| `developper_manual/`       | API scraper and old schemaspy tooling (not migrated).           |
 
 ## Dependencies
 
@@ -40,7 +43,7 @@ newer python it is compiled from source and needs the md4c library.
 
 Most dependencies are optional depending on the task at hand.
 
-For updating the database schemaspy (not published by the site for now):
+For updating the old database schemaspy (replaced by the schema pages):
 - A running NumaHOP instance.
 - mariadb-j-connector jarfile (provided in `vendor`)
 - OpenJdk17
@@ -76,6 +79,45 @@ just serve fr   # french
 Graphs are written in [mermaid](https://mermaid.js.org/) directly inside the
 markdown pages using a ` ```mermaid ` code block. They are rendered by
 `@docusaurus/theme-mermaid`, no compilation step is needed.
+
+## Database schema.
+
+The pages of `docs/database/schema/` document the tables, columns, indexes and
+foreign keys of the database. They are generated from two MariaDB XML dumps of
+a database created by the Liquibase changelogs of a NumaHOP release (26.09 for
+now):
+
+| File                      | Command                                                     |
+|---------------------------|-------------------------------------------------------------|
+| `schema/schema.xml`       | `mariadb-dump --xml --no-data numahop`                      |
+| `schema/foreign_keys.xml` | `mariadb --xml numahop < build_scripts/db_schema/foreign_keys.sql` |
+
+`mariadb-dump --xml` doesn't export the foreign keys, hence the second file.
+
+`just generate-schema` (run by `just build` and `just serve`) writes
+`docs/database/schema/_schema.json` and a page per table in
+`docs/database/schema/tables/`. These files are not versioned. The overview
+pages (`index.mdx`, `columns.mdx`...) are versioned: their front matter is
+translated in the PO files, their content is displayed by the components of
+`src/components/DbSchema/`.
+
+Only the data and the diagrams are not translated: the interface of the pages
+is translated with the UI strings (`i18n/fr/code.json`, keys `dbSchema.*`), so
+the table and column names never appear in the PO files. The relationships
+diagrams are mermaid entity relationship diagrams built from the data in the
+browser (1 and 2 degrees for each table, and one for the whole database).
+The diagrams of a table only display the foreign keys leading away from it,
+with the ELK layout (`@mermaid-js/layout-elk`, loaded by
+`@docusaurus/theme-mermaid` when installed). `@docusaurus/theme-mermaid` 3.10
+declares the version for mermaid 11 as peer dependency, the `overrides` of
+`package.json` accepts the one for mermaid 12: remove it once Docusaurus
+declares `^1.0.0`.
+
+Hovering a relationship (line or label) or a table highlights it and dims the
+others (a toolbar button of the diagrams disables it, the choice is stored in
+the browser), clicking the title of a table opens its page (`src/components/DbSchema/highlight.ts`
+and `common.tsx`). Both rely on the ids of the mermaid 12 SVG: check them when
+upgrading mermaid.
 
 ## Generated documentation.
 
@@ -132,7 +174,8 @@ are not versioned: do not edit them.
 | `mermaid`       | Labels of the mermaid flowcharts: nodes, subgraphs and edges.       |
 
 Code blocks and HTML blocks are not translated. Pages starting with
-`<!-- i18n:skip -->` (the generated API pages) are copied as is.
+`<!-- i18n:skip -->` (the generated API pages) are copied as is. Only the front
+matter of the MDX pages is translated, their body is copied as is.
 
 Mermaid labels are found by `build_scripts/i18n/mermaid_labels.py`, which only
 supports flowcharts. Write the labels of a diagram in english; a translated

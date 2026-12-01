@@ -79,5 +79,220 @@
   "theme.SearchPage.searchContext.everywhere": {
     "message": "Partout",
     "description": "Search plugin (@easyops-cn/docusaurus-search-local)"
+  },
+  "dbSchema.columns.intro": {
+    "message": "Les {count} colonnes des tables. Filtrez-les par nom, type ou table ; plusieurs mots affinent la recherche.",
+    "description": "Introduction of the page listing the columns of every database table"
+  },
+  "dbSchema.columns.title": {
+    "message": "Colonnes"
+  },
+  "dbSchema.diagram.legend": {
+    "message": "Notation « pattes de corbeau » : une ligne en pointillés est une clé étrangère hors de la clé primaire de la table enfant. Cliquez sur le titre d'une table pour ouvrir sa page.",
+    "description": "Legend of the entity relationship diagrams of the database schema"
+  },
+  "dbSchema.filter.count": {
+    "message": "{shown} ligne sur {total}|{shown} lignes sur {total}",
+    "description": "Number of rows displayed by a filtered table of the database schema, plural forms (of the displayed rows) separated by |"
+  },
+  "dbSchema.filter.empty": {
+    "message": "Aucune ligne ne correspond au filtre.",
+    "description": "Displayed when no row of a table of the database schema matches the filter"
+  },
+  "dbSchema.filter.label": {
+    "message": "Filtrer les lignes du tableau",
+    "description": "Label of the field filtering a table of the database schema"
+  },
+  "dbSchema.filter.placeholder": {
+    "message": "Filtrer les lignes",
+    "description": "Placeholder of the field filtering a table of the database schema"
+  },
+  "dbSchema.foreignKeys.intro": {
+    "message": "Les {count} clés étrangères de la base de données. La colonne enfant référence une ligne de la table parente.",
+    "description": "Introduction of the page listing the foreign keys of the database"
+  },
+  "dbSchema.foreignKeys.title": {
+    "message": "Clés étrangères"
+  },
+  "dbSchema.label.childColumn": {
+    "message": "Colonne enfant",
+    "description": "Header of the column holding a foreign key"
+  },
+  "dbSchema.label.children": {
+    "message": "Enfants",
+    "description": "Header of the tables or columns referencing a table with foreign keys"
+  },
+  "dbSchema.label.column": {
+    "message": "Colonne",
+    "description": "Header of a table column listing database columns"
+  },
+  "dbSchema.label.columns": {
+    "message": "Colonnes",
+    "description": "Header of the columns of a database index"
+  },
+  "dbSchema.label.comment": {
+    "message": "Commentaire",
+    "description": "Header of the comment of a database table or column"
+  },
+  "dbSchema.label.constraint": {
+    "message": "Contrainte",
+    "description": "Header of the name of a foreign key constraint"
+  },
+  "dbSchema.label.default": {
+    "message": "Défaut",
+    "description": "Header of the default value of a database column"
+  },
+  "dbSchema.label.extra": {
+    "message": "Extra",
+    "description": "Header of the extra information of a database column (auto_increment...)"
+  },
+  "dbSchema.label.index": {
+    "message": "Index",
+    "description": "Header of the name of a database index"
+  },
+  "dbSchema.label.key": {
+    "message": "Clé",
+    "description": "Header of the keys (PK, FK, UK) of a database column"
+  },
+  "dbSchema.label.nullable": {
+    "message": "Nullable",
+    "description": "Header telling if a database column accepts NULL"
+  },
+  "dbSchema.label.onDelete": {
+    "message": "À la suppression",
+    "description": "Header of the action of a foreign key when the parent row is deleted"
+  },
+  "dbSchema.label.onUpdate": {
+    "message": "À la mise à jour",
+    "description": "Header of the action of a foreign key when the parent row is updated"
+  },
+  "dbSchema.label.parentColumn": {
+    "message": "Colonne parente",
+    "description": "Header of the column referenced by a foreign key"
+  },
+  "dbSchema.label.parents": {
+    "message": "Parents",
+    "description": "Header of the tables or columns referenced by foreign keys"
+  },
+  "dbSchema.label.references": {
+    "message": "Référence",
+    "description": "Header of the column referenced by a foreign key column"
+  },
+  "dbSchema.label.table": {
+    "message": "Table",
+    "description": "Header of a table column listing database tables"
+  },
+  "dbSchema.label.type": {
+    "message": "Type",
+    "description": "Header of the type of a database column"
+  },
+  "dbSchema.label.unique": {
+    "message": "Unique",
+    "description": "Header telling if a database index is unique"
+  },
+  "dbSchema.no": {
+    "message": "non",
+    "description": "No in a table of the database schema"
+  },
+  "dbSchema.relationships.intro": {
+    "message": "Les clés étrangères entre les {tables} ayant des relations. Affichez le diagramme en plein écran pour zoomer.",
+    "description": "Introduction of the diagram of every database table"
+  },
+  "dbSchema.relationships.orphans": {
+    "message": "Tables sans relation",
+    "description": "Title of the list of the database tables without foreign keys"
+  },
+  "dbSchema.relationships.orphans.intro": {
+    "message": "Ces {tables} n'ont aucune clé étrangère et aucune autre table ne les référence.",
+    "description": "Introduction of the list of the database tables without foreign keys"
+  },
+  "dbSchema.relationships.title": {
+    "message": "Relations"
+  },
+  "dbSchema.sort": {
+    "message": "Trier selon cette colonne",
+    "description": "Title of the headers of the tables of the database schema"
+  },
+  "dbSchema.table.collation": {
+    "message": "Collation",
+    "description": "Collation of a database table"
+  },
+  "dbSchema.table.columns": {
+    "message": "Colonnes",
+    "description": "Title of the columns of a database table"
+  },
+  "dbSchema.table.degree1": {
+    "message": "Relations directes",
+    "description": "Button displaying the tables directly linked to a database table"
+  },
+  "dbSchema.table.degree2": {
+    "message": "Jusqu'à deux degrés",
+    "description": "Button displaying the tables at most two foreign keys away from a database table"
+  },
+  "dbSchema.table.engine": {
+    "message": "Moteur",
+    "description": "Storage engine of a database table"
+  },
+  "dbSchema.table.indexes": {
+    "message": "Index",
+    "description": "Title of the indexes of a database table"
+  },
+  "dbSchema.table.noIndex": {
+    "message": "Cette table n'a aucun index.",
+    "description": "Displayed on the page of a database table without index"
+  },
+  "dbSchema.table.noRelationship": {
+    "message": "Cette table n'a aucune clé étrangère et aucune autre table ne la référence.",
+    "description": "Displayed on the page of a database table without foreign keys"
+  },
+  "dbSchema.table.relationships": {
+    "message": "Relations",
+    "description": "Title of the relationships diagram of a database table"
+  },
+  "dbSchema.tables.intro": {
+    "message": "La base de données de NumaHOP compte {tables}, {columns} colonnes et {foreignKeys} clés étrangères. Ce schéma est généré à partir de la base créée par les {migrations}.",
+    "description": "Introduction of the database schema"
+  },
+  "dbSchema.tables.intro.migrations": {
+    "message": "migrations Liquibase"
+  },
+  "dbSchema.tables.title": {
+    "message": "Tables"
+  },
+  "dbSchema.tablesCount": {
+    "message": "{count} table|{count} tables",
+    "description": "Number of database tables, plural forms separated by |"
+  },
+  "dbSchema.yes": {
+    "message": "oui",
+    "description": "Yes in a table of the database schema"
+  },
+  "dbSchema.table.diagramNote": {
+    "message": "Seules les clés étrangères qui s'éloignent de cette table sont affichées : celles entre deux tables à la même distance de celle-ci sont masquées.",
+    "description": "Note of the relationships diagram of a database table"
+  },
+  "dbSchema.table.foreignKeys": {
+    "message": "Clés étrangères",
+    "description": "Title of the foreign keys of a database table, in both directions"
+  },
+  "dbSchema.table.references": {
+    "message": "Références",
+    "description": "Title of the foreign keys of a database table to other tables"
+  },
+  "dbSchema.table.referencedBy": {
+    "message": "Référencée par",
+    "description": "Title of the foreign keys of other tables to a database table"
+  },
+  "dbSchema.table.noReference": {
+    "message": "Cette table ne référence aucune table.",
+    "description": "Displayed on the page of a database table without foreign key"
+  },
+  "dbSchema.table.noReferencedBy": {
+    "message": "Aucune table ne référence cette table.",
+    "description": "Displayed on the page of a database table no foreign key references"
+  },
+  "dbSchema.diagram.highlight": {
+    "message": "Mettre en évidence les relations au survol",
+    "description": "Label of the toggle button of the database diagrams highlighting the relationships under the mouse"
   }
 }

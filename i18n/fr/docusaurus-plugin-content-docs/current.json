@@ -82,5 +82,13 @@
   "sidebar.developer.doc.User Manuals": {
     "message": "Manuels Utilisateurs",
     "description": "The label for the doc item 'User Manuals' in sidebar 'developer', linking to the doc appendix/old_manuals"
+  },
+  "sidebar.developer.category.Schema": {
+    "message": "Schéma",
+    "description": "The label for category 'Schema' in sidebar 'developer'"
+  },
+  "sidebar.developer.category.Tables": {
+    "message": "Tables",
+    "description": "The label for category 'Tables' in sidebar 'developer'"
   }
 }

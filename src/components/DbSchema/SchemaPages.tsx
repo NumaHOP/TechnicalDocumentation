@@ -1,0 +1,263 @@
+/**
+ * Pages listing the whole schema: tables, columns, foreign keys and
+ * relationships. Their text is translated with the UI strings (code.json).
+ */
+import React, {type ReactNode} from 'react';
+import Link from '@docusaurus/Link';
+import Translate, {translate} from '@docusaurus/Translate';
+import Heading from '@theme/Heading';
+
+import {
+  Code,
+  labels,
+  SchemaDiagram,
+  TableLink,
+  useDocPath,
+  useTablesCount,
+  yesNo,
+} from './common';
+import {
+  childNames,
+  foreignKeys,
+  parentNames,
+  tables,
+  type Column,
+  type Table,
+} from './data';
+import {erDiagram, keyMarkers} from './diagram';
+import FilterableTable, {type TableColumn} from './FilterableTable';
+import {foreignKeyColumns} from './foreignKeyColumns';
+import styles from './styles.module.css';
+
+const columnCount = tables.reduce((sum, table) => sum + table.columns.length, 0);
+
+function SchemaLinks(): ReactNode {
+  return (
+    <ul className={styles.schemaLinks}>
+      <li>
+        <Link to={useDocPath('database/schema/index')}>
+          <Translate id="dbSchema.tables.title">Tables</Translate>
+        </Link>
+      </li>
+      <li>
+        <Link to={useDocPath('database/schema/columns')}>
+          <Translate id="dbSchema.columns.title">Columns</Translate>
+        </Link>
+      </li>
+      <li>
+        <Link to={useDocPath('database/schema/foreign-keys')}>
+          <Translate id="dbSchema.foreignKeys.title">Foreign keys</Translate>
+        </Link>
+      </li>
+      <li>
+        <Link to={useDocPath('database/schema/relationships')}>
+          <Translate id="dbSchema.relationships.title">Relationships</Translate>
+        </Link>
+      </li>
+    </ul>
+  );
+}
+
+export function TablesPage(): ReactNode {
+  const tablesCount = useTablesCount();
+  const columns: TableColumn<Table>[] = [
+    {
+      id: 'name',
+      label: labels.table(),
+      text: (table) => table.name,
+      render: (table) => <TableLink table={table.name} />,
+    },
+    {
+      id: 'columns',
+      label: translate({id: 'dbSchema.label.columns', message: 'Columns'}),
+      text: (table) => String(table.columns.length),
+      numeric: true,
+    },
+    {
+      id: 'parents',
+      label: labels.parents(),
+      text: (table) => String(parentNames(table).length),
+      numeric: true,
+    },
+    {
+      id: 'children',
+      label: labels.children(),
+      text: (table) => String(childNames(table.name).length),
+      numeric: true,
+    },
+  ];
+  if (tables.some((table) => table.comment)) {
+    columns.push({id: 'comment', label: labels.comment(), text: (t) => t.comment});
+  }
+  return (
+    <>
+      <p>
+        <Translate
+          id="dbSchema.tables.intro"
+          description="Introduction of the database schema"
+          values={{
+            tables: tablesCount(tables.length),
+            columns: columnCount,
+            foreignKeys: foreignKeys.length,
+            migrations: (
+              <Link to={useDocPath('database/migrations')}>
+                <Translate id="dbSchema.tables.intro.migrations">
+                  Liquibase migrations
+                </Translate>
+              </Link>
+            ),
+          }}>
+          {'The NumaHOP database has {tables}, {columns} columns and {foreignKeys} foreign keys. This schema is generated from the database created by the {migrations}.'}
+        </Translate>
+      </p>
+      <SchemaLinks />
+      <FilterableTable rows={tables} columns={columns} rowKey={(t) => t.name} />
+    </>
+  );
+}
+
+type ColumnRow = {table: Table; column: Column};
+
+export function ColumnsPage(): ReactNode {
+  const rows: ColumnRow[] = tables.flatMap((table) =>
+    table.columns.map((column) => ({table, column})),
+  );
+  const parent = ({table, column}: ColumnRow) =>
+    table.foreignKeys.find((fk) => fk.columns.includes(column.name));
+  const columns: TableColumn<ColumnRow>[] = [
+    {
+      id: 'table',
+      label: labels.table(),
+      text: (row) => row.table.name,
+      render: (row) => <TableLink table={row.table.name} />,
+    },
+    {
+      id: 'column',
+      label: labels.column(),
+      text: (row) => row.column.name,
+      render: (row) => (
+        <TableLink table={row.table.name} column={row.column.name}>
+          {row.column.name}
+        </TableLink>
+      ),
+    },
+    {id: 'type', label: labels.type(), text: (row) => row.column.type, render: (row) => <Code>{row.column.type}</Code>},
+    {id: 'nullable', label: labels.nullable(), text: (row) => yesNo(row.column.nullable)},
+    {
+      id: 'default',
+      label: labels.default(),
+      text: (row) => row.column.default ?? '',
+      render: (row) => row.column.default !== null && <Code>{row.column.default}</Code>,
+    },
+    {id: 'key', label: labels.key(), text: (row) => keyMarkers(row.table, row.column.name)},
+    {
+      id: 'parent',
+      label: translate({
+        id: 'dbSchema.label.references',
+        message: 'References',
+        description: 'Header of the column referenced by a foreign key column',
+      }),
+      text: (row) => {
+        const fk = parent(row);
+        return fk ? `${fk.referencedTable}.${fk.referencedColumns[fk.columns.indexOf(row.column.name)]}` : '';
+      },
+      render: (row) => {
+        const fk = parent(row);
+        return fk && (
+          <TableLink
+            table={fk.referencedTable}
+            column={fk.referencedColumns[fk.columns.indexOf(row.column.name)]}
+          />
+        );
+      },
+    },
+  ];
+  if (rows.some((row) => row.column.comment)) {
+    columns.push({id: 'comment', label: labels.comment(), text: (row) => row.column.comment});
+  }
+  return (
+    <>
+      <p>
+        <Translate
+          id="dbSchema.columns.intro"
+          description="Introduction of the page listing the columns of every database table"
+          values={{count: rows.length}}>
+          {'The {count} columns of the tables. Filter them by name, type or table, several words narrow the search.'}
+        </Translate>
+      </p>
+      <SchemaLinks />
+      <FilterableTable
+        rows={rows}
+        columns={columns}
+        rowKey={(row) => `${row.table.name}.${row.column.name}`}
+      />
+    </>
+  );
+}
+
+export function ForeignKeysPage(): ReactNode {
+  const columns = foreignKeyColumns();
+  return (
+    <>
+      <p>
+        <Translate
+          id="dbSchema.foreignKeys.intro"
+          description="Introduction of the page listing the foreign keys of the database"
+          values={{count: foreignKeys.length}}>
+          {'The {count} foreign keys of the database. The child column references a row of the parent table.'}
+        </Translate>
+      </p>
+      <SchemaLinks />
+      <FilterableTable
+        rows={foreignKeys}
+        columns={columns}
+        rowKey={(fk) => `${fk.table}.${fk.name}`}
+      />
+    </>
+  );
+}
+
+export function RelationshipsPage(): ReactNode {
+  const tablesCount = useTablesCount();
+  const linked = tables.filter(
+    (table) => table.foreignKeys.length || childNames(table.name).length,
+  );
+  const orphans = tables.filter((table) => !linked.includes(table));
+  return (
+    <>
+      <p>
+        <Translate
+          id="dbSchema.relationships.intro"
+          description="Introduction of the diagram of every database table"
+          values={{tables: tablesCount(linked.length)}}>
+          {'The foreign keys between the {tables} having relationships. Display the diagram in full screen to zoom in.'}
+        </Translate>
+      </p>
+      <SchemaLinks />
+      <SchemaDiagram value={erDiagram(linked.map((t) => t.name), {attributes: 'none'})} />
+
+      <Heading as="h2" id="orphans">
+        <Translate
+          id="dbSchema.relationships.orphans"
+          description="Title of the list of the database tables without foreign keys">
+          Tables without relationships
+        </Translate>
+      </Heading>
+      <p>
+        <Translate
+          id="dbSchema.relationships.orphans.intro"
+          description="Introduction of the list of the database tables without foreign keys"
+          values={{tables: tablesCount(orphans.length)}}>
+          {'These {tables} have no foreign key and no other table references them.'}
+        </Translate>
+      </p>
+      <ul className={styles.orphans}>
+        {orphans.map((table) => (
+          <li key={table.name}>
+            <TableLink table={table.name} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

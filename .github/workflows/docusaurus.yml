@@ -10,6 +10,8 @@ on:
       - "i18n/**"
       - "po/**"
       - "build_scripts/i18n/**"
+      - "build_scripts/db_schema/**"
+      - "schema/**"
       - "src/**"
       - "static/**"
       - "docusaurus.config.ts"
@@ -58,6 +60,10 @@ jobs:
         run: |
           npm ci
           pip install -r build_scripts/i18n/requirements.txt
+
+      # Before the translated pages, which include them.
+      - name: Generate the database schema pages
+        run: python3 build_scripts/db_schema
 
       - name: Generate the translated pages
         run: python3 build_scripts/i18n generate fr

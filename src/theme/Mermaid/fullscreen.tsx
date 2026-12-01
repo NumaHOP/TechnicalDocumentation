@@ -8,7 +8,9 @@
  * @panzoom/panzoom, loaded only when a diagram is displayed in fullscreen.
  */
 import React, {
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useState,
   type ReactNode,
@@ -141,22 +143,35 @@ const icons = {
   zoomOut: 'M5 11h14v2H5v-2z',
   reset:
     'M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z',
+  // Three linked nodes.
+  relationships:
+    'M18 16a3 3 0 0 0-2.1.9l-7-4.1a3 3 0 0 0 0-1.6l7-4.1A3 3 0 1 0 15 5c0 .3 0 .5.1.8l-7 4.1a3 3 0 1 0 0 4.2l7 4.1A3 3 0 1 0 18 16z',
 };
 
-function ToolbarButton({
+/**
+ * Buttons added to the toolbar by the component displaying the diagram
+ * (see ToolbarButton), before the fullscreen button.
+ */
+export const ToolbarExtrasContext = createContext<ReactNode>(null);
+
+export function ToolbarButton({
   label,
   icon,
   onClick,
+  pressed,
 }: {
   label: string;
   icon: keyof typeof icons;
   onClick: () => void;
-}) {
+  /** State of a toggle button. */
+  pressed?: boolean;
+}): ReactNode {
   return (
     <button
       type="button"
       className={`clean-btn ${styles.toolbarButton}`}
       aria-label={label}
+      aria-pressed={pressed}
       title={label}
       onClick={onClick}>
       <Icon path={icons[icon]} />
@@ -173,6 +188,7 @@ export function Toolbar({
   panzoom: PanzoomObject | null;
   onToggleFullscreen: () => void;
 }): ReactNode {
+  const extras = useContext(ToolbarExtrasContext);
   return (
     // The anchor sticks under the navbar while the diagram is scrolled.
     <div className={styles.toolbarAnchor}>
@@ -208,6 +224,7 @@ export function Toolbar({
             />
           </>
         )}
+        {extras}
         <ToolbarButton
           icon={isFullscreen ? 'collapse' : 'expand'}
           label={
