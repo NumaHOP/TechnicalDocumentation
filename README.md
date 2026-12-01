@@ -96,15 +96,16 @@ now):
 
 `just generate-schema` (run by `just build` and `just serve`) writes
 `docs/database/schema/_schema.json` and a page per table in
-`docs/database/schema/tables/`. These files are not versioned. The overview
-pages (`index.mdx`, `columns.mdx`...) are versioned: their front matter is
-translated in the PO files, their content is displayed by the components of
-`src/components/DbSchema/`.
+`docs/database/schema/tables/`. These files are not versioned. The other
+pages (`index.mdx`, `relationships.mdx`, `order.mdx`) are versioned: their
+front matter is translated in the PO files, their content is displayed by the
+components of `src/components/DbSchema/`.
 
-The pages under the schema overview are unlisted (`unlisted: true`): out of
-the sidebar and the search, still in the breadcrumbs. The "Unlisted page"
-banner is removed by `src/theme/ContentVisibility/Unlisted/` (they stay
-`noindex`).
+The overview (`index.mdx`) searches the tables, columns and foreign keys in
+tabs (`?view=columns`, `?view=foreign-keys`). The pages under it are
+unlisted (`unlisted: true`): out of the sidebar and the search, still in the
+breadcrumbs. The "Unlisted page" banner is removed by
+`src/theme/ContentVisibility/Unlisted/` (they stay `noindex`).
 
 Only the data and the diagrams are not translated: the interface of the pages
 is translated with the UI strings (`i18n/fr/code.json`, keys `dbSchema.*`), so

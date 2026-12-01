@@ -1,11 +1,13 @@
 /**
- * Pages listing the whole schema: tables, columns, foreign keys,
- * relationships and insertion order. Their text is translated with the UI strings (code.json).
+ * Pages of the whole schema: the overview searching the tables, columns and
+ * foreign keys, the relationships and the insertion order. Their text is translated with the UI strings (code.json).
  */
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import Heading from '@theme/Heading';
+import TabItem from '@theme/TabItem';
+import Tabs from '@theme/Tabs';
 
 import {
   Code,
@@ -33,39 +35,40 @@ import styles from './styles.module.css';
 
 const columnCount = tables.reduce((sum, table) => sum + table.columns.length, 0);
 
-function SchemaLinks(): ReactNode {
+type SchemaPageId = 'index' | 'relationships' | 'order';
+
+/** Links to the other pages of the schema. */
+function SchemaLinks({current}: {current: SchemaPageId}): ReactNode {
+  const pages: Record<SchemaPageId, ReactNode> = {
+    index: <Translate id="dbSchema.schema.title">Schema</Translate>,
+    relationships: (
+      <Translate id="dbSchema.relationships.title">Relationships</Translate>
+    ),
+    order: <Translate id="dbSchema.order.title">Insertion order</Translate>,
+  };
+  const paths = {
+    index: useDocPath('database/schema/index'),
+    relationships: useDocPath('database/schema/relationships'),
+    order: useDocPath('database/schema/order'),
+  };
   return (
     <ul className={styles.schemaLinks}>
-      <li>
-        <Link to={useDocPath('database/schema/index')}>
-          <Translate id="dbSchema.tables.title">Tables</Translate>
-        </Link>
-      </li>
-      <li>
-        <Link to={useDocPath('database/schema/columns')}>
-          <Translate id="dbSchema.columns.title">Columns</Translate>
-        </Link>
-      </li>
-      <li>
-        <Link to={useDocPath('database/schema/foreign-keys')}>
-          <Translate id="dbSchema.foreignKeys.title">Foreign keys</Translate>
-        </Link>
-      </li>
-      <li>
-        <Link to={useDocPath('database/schema/relationships')}>
-          <Translate id="dbSchema.relationships.title">Relationships</Translate>
-        </Link>
-      </li>
-      <li>
-        <Link to={useDocPath('database/schema/order')}>
-          <Translate id="dbSchema.order.title">Insertion order</Translate>
-        </Link>
-      </li>
+      {(Object.keys(pages) as SchemaPageId[])
+        .filter((page) => page !== current)
+        .map((page) => (
+          <li key={page}>
+            <Link to={paths[page]}>{pages[page]}</Link>
+          </li>
+        ))}
     </ul>
   );
 }
 
-export function TablesPage(): ReactNode {
+/**
+ * Overview of the schema: the tables, columns and foreign keys in tabs (the
+ * query string "view" selects one).
+ */
+export function SchemaPage(): ReactNode {
   const tablesCount = useTablesCount();
   const columns: TableColumn<Table>[] = [
     {
@@ -117,15 +120,31 @@ export function TablesPage(): ReactNode {
           {'The NumaHOP database has {tables}, {columns} columns and {foreignKeys} foreign keys. This schema is generated from the database created by the {migrations}.'}
         </Translate>
       </p>
-      <SchemaLinks />
-      <FilterableTable rows={tables} columns={columns} rowKey={(t) => t.name} />
+      <SchemaLinks current="index" />
+      <Tabs queryString="view" lazy>
+        <TabItem
+          value="tables"
+          label={`${translate({id: 'dbSchema.tables.title', message: 'Tables'})} (${tables.length})`}>
+          <FilterableTable rows={tables} columns={columns} rowKey={(t) => t.name} />
+        </TabItem>
+        <TabItem
+          value="columns"
+          label={`${translate({id: 'dbSchema.columns.title', message: 'Columns'})} (${columnCount})`}>
+          <ColumnsSearch />
+        </TabItem>
+        <TabItem
+          value="foreign-keys"
+          label={`${translate({id: 'dbSchema.foreignKeys.title', message: 'Foreign keys'})} (${foreignKeys.length})`}>
+          <ForeignKeysSearch />
+        </TabItem>
+      </Tabs>
     </>
   );
 }
 
 type ColumnRow = {table: Table; column: Column};
 
-export function ColumnsPage(): ReactNode {
+function ColumnsSearch(): ReactNode {
   const rows: ColumnRow[] = tables.flatMap((table) =>
     table.columns.map((column) => ({table, column})),
   );
@@ -192,7 +211,6 @@ export function ColumnsPage(): ReactNode {
           {'The {count} columns of the tables. Filter them by name, type or table, several words narrow the search.'}
         </Translate>
       </p>
-      <SchemaLinks />
       <FilterableTable
         rows={rows}
         columns={columns}
@@ -202,7 +220,7 @@ export function ColumnsPage(): ReactNode {
   );
 }
 
-export function ForeignKeysPage(): ReactNode {
+function ForeignKeysSearch(): ReactNode {
   const columns = foreignKeyColumns();
   return (
     <>
@@ -214,7 +232,6 @@ export function ForeignKeysPage(): ReactNode {
           {'The {count} foreign keys of the database. The child column references a row of the parent table.'}
         </Translate>
       </p>
-      <SchemaLinks />
       <FilterableTable
         rows={foreignKeys}
         columns={columns}
@@ -240,7 +257,7 @@ export function RelationshipsPage(): ReactNode {
           {'The foreign keys between the {tables} having relationships. Display the diagram in full screen to zoom in.'}
         </Translate>
       </p>
-      <SchemaLinks />
+      <SchemaLinks current="relationships" />
       <SchemaDiagram value={erDiagram(linked.map((t) => t.name), {attributes: 'none'})} />
 
       <Heading as="h2" id="orphans">
@@ -293,7 +310,7 @@ export function OrderPage(): ReactNode {
           {'The order in which to insert the rows of the tables, the parents before their children, and to delete them, the children first. The tables are created and dropped in the same order.'}
         </Translate>
       </p>
-      <SchemaLinks />
+      <SchemaLinks current="order" />
       {deferred.length > 0 && (
         <>
           <p>

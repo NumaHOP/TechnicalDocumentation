@@ -317,5 +317,8 @@
   "dbSchema.order.deletion": {
     "message": "Ordre de suppression",
     "description": "Title of the list of the database tables in deletion order"
+  },
+  "dbSchema.schema.title": {
+    "message": "Schéma"
   }
 }
