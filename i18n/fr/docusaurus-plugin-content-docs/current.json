@@ -86,9 +86,5 @@
   "sidebar.developer.category.Schema": {
     "message": "Schéma",
     "description": "The label for category 'Schema' in sidebar 'developer'"
-  },
-  "sidebar.developer.category.Tables": {
-    "message": "Tables",
-    "description": "The label for category 'Tables' in sidebar 'developer'"
   }
 }
