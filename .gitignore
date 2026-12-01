@@ -1,8 +1,12 @@
-**/book
-**/*.mo
-**/*.po~
 vendor
-manuals
 node_modules
-**/build-src
+.venv
 **/__pycache__
+
+# Docusaurus
+build
+.docusaurus
+.cache-loader
+
+# Translated pages, generated from po/ (see build_scripts/i18n)
+i18n/*/docusaurus-plugin-content-docs*/current/

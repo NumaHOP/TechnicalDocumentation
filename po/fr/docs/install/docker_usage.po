@@ -1,0 +1,118 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: docs/install/docker_usage.md:block 1 (header)
+msgid "Dockerisation of NumaHOP"
+msgstr "Dockerisation de NumaHOP"
+
+#: docs/install/docker_usage.md:block 2 (paragraph)
+msgid "Most of the commands that refer to files on this page sould be run inside a local checkout of the git repository:"
+msgstr "La plupart des commandes"
+
+#: docs/install/docker_usage.md:block 4 (paragraph)
+msgid "It is recommended to use at least docker v28.4.0."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 5 (header)
+msgid "Docker and composition."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 6 (paragraph)
+msgid "All the docker configuration and files live in the `src/main/docker` directory."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 7 (paragraph)
+msgid "The Docker image of NumaHOP is built in 2 stages first a `base` is established. In this base we install the runtime dependencies of NumaHOP and setup the system user that numahop will use."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 8 (paragraph)
+msgid "Then a `run` stage is built. We setup the working directory for numahop and the yaz library. This step is only needed to be run once as the rebuild after changes in the source code of NumaHOP will reuse the latest `run` image as a base."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 9 (paragraph)
+msgid "This run stage will then be used by the jib maven plugin to install the numahop build artifact inside the image. The new image is named `numahop` and will have the tag `latest`."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 10 (paragraph)
+msgid "The composition is declared with a compose file per service with toplevel compose files that serve as aliases."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 11 (paragraph)
+msgid "Here is the list of services:"
+msgstr ""
+
+#: docs/install/docker_usage.md:block 12 (unordered list)
+msgid "`numahop-db`: the mariadb container."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 12 (unordered list)
+msgid "`numahop-es`: the elasticsearch container."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 12 (unordered list)
+msgid "`numahop-mail`: the mail container."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 12 (unordered list)
+msgid "`numahop-nh`: the numahop application container."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 13 (paragraph)
+msgid "The two file aliases are `all` and `env`. `env` regroups the db, es, and mail containers `all` adds to these the application container."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 14 (header)
+msgid "Build the docker image."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 15 (paragraph)
+msgid "Using the raw commands:"
+msgstr ""
+
+#: docs/install/docker_usage.md:block 17 (paragraph)
+msgid "Using the justfile:"
+msgstr ""
+
+#: docs/install/docker_usage.md:block 19 (paragraph)
+msgid "After this you should have two image present in your local docker repository:"
+msgstr ""
+
+#: docs/install/docker_usage.md:block 21 (header)
+msgid "Managing the docker composition."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 22 (paragraph)
+msgid "Before using the composition ensure you have built the docker image as described precedently."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 23 (paragraph)
+msgid "To start up the docker composition:"
+msgstr ""
+
+#: docs/install/docker_usage.md:block 25 (paragraph)
+msgid "You now should be able to access your NumaHOP instance at <http://localhost:8080>. You also can consult numahop logs with:"
+msgstr ""
+
+#: docs/install/docker_usage.md:block 27 (paragraph)
+msgid "To stop all the services:"
+msgstr ""
+
+#: docs/install/docker_usage.md:block 29 (paragraph)
+msgid "If you want to execute a command inside a container:"
+msgstr ""
+
+#: docs/install/docker_usage.md:block 31 (paragraph)
+msgid "For developpements it is usefull to be able to reset the data of your composition. The persisted data in docker is stored inside volumes:"
+msgstr ""
+
+#: docs/install/docker_usage.md:block 33 (paragraph)
+msgid "All the volumes used by the composition are in the form `numahop_numahop-[image]-volume`."
+msgstr ""
+
+#: docs/install/docker_usage.md:block 34 (paragraph)
+msgid "These volumes can be detached/deleted from the composition:"
+msgstr ""

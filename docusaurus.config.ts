@@ -1,0 +1,153 @@
+import {themes as prismThemes} from 'prism-react-renderer';
+import type {Config} from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+import mdbookCompat from './src/remark/mdbook-compat';
+
+const repositoryUrl = 'https://github.com/NumaHOP/Documentation';
+
+const config: Config = {
+  title: 'NumaHOP Documentation',
+  tagline: 'Technical documentation for NumaHOP developers and administrators',
+  favicon: 'img/favicon.png',
+
+  future: {
+    v4: true,
+  },
+
+  url: 'https://numahop.github.io',
+  baseUrl: '/Documentation/',
+  organizationName: 'NumaHOP',
+  projectName: 'Documentation',
+
+  onBrokenLinks: 'throw',
+
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'fr'],
+  },
+
+  markdown: {
+    // .md files are parsed as CommonMark, .mdx files as MDX.
+    // The generated API pages and the raw HTML snippets are not valid MDX.
+    format: 'detect',
+    mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+    },
+  },
+
+  themes: [
+    '@docusaurus/theme-mermaid',
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        language: ['en', 'fr'],
+        docsRouteBasePath: ['developer', 'release-notes'],
+        docsPluginIdForPreferredVersion: 'default',
+        indexBlog: false,
+      },
+    ],
+  ],
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          routeBasePath: 'developer',
+          sidebarPath: './sidebars.ts',
+          beforeDefaultRemarkPlugins: [mdbookCompat],
+          editUrl: `${repositoryUrl}/edit/main/`,
+        },
+        blog: false,
+        theme: {
+          customCss: './src/css/custom.css',
+        },
+      } satisfies Preset.Options,
+    ],
+  ],
+
+  plugins: [
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'release-notes',
+        path: 'release-notes',
+        routeBasePath: 'release-notes',
+        sidebarPath: './sidebars-release-notes.ts',
+        editUrl: `${repositoryUrl}/edit/main/`,
+        // Release files are named after the version (26.09.md): keep the
+        // number as part of the id instead of parsing it as a sort prefix.
+        numberPrefixParser: false,
+      },
+    ],
+  ],
+
+  themeConfig: {
+    colorMode: {
+      respectPrefersColorScheme: true,
+    },
+    navbar: {
+      title: 'NumaHOP',
+      logo: {
+        alt: 'NumaHOP Logo',
+        src: 'img/favicon.png',
+      },
+      items: [
+        {
+          type: 'docSidebar',
+          sidebarId: 'developer',
+          position: 'left',
+          label: 'Developer Manual',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'releaseNotes',
+          docsPluginId: 'release-notes',
+          position: 'left',
+          label: 'Release Notes',
+        },
+        {
+          type: 'localeDropdown',
+          position: 'right',
+        },
+        {
+          href: repositoryUrl,
+          label: 'GitHub',
+          position: 'right',
+        },
+      ],
+    },
+    footer: {
+      style: 'dark',
+      links: [
+        {
+          title: 'Documentation',
+          items: [
+            {label: 'Developer Manual', to: '/developer/'},
+            {label: 'Release Notes', to: '/release-notes/'},
+          ],
+        },
+        {
+          title: 'NumaHOP',
+          items: [
+            {label: 'Website', href: 'https://www.numahop.fr/'},
+            {label: 'Source code', href: 'https://github.com/NumaHOP/NumaHOP'},
+            {label: 'Documentation sources', href: repositoryUrl},
+          ],
+        },
+      ],
+    },
+    prism: {
+      theme: prismThemes.github,
+      darkTheme: prismThemes.dracula,
+      additionalLanguages: ['bash', 'java', 'sql', 'toml', 'yaml'],
+    },
+    mermaid: {
+      theme: {light: 'neutral', dark: 'dark'},
+    },
+  } satisfies Preset.ThemeConfig,
+};
+
+export default config;

@@ -1,0 +1,46 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: docs/database/migrations.md:block 1 (header)
+msgid "Database migrations"
+msgstr "Migration de base de données"
+
+#: docs/database/migrations.md:block 2 (paragraph)
+msgid "NumaHOP uses liquibase community for managing its database migrations. It also serves as an initializer for the empty database during the installation."
+msgstr "NumaHOP utilise liquibase community pour gerer ses migrations. Cela sert aussia l'initialization de la base lors de l'installation."
+
+#: docs/database/migrations.md:block 3 (paragraph)
+msgid "The documentation for liquibase is available [here](https://docs.liquibase.com/community)."
+msgstr "La documentation de liquibase est disponible [ici](https://docs.liquibase.com/community)."
+
+#: docs/database/migrations.md:block 4 (header)
+msgid "How liquibase works"
+msgstr "Comment liquibase fonctionne"
+
+#: docs/database/migrations.md:block 5 (paragraph)
+msgid "Liquibase creates two additional tables inside the database `DATABASECHANGELOG` and `DATABASECHANGELOGLOCK` it uses these to compare the changelog steps that were applied to the database and the ones it knows about and apply the missing ones."
+msgstr "Liquibase crée deux tables suplémentaires en base `DATABASECHANGELOG` et `DATABASECHANGELOGLOCK`. Il utilise celles-ci pour comparer les étapes du journal de changements appliquées avec celles dont il a connaissance et applique les étapes manquantes."
+
+#: docs/database/migrations.md:block 6 (header)
+msgid "How liquibase is setup"
+msgstr "Comment liquibase est mis en place"
+
+#: docs/database/migrations.md:block 7 (paragraph)
+msgid "The liquibase changelog is split in multiple changelog xml files all referenced in a master changelog. These are located under `src/main/resources/config/liquibase`"
+msgstr "Le changelog est separee en plusieurs fichiers xml references dans un journal de changements maître. Ces fichiers sont dans le dossier `src/main/resources/config/liquibase`."
+
+#: docs/database/migrations.md:block 8 (header)
+msgid "Adding a changelog"
+msgstr "Ajouter une étape"
+
+#: docs/database/migrations.md:block 9 (paragraph)
+msgid "Each developpement that modify the database should add a new individual changelog file and add it at the end of the `master.xml` changelog file."
+msgstr "Chaque developpement modifiant la schéma de la base doit ajouter une nouvelle étape et la référencer dans le fichier `master.xml`."
+
+#: docs/database/migrations.md:block 10 (paragraph)
+msgid "Please name the changelog file with a descriptive name so that it is representative of what the changelog does."
+msgstr "Les étapes doivent avoir un nom de fichier reflétant les changements du schéma."

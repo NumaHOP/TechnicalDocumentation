@@ -1,0 +1,23 @@
+{
+  "home.developer.title": {
+    "message": "Manuel développeur"
+  },
+  "home.developer.description": {
+    "message": "Ce document est destiné aux développeurs et aux administrateurs d’instances NumaHOP."
+  },
+  "home.releaseNotes.title": {
+    "message": "Notes de version"
+  },
+  "home.releaseNotes.description": {
+    "message": "Ce document rassemble toutes les notes de version depuis la version 26.03."
+  },
+  "home.title": {
+    "message": "Manuels NumaHOP"
+  },
+  "home.description": {
+    "message": "Documentation technique de NumaHOP"
+  },
+  "home.heading": {
+    "message": "Manuels NumaHOP"
+  }
+}

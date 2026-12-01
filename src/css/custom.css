@@ -1,0 +1,80 @@
+/**
+ * NumaHOP theme for Docusaurus (Infima variables).
+ */
+
+:root {
+  /* NumaHOP palette */
+  --nh-yellow: #ffcc75;
+  --nh-dark-red: #982135;
+  --nh-light-red: #ff003a;
+  --nh-orange: #ff5e0e;
+  --nh-black: #2d334f;
+  --nh-green: #13fe00;
+  --nh-blue: #1338fe;
+  --nh-dark-grey: #3a3a3a;
+  --nh-grey: #666666;
+  --nh-light-grey: #c8c9db;
+  --nh-white: #fff;
+
+  --ifm-color-primary: #982135;
+  --ifm-color-primary-dark: #891e30;
+  --ifm-color-primary-darker: #811c2d;
+  --ifm-color-primary-darkest: #6a1725;
+  --ifm-color-primary-light: #a7243a;
+  --ifm-color-primary-lighter: #af263d;
+  --ifm-color-primary-lightest: #c52b45;
+  --ifm-font-color-base: var(--nh-black);
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #ff5e0e;
+  --ifm-color-primary-dark: #f35100;
+  --ifm-color-primary-darker: #e54c00;
+  --ifm-color-primary-darkest: #bd3f00;
+  --ifm-color-primary-light: #ff6f28;
+  --ifm-color-primary-lighter: #ff7835;
+  --ifm-color-primary-lightest: #ff925d;
+  --ifm-font-color-base: var(--nh-white);
+  --ifm-background-color: var(--nh-dark-grey);
+  --ifm-background-surface-color: #2f2f2f;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+.navbar {
+  background-color: var(--nh-dark-red);
+}
+
+.navbar,
+.navbar__link,
+.navbar__title,
+.navbar .navbar__toggle {
+  color: var(--nh-white);
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--nh-yellow);
+}
+
+/* Keep the logo readable on dark backgrounds. */
+.nh-logo {
+  background-color: var(--nh-white);
+  max-width: fit-content;
+}
+
+/* Style the api methods tags on the scraped api page. */
+span[api-method] {
+  border-radius: 5px;
+  padding: 0 5px;
+  margin-right: 5px;
+  color: var(--nh-white);
+  border: 1px solid var(--nh-light-grey);
+}
+
+span[api-method='GET'] { background-color: rgb(47, 129, 50); }
+span[api-method='DELETE'] { background-color: rgb(204, 51, 51); }
+span[api-method='POST'] { background-color: rgb(24, 111, 175); }
+span[api-method='PUT'] { background-color: rgb(149, 80, 124); }
+span[api-method='PATCH'] { background-color: rgb(191, 88, 29); }

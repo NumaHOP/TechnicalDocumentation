@@ -1,0 +1,48 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: docs/contrib.md:block 1 (header)
+msgid "Contributing to numahop."
+msgstr "Contribuer a NumaHOP"
+
+#: docs/contrib.md:block 2 (quote)
+msgid "If you plan to contribute to numahop you might want to read the [coding guidelines][1]."
+msgstr "Si vous pensez a contribuer vous êtes in invité a lire les [règles de codage](https://github.com/NumaHOP/NumaHOP/)."
+
+#: docs/contrib.md:block 3 (paragraph)
+msgid "NumaHOP is open source software and as such accepts contributions from anyone. The commiter rights are given by the NumaHOP organization."
+msgstr ""
+
+#: docs/contrib.md:block 4 (paragraph)
+msgid "As of now the release maintainers are the company BibLibre. Any contributions will most likely be reviewed by anyone with commiter rights."
+msgstr ""
+
+#: docs/contrib.md:block 5 (header)
+msgid "Developpement environement."
+msgstr "L'environnement de développement."
+
+#: docs/contrib.md:block 6 (paragraph)
+msgid "The easiest way to test developpements locally is to use the dockerised version see the [dedicated chapter][2]."
+msgstr "The easiest way to test developpements locally is to use the dockerised version see the [dedicated chapter](./install/docker_usage.md)."
+
+#: docs/contrib.md:block 7 (paragraph)
+msgid "A tldr for running NumaHOP through docker using the justfile:"
+msgstr ""
+
+#: docs/contrib.md:block 9 (paragraph)
+msgid "You can see the logs with `just d logs`."
+msgstr ""
+
+#: docs/contrib.md:block 9 (paragraph)
+#, fuzzy
+msgid "[1]: https://github.com/NumaHOP/NumaHOP/"
+msgstr "[1]: https://github.com/NumaHOP/NumaHOP/"
+
+#: docs/contrib.md:block 9 (paragraph)
+#, fuzzy
+msgid "[2]: ./install/docker_usage.md"
+msgstr "[2]: ./install/docker_usage.md"

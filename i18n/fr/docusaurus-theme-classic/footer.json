@@ -1,0 +1,30 @@
+{
+  "link.title.Documentation": {
+    "message": "Documentation",
+    "description": "The title of the footer links column with title=Documentation in the footer"
+  },
+  "link.title.NumaHOP": {
+    "message": "NumaHOP",
+    "description": "The title of the footer links column with title=NumaHOP in the footer"
+  },
+  "link.item.label.Developer Manual": {
+    "message": "Manuel développeur",
+    "description": "The label of footer link with label=Developer Manual linking to /developer/"
+  },
+  "link.item.label.Release Notes": {
+    "message": "Notes de version",
+    "description": "The label of footer link with label=Release Notes linking to /release-notes/"
+  },
+  "link.item.label.Website": {
+    "message": "Site web",
+    "description": "The label of footer link with label=Website linking to https://www.numahop.fr/"
+  },
+  "link.item.label.Source code": {
+    "message": "Code source",
+    "description": "The label of footer link with label=Source code linking to https://github.com/NumaHOP/NumaHOP"
+  },
+  "link.item.label.Documentation sources": {
+    "message": "Sources de la documentation",
+    "description": "The label of footer link with label=Documentation sources linking to https://github.com/NumaHOP/Documentation"
+  }
+}

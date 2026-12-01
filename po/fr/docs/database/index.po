@@ -1,0 +1,18 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: docs/database/index.md:block 1 (header)
+msgid "The NumaHOP database"
+msgstr "La base de données de NumaHOP"
+
+#: docs/database/index.md:block 2 (paragraph)
+msgid "NumaHOP utilise MariaDB by default. It should be theoritically possible to use another database. But it is neither recommended nor was tested."
+msgstr "NumaHOP utilise MariaDB par défaut. Une autre base de données pourrait théoriquement être utilisée en changeant le driver lors de la compilation. Cependant ce n'est pas recommandé et n'a pas été testé."
+
+#: docs/database/index.md:block 3 (paragraph)
+msgid "The documentation for MariaDB is available [here](https://mariadb.com/docs/)."
+msgstr "La documentation pour MariaDB est disponible [ici](https://mariadb.com/docs/)."
