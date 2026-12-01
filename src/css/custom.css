@@ -30,6 +30,8 @@
   --ifm-font-color-base: var(--nh-black);
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  /* Narrower sidebar (300px), more room for the tables and diagrams. */
+  --doc-sidebar-width: 260px;
 }
 
 [data-theme='dark'] {
