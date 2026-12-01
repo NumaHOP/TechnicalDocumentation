@@ -1,94 +1,142 @@
-# Numahop technical documentation. 
+# Numahop technical documentation.
 
-This documentation is using mdbook and schemaspy. 
+This documentation is built with [Docusaurus](https://docusaurus.io/).
 Note: This documentation is very incomplete and in its early stages.
+
+The user documentation is no longer maintained here.
+
+## Layout
+
+| Path                       | Content                                                         |
+|----------------------------|-----------------------------------------------------------------|
+| `docs/`                    | Developer manual (served under `/developer/`).                  |
+| `release-notes/`           | Release notes (served under `/release-notes/`).                 |
+| `po/fr/`                   | French translations of the pages (gettext PO files).            |
+| `i18n/fr/`                 | French UI strings; the translated pages are generated here.     |
+| `static/`                  | Images and the old PDF manuals.                                 |
+| `src/`                     | Landing page, theme CSS and the mdbook compatibility plugin.    |
+| `sidebars.ts`              | Sidebar of the developer manual.                                |
+| `sidebars-release-notes.ts`| Sidebar of the release notes, add new releases here.            |
+| `build_scripts/i18n/`      | PO extraction and translated pages generation (mdpo).           |
+| `developper_manual/`       | API scraper and database schema tooling (not migrated yet).     |
 
 ## Dependencies
 
 ### Building (required)
 
-- mdbook v0.5.2
-- mdbook-arborium v0.1.0
-- mdbook-i18n-helpers v0.4.0
+- node >= 20 (CI uses node 24)
+- npm
+- python 3.11 with [mdpo](https://github.com/mondeja/mdpo) (generates the translated pages)
 
-Some of these might be present in your systems package manager (not garanted).
-
-To install the related mdbook dependencies you can use the `cargo` command from
-your rust installation like this: 
 ```bash
-# installing the rustup toolchain manager (only if you have not a rust toolchain present)
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh 
-
-# Get an up to date toolchain
-rustup update
-
-# Install the mdbook deps
-cargo install mdbook mdbook-arborium mdbook-i18n-helpers 
-
-# If you want to uninstall the rust environement later
-rustup self uninstall
+npm ci        # or: just install
+python3.11 -m venv .venv && .venv/bin/pip install -r build_scripts/i18n/requirements.txt
 ```
+
+mdpo depends on pymd4c, which only ships wheels up to python 3.11. With a
+newer python it is compiled from source and needs the md4c library.
 
 ### Developping
 
 Most dependencies are optional depending on the task at hand.
 
-For updating the database schemaspy:
+For updating the database schemaspy (not published by the site for now):
 - A running NumaHOP instance.
 - mariadb-j-connector jarfile (provided in `vendor`)
 - OpenJdk17
 - schemaspy jarfile (provided in `vendor`)
 - curl
 
-For updating the graphs:
-- node24
-- @mermaid-js/mermaid-cli v11.* (mermaid compiler)
-
-```bash
-npm i -g @mermaid-js/mermaid-cli
-```
-
 For updating the api section:
 - python3 with the `tree_sitter`, and `tree_sitter_language_pack` libraries.
 - A check-out of the nuamahop source.
 
+For updating the translations:
+- gettext (`msgmerge` marks the changed messages as fuzzy).
+
 For running the scripts:
 - bash
+- just (optional)
 
-For serving localy:
-- livereload (watch build result and serve it on localhost)
-- watchexec (watch and rerun build scripts when source changes)
+## Building and consulting offline.
+
+```bash
+just build    # npm run build, output in ./build
+just open     # build then serve every locale on http://localhost:3000/Documentation/
+```
+
+To watch changes and rebuild on the fly (only one locale at a time in dev mode):
+```bash
+just serve      # english
+just serve fr   # french
+```
+
+## Graphs
+
+Graphs are written in [mermaid](https://mermaid.js.org/) directly inside the
+markdown pages using a ` ```mermaid ` code block. They are rendered by
+`@docusaurus/theme-mermaid`, no compilation step is needed.
 
 ## Generated documentation.
 
-Some part of the documentation is generated and needs a runnning Numahop
-Instance and/or a clone of the source code to the version for which you want to
-generate the documentation. In the `scripts` folder there are the scripts used
-to update the generated part of the documentation. In the `gen` folder there
-are the cached generated documentation pieces allowing to build for the latest
-NumaHOP release.
+The API pages in `docs/code/api/` are generated:
+- `scraped-api.md` is produced by the python script in
+  `developper_manual/scripts/grep_api` from a checkout of the NumaHOP source:
 
-The build process is as folows: 
-- Build the source tree of the book from the markdown in src and the generated markdown files in the `include` directory.
-- Builds the mdbook book.
-- Patch in the generated html files in the build directory.
+  ```bash
+  NH_SOURCE_PATH=/path/to/numahop just update-include
+  ```
+- `open-api.md` is a cached page, its generator is not part of this repository.
 
-## Building and consulting offline. 
+These pages were written for mdbook. The remark plugin
+`src/remark/mdbook-compat.js` adapts them at build time (extra `#` titles and
+same-page anchors), so the generator does not need to change.
 
-The `setup` rule of the makefile fetches the correct mdbook version, mdbook
-preprocessors, and the schemaspy needed jars. But everything is compiled if you
-don't trust fetching the compiled versions from the web you can fetch them
-yourself. And place them in the vendor folder.
+## Translations.
 
-```bash
-just build
-just open
+The default language is english: the english pages are the source of the
+translations. The translations of the pages are stored in gettext PO files, one
+per page, and the translated pages are generated before the Docusaurus build.
+
+```
+docs/**/*.md ──(just extract-translations)──► po/fr/docs/**/*.po ──► translators
+docs/**/*.md + po/fr ──(just generate-translations)──► i18n/fr/.../current/**/*.md ──► docusaurus build
 ```
 
-To watch changes and rebuild the book on changes.
-Note It can be a bit broken for autogenerated parts of the book.
-(See [#2573](https://github.com/rust-lang/mdBook/issues/2573#issuecomment-2703634877))
-```bash
-just serve 
+| What                         | Where                                                          |
+|------------------------------|----------------------------------------------------------------|
+| Developer manual pages       | `po/fr/docs/`                                                  |
+| Release notes pages          | `po/fr/release-notes/`                                         |
+| Sidebar labels               | `i18n/fr/docusaurus-plugin-content-docs*/current.json`         |
+| Navbar, footer, landing page | `i18n/fr/docusaurus-theme-classic/*.json`, `i18n/fr/code.json` |
 
-mdbook serve  # this one is unfortunatly broken.
+### Workflow
+
+1. Edit the english page.
+2. `just extract-translations` updates the PO files: new messages are added,
+   changed ones are marked `fuzzy` with the previous english text (`#|` lines).
+3. Translate with any gettext tool (Poedit, Lokalize, Weblate...) and remove
+   the `fuzzy` flag once a message is reviewed.
+4. `just build` (or `just serve fr`) generates the translated pages.
+
+Untranslated and `fuzzy` messages are displayed in english, so an outdated
+translation is never published. The generated pages in `i18n/fr/**/current/`
+are not versioned: do not edit them.
+
+### What gets translated
+
+| Message context | Content                                                             |
+|-----------------|---------------------------------------------------------------------|
+| _(none)_        | Page text: headings, paragraphs, lists, tables (extracted by mdpo). |
+| `front-matter`  | `title`, `sidebar_label` and `description` of the front matter.     |
+| `mermaid`       | Labels of the mermaid flowcharts: nodes, subgraphs and edges.       |
+
+Code blocks and HTML blocks are not translated. Pages starting with
+`<!-- i18n:skip -->` (the generated API pages) are copied as is.
+
+Mermaid labels are found by `build_scripts/i18n/mermaid_labels.py`, which only
+supports flowcharts. Write the labels of a diagram in english; a translated
+label containing special characters is quoted automatically.
+
+The UI strings stay in the Docusaurus json files. After adding a sidebar entry, a navbar item or a `<Translate>` string, run
+`just write-translations` to add the new keys to the json files.

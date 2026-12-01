@@ -1,0 +1,22 @@
+{
+  "title": {
+    "message": "NumaHOP",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Logo NumaHOP",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Developer Manual": {
+    "message": "Manuel développeur",
+    "description": "Navbar item with label Developer Manual"
+  },
+  "item.label.Release Notes": {
+    "message": "Notes de version",
+    "description": "Navbar item with label Release Notes"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

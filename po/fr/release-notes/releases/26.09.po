@@ -1,0 +1,54 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: release-notes/releases/26.09.md:block 1 (header)
+msgid "26.09"
+msgstr ""
+
+#: release-notes/releases/26.09.md:block 2 (paragraph)
+msgid "This release focuses on the technical dept and allowing users to have more agency by making the admin tools available."
+msgstr "Cette release est centrée sur la réduction de la dette technique et donner aux utilisateurs plus d'autonomie en rendant les outils d'administration accessibles."
+
+#: release-notes/releases/26.09.md:block 3 (header)
+msgid "Users"
+msgstr "Utilisateurs"
+
+#: release-notes/releases/26.09.md:block 4 (paragraph)
+msgid "A new habilitation called `ADMIN_TOOLS` was added. It allows a user with a profile where the abilitation is set to use the admin tools. These tools were previously only available through the `admin` user configured in the configuration file for NumaHOP."
+msgstr "Une nouvelle habilitaion `ADMIN_TOOLS` a été ajoutée. Elle permet à un utilisateur, dont le profil contient celle-ci, d'utiliser les outils d'administration. Ces outils étaient précédemment uniquement accessibles depuis le compte `admin` renseigné dans le fichier de configuration de NumaHOP."
+
+#: release-notes/releases/26.09.md:block 5 (header)
+msgid "Developers"
+msgstr "Developpeurs"
+
+#: release-notes/releases/26.09.md:block 6 (paragraph)
+msgid "The package id and artifact id for numahop were changed from `fr.progilone` to `org.numahop` and `pgcn` to `numahop`. That make it so the full package uri is now `org.numahop.numahop`."
+msgstr "Les identifiants de paquet et d'artéfact de numahop ont été changés de `fr.progilone` vers `org.numahop` et de `pgcn` vers `numahop`. Cela done l'uri du paquet pour numahop `org.numahop.numahop`."
+
+#: release-notes/releases/26.09.md:block 7 (paragraph)
+msgid "A few fixes for the `justfile` where the setup rule for building the initial docker image was added. And the maven environement variable was not passed down corectly."
+msgstr "Quelques oublis dans le `justfile` de la migration depuis le `Makefile`. Le `setup` de l'image docker et le passage de la variable d'environement pour maven n'étaient pas correctement renseignés."
+
+#: release-notes/releases/26.09.md:block 8 (paragraph)
+msgid "A new sub rule named `exec` was added to the `docker` rule. It allows to run a command inside an image directly like: `just d exec nh ls`"
+msgstr "Une nouvelle sous-règle `exec` a été ajoutée à la règle `docker`. Elle permet d'exécuter une commande a l'intérieure d'une image: `just d exec nh ls`"
+
+#: release-notes/releases/26.09.md:block 9 (header)
+msgid "Administrators"
+msgstr "Administrateurs"
+
+#: release-notes/releases/26.09.md:block 10 (paragraph)
+msgid "The `libyaz4j` dependency is now fully bundled inside the NumaHOP jar. The consequence is that the only dependency for numahop is the `libyaz5` package (available in the universe repository in ubuntu)."
+msgstr "La dépendance `libyaz4j` et maintenant complètement embarqué avec le jar de NumaHOP. Ceci a pour consequence que l'unique dépendance pour le Z39.50 soit la librairie systeme `libyaz5` disponible dansle set de paquets `universe` d'ubuntu."
+
+#: release-notes/releases/26.09.md:block 11 (paragraph)
+msgid "NumaHOP SpringBoot version was updated from `3.0.2` to `3.5.12`. This is the latest `3.x` version available to date. The upgrade to version `4.x` is much more involved. This needed minor code changes and the upgrade is not a breaking change."
+msgstr "La dépendance SpringBoot a été mise à jour de la version `3.0.2` vers `3.5.12`. C'est la dernière version 3.x disponible aujourd'hui. La mise a jour vers la version `4.x` demande des changements un peu plus profonds. Cela demandait des changements mineurs de code et la mise a jour n'est pas un changement cassant."
+
+#: release-notes/releases/26.09.md:block 12 (paragraph)
+msgid "NumaHOP was vulnerable to an exploit with its default configuration due to all the SpringBoot acutators endpoints being enabled by default. These are now disabled in the default configuration only keeping the `healh` and `info`. One way to check if you are vulnerable is to `curl <instance-url>/actuator/heapdump` if you are able to download the file please upgrade or add the following to your `application.yml`:"
+msgstr "NumaHOP était vulnérable à un exploit dû à la configuration par défaut des routes des actuateurs SpringBoot. Ceux-ci sont maintenant désactivés par défaut. Il reste uniquement `health` et `info`. Pour vérifier si votre instance est vulnérable vous pouvez lancer la commande `curl <instance-url>/actuator/heapdump`."

@@ -1,0 +1,199 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: docs/install/index.md:block 1 (header)
+msgid "Installation."
+msgstr ""
+
+#: docs/install/index.md:block 2 (header)
+msgid "Obtaining NumaHOP"
+msgstr "Obtenir NumaHOP"
+
+#: docs/install/index.md:block 3 (paragraph)
+msgid "Numahop can be obtained using the following 3 mehtods:"
+msgstr "On peut obtenir NumaHOP par trois méthodes:"
+
+#: docs/install/index.md:block 4 (unordered list)
+msgid "From the release pages. (advised)"
+msgstr "Depuis les pages de publication de version. (conseillé)"
+
+#: docs/install/index.md:block 4 (unordered list)
+msgid "Compiling from source."
+msgstr "Compiler depuis le code source."
+
+#: docs/install/index.md:block 4 (unordered list)
+msgid "Dockerised solution. See the [Docker Usage](./docker_usage.md) chapter."
+msgstr ""
+
+#: docs/install/index.md:block 5 (header)
+msgid "Compiling from source"
+msgstr "Compiler depuis le code source"
+
+#: docs/install/index.md:block 6 (paragraph)
+msgid "Progams needed:"
+msgstr "Programmes nécessaires"
+
+#: docs/install/index.md:block 7 (unordered list)
+msgid "git"
+msgstr ""
+
+#: docs/install/index.md:block 7 (unordered list)
+msgid "a distribution of the jdk 17"
+msgstr "une distribution de la jdk (java developpement kit) version 17."
+
+#: docs/install/index.md:block 7 (unordered list)
+msgid "just (optional)"
+msgstr "just (optionnel)"
+
+#: docs/install/index.md:block 7 (unordered list)
+msgid "maven > 3.6.0 (optional if using `mvnw`)"
+msgstr "maven > 3.6.0 (optionnel)"
+
+#: docs/install/index.md:block 8 (paragraph)
+msgid "Before the installation process, clone the git repository and cd into it:"
+msgstr ""
+
+#: docs/install/index.md:block 11 (paragraph)
+msgid "If you don't have maven installed you can run this command:"
+msgstr ""
+
+#: docs/install/index.md:block 13 (paragraph)
+msgid "And use `./mvnw` instead of `mvn`."
+msgstr ""
+
+#: docs/install/index.md:block 14 (paragraph)
+msgid "Then you can run the compilation command for numahop:"
+msgstr ""
+
+#: docs/install/index.md:block 16 (paragraph)
+msgid "If you have errors during compilation run `mvn -Dfast=true package`. It disables all exections non needed to build numahop such as tests, code analysis and formating. Once the compilation succeds a file `./target/numahop-yy.mm.jar` should be present in the directory. Move this file at this path: `/opt/pgcn/numahop.jar`. The name of the war is not important but its location is. Once that is done we can run NumaHOP. It should launch and crash rather quickly."
+msgstr "Si vous rencontrez des erreurs pendant la compilation lancez `mvn -Dfast=true package`. Cela desactive toute les execution non necessaires pour la compilation comme les tests, l'analyse du code ou la vérification du formatage du code. Une fois que la compilation est faite un fichier `numahop-yy.mm.jar` devrait être présent dans le dossier `target`. Pour l'installation deplacez ce fichier vers `/opt/pgcn/numahop.jar`. C'est le chemin d'installation par default de NumaHOP."
+
+#: docs/install/index.md:block 17 (header)
+msgid "Runtime Dependencies"
+msgstr "Dépendances à l'exécution"
+
+#: docs/install/index.md:block 18 (paragraph)
+msgid "Now use your package manager to install the necessary runtime dependencies for numahop:"
+msgstr ""
+
+#: docs/install/index.md:block 19 (unordered list)
+msgid "mariadb > 10.*"
+msgstr ""
+
+#: docs/install/index.md:block 19 (unordered list)
+msgid "elasticsearch > 8.*"
+msgstr ""
+
+#: docs/install/index.md:block 19 (unordered list)
+msgid "open-jdk-17"
+msgstr ""
+
+#: docs/install/index.md:block 19 (unordered list)
+msgid "tesseract-ocr-all"
+msgstr ""
+
+#: docs/install/index.md:block 19 (unordered list)
+msgid "libimage-exiftool-perl"
+msgstr ""
+
+#: docs/install/index.md:block 19 (unordered list)
+msgid "imagemagick"
+msgstr ""
+
+#: docs/install/index.md:block 19 (unordered list)
+msgid "libyaz4j (optional)"
+msgstr "libyaz4j (optionnel)"
+
+#: docs/install/index.md:block 20 (paragraph)
+msgid "The `libyaz4j` dependency is only used by the Z39.50 search queries. If you don't need the Z39.50 queries you can skip this dependency."
+msgstr ""
+
+#: docs/install/index.md:block 21 (header)
+msgid "Database"
+msgstr "Base de données"
+
+#: docs/install/index.md:block 22 (paragraph)
+msgid "Now we will create an empty database and a user for numahop. NumaHOP creates its tables automatically no need to create them yourself. See the [liquibase chapter](../database/index.md) for more information."
+msgstr "Maintenant nous allons créer une base de données vide pour NumaHOP. NumaHOP crée les tables automatiquement donc vous n'avez pas besoin de les créer vous même. Voir la page sur [liquibase](../database/index.md) pour plus d'informations."
+
+#: docs/install/index.md:block 24 (paragraph)
+msgid "Run this suite of commands remplacing the placeholders (`<db-name>`, `<db-user-name>` and `<db-user-pwd>`) for your setup note these as you will need to fill them in the config step. You should be greeted by this command prompt:"
+msgstr "Lancez ces commandes en remplaçant les bouts de texte a substituer `<db-name>`, `<db-user-name>` et `<db-user-pwd>`. Notez ceux-ci vous allez en avoir besoin plus tard."
+
+#: docs/install/index.md:block 26 (paragraph)
+msgid "Let's create the database:"
+msgstr "La commande pour créer la base:"
+
+#: docs/install/index.md:block 28 (paragraph)
+msgid "Then the user NumaHOP will use to connect to the database:"
+msgstr "Puis créez l'utilisateur que NumaHOP utilisera pour se connecter a la base de données."
+
+#: docs/install/index.md:block 30 (paragraph)
+msgid "Note these are the minimal rights the user NumaHOP will use needs to edit the database."
+msgstr "Remarque: Les droits donnés a l'utilisateur sont les droits minimaux pour que NumaHOP puisse éditer la base de données."
+
+#: docs/install/index.md:block 31 (paragraph)
+msgid "You can verify that all the information is well defined by running `SHOW DATABASES;` and `SHOW GRANTS FOR '<db-user-name>'@localhost`. NumaHOP uses an orm with a migration tool and will automatically create all the tables it needs for you."
+msgstr "Vous pouvez vérifier que tous est bon en lançant les commandes `SHOW DATABASES;` et `SHOW GRANTS FOR '<db-user-name>'@localhost`."
+
+#: docs/install/index.md:block 32 (header)
+msgid "Elastic Search"
+msgstr ""
+
+#: docs/install/index.md:block 33 (paragraph)
+msgid "Just install elastic search and folow this [documentation][1]. And make sure it is accessible from where you want to install numahop either by localhost or an url."
+msgstr "Installez Elastic Search en suivant leur documentation ([lien](https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html \"Elastic Documentation\"). Et assurez vous que l'instance Elastic Search soit accessible par localhost ou une URL."
+
+#: docs/install/index.md:block 34 (paragraph)
+msgid "TODO: Maybe recomand some default configuration for using it with NumaHOP."
+msgstr "A faire: Recommander une configuration pour l'utiliser avec NumaHOP."
+
+#: docs/install/index.md:block 35 (header)
+msgid "Mail Server (Optional)"
+msgstr "Le serveur mail (optionnel mais important)"
+
+#: docs/install/index.md:block 36 (paragraph)
+msgid "NumaHOP needs a smtp mail server for sending emails. It expects it on the port 25 on localhost without auth and security by default. If you want to use a distant server or change the default settings [see](./config.md#mail) in the config chapter."
+msgstr "NumaHOP n'as pas besoin du serveur de mail pour tourner cependant certaines fonctionnalités comme le changement de mot de passe ne seront pas fonctionnelles."
+
+#: docs/install/index.md:block 37 (header)
+msgid "Numahop Config"
+msgstr "Configuration de NumaHOP"
+
+#: docs/install/index.md:block 38 (paragraph)
+msgid "Now we need to configure numahop. See the configuration guide [here](./config.md). After this configuration step you should have an instance that launches successfully."
+msgstr "A présent nous pouvons configurer NumaHOP en suivant le [guide de configuration](./config.md). Après cette étape vous devriez avoir une instance NumaHOP fonctionnelle."
+
+#: docs/install/index.md:block 39 (header)
+msgid "If you want to manage Numahop using `systemd`"
+msgstr "Si vous voulez gérer le processus de NumaHOP avec `systemd`"
+
+#: docs/install/index.md:block 40 (paragraph)
+msgid "Create the file `/etc/systemd/system/numahop.service`:"
+msgstr "Creez le fichier `/etc/systemd/system/numahop.service`:"
+
+#: docs/install/index.md:block 42 (paragraph)
+msgid "Then use (These may be needed to be run as root):"
+msgstr "Puis lancez les commandes (selon vos droits utilisateur elle peuvent demander d’être lancer avec l'utilisateur `root`):"
+
+#: docs/install/index.md:block 44 (paragraph)
+msgid "If you don't have root privileges you can instead create the file `~/.config/systemd/user/numahop.service` with the content:"
+msgstr "Si vous n'avez pas les droits vous pouvez creez le fichier `~/.config/systemd/user/numahop.service` contenant:"
+
+#: docs/install/index.md:block 46 (paragraph)
+msgid "And instead use:"
+msgstr "Et utiliser les commandes:"
+
+#: docs/install/index.md:block 48 (paragraph)
+msgid "If everything worked correctly you can access the numahop graphical interface by connecting to your server. You can now go to the [Post-Installation](./post_install.md) chapter."
+msgstr "Si tous a fonctionne correctement vous pouvez acceder a l'interface graphique en vous connectant au serveur. Vous pouvez vous diriger vers le [guide de post installation](/developer/install/post_install)."
+
+#: docs/install/index.md:block 48 (paragraph)
+#, fuzzy
+msgid "[1]: https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html \"Elastic Documentation\""
+msgstr "[1]: https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html \"Elastic Documentation\""

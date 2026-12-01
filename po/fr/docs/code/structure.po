@@ -1,0 +1,130 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: docs/code/structure.md:block 1 (header)
+msgid "Code organization and structure."
+msgstr ""
+
+#: docs/code/structure.md:block 2 (header)
+msgid "Back-End"
+msgstr ""
+
+#: docs/code/structure.md:block 3 (paragraph)
+msgid "The root of the back end code is located at `src/main/java/fr/progilone/pgcn`."
+msgstr ""
+
+#: docs/code/structure.md:block 4 (paragraph)
+msgid "The logic is split up in two ways. Firstly the logic is split vertically in the stack by `repositories`, `services` and `controllers` (in ascending order) these are stored inside folders in the root:"
+msgstr ""
+
+#: docs/code/structure.md:block 5 (unordered list)
+msgid "`repositories`: Abstraction of storage methods. Can be stored inside the database or the file system."
+msgstr ""
+
+#: docs/code/structure.md:block 5 (unordered list)
+msgid "`services`: Core of the business logic."
+msgstr ""
+
+#: docs/code/structure.md:block 5 (unordered list)
+msgid "`web`: REST API containing the controllers. Makes the interface to the front-end."
+msgstr ""
+
+#: docs/code/structure.md:block 6 (paragraph)
+msgid "Then the logic is split horizontally by modules operating on a specific primitives. Most of them are pretty straight forward. All the modules are:"
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`es`: ElasticSearch module."
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`user`: users and their abilities (rights). The authentication is not handled there."
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`train`:"
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`lot`:"
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`library`:"
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`*configuration`: Modules managing dynamic configurations (configuration that can be edited at runtime)."
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`workflow`:"
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`delivery`:"
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`document`:"
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`statistics`:"
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`exchange`: archiving and diffusion of the document units."
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`sample`: Module managing the sample mode of digitalized documents. (No reason of being a separated module refactor needed)."
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`check`: Module managing automatic checks (Not triggered or performed by users)."
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`help`: Module managing the help page content."
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`imagemetadata`:"
+msgstr ""
+
+#: docs/code/structure.md:block 7 (unordered list)
+msgid "`multilotdelivery`:"
+msgstr ""
+
+#: docs/code/structure.md:block 8 (paragraph)
+msgid "There are also other folders in the root which store various configurations as java classes:"
+msgstr ""
+
+#: docs/code/structure.md:block 9 (unordered list)
+msgid "`security`: The configuration of spring security to allow login and"
+msgstr ""
+
+#: docs/code/structure.md:block 9 (unordered list)
+msgid "`config`: All configuration classes."
+msgstr ""
+
+#: docs/code/structure.md:block 10 (paragraph)
+msgid "The last folder in the root is the `domain` folder containing the data models organized by modules representing the different object stored in the database. We can also find additional classes in the folders `dto` and `jaxb`. The ones in `dto` are suffixed with `DTO` which are objects sent by the *Controller* (here a REST Controller) to the *View* (the front-end) and those contained in `jaxb` are pre-generated classes from schema definitions of the metadata formats used."
+msgstr ""
+
+#: docs/code/structure.md:block 11 (header)
+msgid "Front-End"
+msgstr ""
+
+#: docs/code/structure.md:block 12 (paragraph)
+msgid "The front-end root is located at `src/main/webapp`."
+msgstr ""
+
+#: docs/code/structure.md:block 13 (paragraph)
+msgid "The majority of the functionality is in the folder `script`."
+msgstr ""

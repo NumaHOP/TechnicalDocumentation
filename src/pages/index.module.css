@@ -1,0 +1,14 @@
+.manuals {
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.card {
+  height: 100%;
+  color: inherit;
+}
+
+.card:hover {
+  text-decoration: none;
+  border-color: var(--ifm-color-primary);
+}

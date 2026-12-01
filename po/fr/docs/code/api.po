@@ -1,0 +1,22 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: docs/code/api.md:block 1 (header)
+msgid "API auto documentation."
+msgstr ""
+
+#: docs/code/api.md:block 2 (quote)
+msgid "Note: The open-api auto documentation is incorect because NumaHOP doesn't respect the open-api specification causing some handlers to be merged into one in the documentation. This will be fixed when the api is redesigned see [#8](https://github.com/NumaHOP/NumaHOP/issues/8)."
+msgstr ""
+
+#: docs/code/api.md:block 3 (unordered list)
+msgid "[Open Api documentation](api/open-api.md)"
+msgstr ""
+
+#: docs/code/api.md:block 3 (unordered list)
+msgid "[Scraped documentation](api/scraped-api.md)"
+msgstr ""

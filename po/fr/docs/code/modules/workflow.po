@@ -1,0 +1,458 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: docs/code/modules/workflow.md:block 1 (header)
+msgid "The Workflow Module."
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 2 (paragraph)
+msgid "In this module the primitive we operate on are workflows. In NumaHOP workflows are tracking the life-cycle of document units."
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 3 (paragraph)
+msgid "A workflow is constituted of states. Each states is either processed automatically or require some user interaction in order to be processed. Some states are process automatically and don't require much user interaction such as the Diffusion, Archiving, Automatic Checks, or Delivery Waiting."
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 4 (paragraph)
+msgid "Once the condition required for the state to validate the workflow completes it and start the next state. Some states can also be processed in parallel such as diffusion and archiving states."
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 5 (paragraph)
+msgid "The workflow is configured with a workflow model. The workflow model to use on a document unit is configured either on the project, the lot, the train. It can also be defined on the document unit itself. If a workflow model is not present it will inherit the model of the parent document unit grouping. (project -> lot -> train -> document unit)"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 6 (header)
+msgid "Graph of the workflow"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 9 (header)
+msgid "Order of states"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "DOCUMENT_INITIALISATION"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "SLIPS_GENERATION"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "VALIDATION_CONDITION_REPORT"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "VALIDATION_SLIPS_CONDITION_REPORT"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "CONDITION_REPORT_BEFORE_DIGITIZATION"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "WAITING_FOR_DIGITIZATION"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "CONDITION_REPORT_AFTER_DIGITIZATION"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "WAITING_FOR_DELIVERY"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "WAITING_FOR_AUTOMATIC_CHECKS"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "WAITING_FOR_QUALITY_CONTROL"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "DOCUMENT_PREREJECTION"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "DOCUMENT_PREVALIDATION"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "DOCUMENT_VALIDATION"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "BIBLIOGRAPHIC_RECORDS_VALIDATION"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "CONTROL_REPPORTS"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "DOCUMENT_ARCHIVING"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "DOCUMENT_BROADCAST"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "DOCUMENT_BROADCAST_OMEKA"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "DOCUMENT_BROADCAST_DIGITAL_LIBRARY"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "DOCUMENT_BROADCAST_LOCAL"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 10 (unordered list)
+msgid "CLOSING_DOCUMENT"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 11 (paragraph)
+msgid "Special state as it is manually inserted in the workflow in case of a rejection of the state DOCUMENT_PREREJECTION:"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 12 (unordered list)
+msgid "WAITING_FOR_REDELIVERY"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 13 (paragraph)
+msgid "Each states holds a status:"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 14 (unordered list)
+msgid "NOT_STARTED"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 14 (unordered list)
+msgid "PENDING"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 14 (unordered list)
+msgid "FINISHED"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 14 (unordered list)
+msgid "CANCELED"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 14 (unordered list)
+msgid "FAILED"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 14 (unordered list)
+msgid "TO_WAIT"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 14 (unordered list)
+msgid "WAITING"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 14 (unordered list)
+msgid "WAITING_NEXT_COMPLETED"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 14 (unordered list)
+msgid "TO_SKIP"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 14 (unordered list)
+msgid "SKIPPED"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 15 (header)
+msgid "Module files Domain objects: Domain Ojects:"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 16 (unordered list)
+msgid "WorkflowModel"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 16 (unordered list)
+msgid "WorkflowGroup"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 16 (unordered list)
+msgid "WorkflowStateModel"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 16 (unordered list)
+msgid "WorkflowStateKey"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 16 (unordered list)
+msgid "WorkflowStateStatus"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 16 (unordered list)
+msgid "DocUnitWorkflow"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 16 (unordered list)
+msgid "DocUnitState (abstract class)."
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 16 (unordered list)
+msgid "All states classes implementation."
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 17 (paragraph)
+msgid "Services:"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 18 (unordered list)
+msgid "WorkflowModelService"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 18 (unordered list)
+msgid "WorkflowModelStateService"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 18 (unordered list)
+msgid "WorkflowService"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 18 (unordered list)
+msgid "DocUnitWorkflowService"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 18 (unordered list)
+msgid "WorkflowGroupService"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 18 (unordered list)
+msgid "WorkflowGroupValidationService"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 18 (unordered list)
+msgid "UiWorkflowService"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 18 (unordered list)
+msgid "UiWorkflowGroupService"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 18 (unordered list)
+msgid "UiWorkflowModelService"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 19 (paragraph)
+msgid "Controllers:"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 20 (unordered list)
+msgid "WorkflowController"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 20 (unordered list)
+msgid "WorkflowGroupController"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 20 (unordered list)
+msgid "WorkflowModelController"
+msgstr ""
+
+#: docs/code/modules/workflow.md:block 21 (paragraph)
+msgid "Workflow are created on a document unit when the workflows are started on the lot level. But once a workflow started its steps can't be modified. When creating a workflow we use a workflow model. Workflow models are a template of a workflow. Each state has different statuses when"
+msgstr ""
+
+#. mermaid diagram 1
+#: docs/code/modules/workflow.md:32
+msgctxt "mermaid"
+msgid "Legend"
+msgstr "Légende"
+
+#. mermaid diagram 1
+#: docs/code/modules/workflow.md:34
+msgctxt "mermaid"
+msgid "Auto. mandatory"
+msgstr "Auto. obligatoire"
+
+#. mermaid diagram 1
+#: docs/code/modules/workflow.md:35
+msgctxt "mermaid"
+msgid "Auto. optional"
+msgstr "Auto. optionnel"
+
+#. mermaid diagram 1
+#: docs/code/modules/workflow.md:36
+msgctxt "mermaid"
+msgid "Manual mandatory"
+msgstr "Manuel obligatoire"
+
+#. mermaid diagram 1
+#: docs/code/modules/workflow.md:37
+msgctxt "mermaid"
+msgid "Manual optional"
+msgstr "Manuel optionnel"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:50
+msgctxt "mermaid"
+msgid "Outside the workflow"
+msgstr "Hors Workflow"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:51
+msgctxt "mermaid"
+msgid "Import and creation of the document units"
+msgstr "Import et creation des UD"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:52
+msgctxt "mermaid"
+msgid "Condition report"
+msgstr "Realisation Constat d'etat"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:53
+msgctxt "mermaid"
+msgid "Automatic backup"
+msgstr "Sauvegarde automatique"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:55
+msgctxt "mermaid"
+msgid "Pre-digitization"
+msgstr "Pré Numerisation"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:56
+msgctxt "mermaid"
+msgid "Start"
+msgstr "Début"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:57
+msgctxt "mermaid"
+msgid "Slip generation"
+msgstr "Génération du bordereau"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:58
+msgctxt "mermaid"
+msgid "Condition report validation by the library"
+msgstr "Validation du constat d'état par la bibliothèque"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:59
+msgctxt "mermaid"
+msgid "Slip and condition report validation by the provider"
+msgstr "Validation bordereau et constat d'état par le prestataire"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:60
+msgctxt "mermaid"
+msgid "Condition report before digitization by the provider"
+msgstr "Réalisation d'un constat d'état avant numérisation par le prestataire"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:62
+msgctxt "mermaid"
+msgid "Digitization"
+msgstr "Numérisation"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:63
+msgctxt "mermaid"
+msgid "Waiting for digitization"
+msgstr "En attente de numérisation"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:64
+msgctxt "mermaid"
+msgid "Condition report after digitization by the provider"
+msgstr "Réalisation d'un constat d'état après numérisation par le prestataire"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:65
+msgctxt "mermaid"
+msgid "Delivery of the digitized documents"
+msgstr "Livraison des documents numérisés"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:66
+msgctxt "mermaid"
+msgid "Automatic checks"
+msgstr "Contrôles automatiques"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:67
+msgctxt "mermaid"
+msgid "Quality control"
+msgstr "Contrôles qualité"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:68
+msgctxt "mermaid"
+msgid "Document pre-rejection"
+msgstr "Pré-rejet du document"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:69
+msgctxt "mermaid"
+msgid "Document pre-validation"
+msgstr "Pré-validation du document"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:70
+msgctxt "mermaid"
+msgid "Document validation"
+msgstr "Validation du document"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:71
+msgctxt "mermaid"
+msgid "Control reports for the provider"
+msgstr "Rapport de contrôles pour le prestataire"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:73
+msgctxt "mermaid"
+msgid "Bibliographic record validation"
+msgstr "Validation de la notice du document"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:74
+msgctxt "mermaid"
+msgid "Fork or Join"
+msgstr ""
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:75
+msgctxt "mermaid"
+msgid "Diffusion"
+msgstr ""
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:76 docs/code/modules/workflow.md:77
+msgctxt "mermaid"
+msgid "Document archiving"
+msgstr "Archivage du document"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:78
+msgctxt "mermaid"
+msgid "Omeka diffusion of the document"
+msgstr "Diffusion Omeka du document"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:79
+msgctxt "mermaid"
+msgid "Local diffusion of the document"
+msgstr "Diffusion locale du document"
+
+#. mermaid diagram 2
+#: docs/code/modules/workflow.md:81
+msgctxt "mermaid"
+msgid "End of the workflow"
+msgstr "fin du workflow"

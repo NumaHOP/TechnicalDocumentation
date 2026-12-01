@@ -1,34 +1,40 @@
+alias i := install
+install:
+	npm ci
+
 alias b := build
-build:
-	./build_scripts/build.sh
+build: (generate-translations "fr")
+	npm run build
 
-alias ut := update-translation
-update-translation manual lang:
-	./build_scripts/update-translation.sh {{manual}} {{lang}}
+# Serve the site with live reload (one locale at a time, default: en).
+alias s := serve
+serve locale="en":
+	if [ "{{locale}}" != "en" ]; then python3 build_scripts/i18n generate {{locale}}; fi
+	npm run start -- --locale {{locale}}
 
-alias ui := update-include 
-update-include:
-	./build_scripts/update-include.sh
-
-alias it := init-translation 
-init-translation manual lang:
-	./build_scripts/init.sh {{manual}} {{lang}}
-
+# Serve the production build with every locale.
 alias o := open
 open: build
-	xdg-open manuals/index.html
+	npm run serve
 
-watch-build:
-	watchexec -d 1sec -c -e md,po -i '*/build-src/*' -i '*/po/*.po' -- ./build_scripts/build.sh
+# Update po/<locale>/ from the english pages (needs mdpo and gettext).
+alias et := extract-translations
+extract-translations locale="fr":
+	python3 build_scripts/i18n extract {{locale}}
 
-watch-include:
-	watchexec -d 1sec --watch 'developper_manual/assets' --watch 'user_manual/assets' -- ./build_scripts/update-include.sh
+# Write the translated pages of a locale from po/<locale>/ (needs mdpo).
+alias gt := generate-translations
+generate-translations locale="fr":
+	python3 build_scripts/i18n generate {{locale}}
 
-serve-html:
-	livereload --host localhost -p 9000 -t manuals/ -d manuals/ -w 1.0 
+# Extract the translatable UI strings (navbar, sidebar, pages) for a locale.
+alias wt := write-translations
+write-translations locale="fr":
+	npm run write-translations -- --locale {{locale}}
 
-[parallel]
-serve: watch-build serve-html watch-include
+alias ui := update-include
+update-include:
+	./build_scripts/update-include.sh
 
 vendor:
 	if [ ! -d vendor ]; then mkdir vendor; fi
