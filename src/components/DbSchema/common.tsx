@@ -1,7 +1,7 @@
 /**
  * Elements shared by the pages of the database schema.
  */
-import React, {useId, useMemo, useRef, type ReactNode} from 'react';
+import React, {useId, useRef, type ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
@@ -18,13 +18,20 @@ import {
 import {useEdgeHighlight} from './highlight';
 import styles from './styles.module.css';
 
+type Docs = NonNullable<ReturnType<typeof useActiveVersion>>['docs'];
+
+// Shared by the links: the tables have thousands of them.
+const docPathsCache = new WeakMap<Docs, Map<string, string>>();
+
 /** Path of the pages of the developer docs, by doc id. */
 function useDocPaths(): Map<string, string> {
-  const version = useActiveVersion('default');
-  return useMemo(
-    () => new Map(version?.docs.map((doc) => [doc.id, doc.path])),
-    [version],
-  );
+  const docs = useActiveVersion('default')?.docs ?? [];
+  let paths = docPathsCache.get(docs);
+  if (!paths) {
+    paths = new Map(docs.map((doc) => [doc.id, doc.path]));
+    docPathsCache.set(docs, paths);
+  }
+  return paths;
 }
 
 export function useDocPath(id: string): string {
@@ -196,7 +203,11 @@ export function SchemaDiagram({
   };
   return (
     <figure className={styles.diagram} data-diagram={id}>
-      {focus && <style>{focusStyle(id, focus)}</style>}
+      {focus && (
+        // Not as text: the build minifies the inline styles of the HTML, the
+        // text would differ from the rendered one and fail the hydration.
+        <style dangerouslySetInnerHTML={{__html: focusStyle(id, focus)}} />
+      )}
       <div ref={ref} className={styles.diagramClickable} onClick={open}>
         <ToolbarExtrasContext.Provider value={toggle}>
           <Mermaid value={value} />

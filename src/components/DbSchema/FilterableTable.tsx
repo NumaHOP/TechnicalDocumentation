@@ -1,8 +1,19 @@
 /**
  * HTML table with a filter field and sortable columns. Every row is rendered
  * server side, so that the search plugin indexes them.
+ *
+ * The filter hides the rows instead of removing them: the large tables (1371
+ * columns, each with links) would be mounted again when the filter is
+ * cleared. It is applied in a deferred render, the field stays responsive.
  */
-import React, {useId, useMemo, useState, type ReactNode} from 'react';
+import React, {
+  memo,
+  useDeferredValue,
+  useId,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 import Translate, {translate} from '@docusaurus/Translate';
 import {usePluralForm} from '@docusaurus/theme-common';
 
@@ -20,10 +31,24 @@ export type TableColumn<T> = {
 
 type Sort = {column: string; descending: boolean} | null;
 
-function matches<T>(row: T, columns: TableColumn<T>[], terms: string[]) {
-  const texts = columns.map((column) => column.text(row).toLowerCase());
-  return terms.every((term) => texts.some((text) => text.includes(term)));
-}
+type RowProps = {row: unknown; columns: TableColumn<unknown>[]};
+
+/** The cells of a row, rendered once: showing or hiding the row keeps them. */
+const Cells = memo(function Cells({row, columns}: RowProps): ReactNode {
+  return columns.map((column) => (
+    <td key={column.id} className={column.numeric ? styles.numeric : undefined}>
+      {column.render ? column.render(row) : column.text(row)}
+    </td>
+  ));
+});
+
+const Row = memo(function Row({hidden, ...props}: RowProps & {hidden: boolean}) {
+  return (
+    <tr hidden={hidden}>
+      <Cells {...props} />
+    </tr>
+  );
+});
 
 export default function FilterableTable<T>({
   rows,
@@ -41,18 +66,32 @@ export default function FilterableTable<T>({
   const filterId = useId();
   const {selectMessage} = usePluralForm();
 
-  const displayed = useMemo(() => {
-    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const result = rows.filter((row) => matches(row, columns, terms));
+  const deferredQuery = useDeferredValue(query);
+
+  // Lower case texts of the cells, by row.
+  const texts = useMemo(
+    () => new Map(rows.map((row) => [row, columns.map((c) => c.text(row).toLowerCase())])),
+    [rows, columns],
+  );
+
+  const sorted = useMemo(() => {
     const column = columns.find((c) => c.id === sort?.column);
-    if (column && sort) {
-      const compare = column.numeric
-        ? (a: T, b: T) => Number(column.text(a)) - Number(column.text(b))
-        : (a: T, b: T) => column.text(a).localeCompare(column.text(b));
-      result.sort((a, b) => (sort.descending ? compare(b, a) : compare(a, b)));
-    }
-    return result;
-  }, [rows, columns, query, sort]);
+    if (!column || !sort) return rows;
+    const compare = column.numeric
+      ? (a: T, b: T) => Number(column.text(a)) - Number(column.text(b))
+      : (a: T, b: T) => column.text(a).localeCompare(column.text(b));
+    return [...rows].sort((a, b) => (sort.descending ? compare(b, a) : compare(a, b)));
+  }, [rows, columns, sort]);
+
+  // Rows having every term of the filter in one of their cells.
+  const shown = useMemo(() => {
+    const terms = deferredQuery.toLowerCase().split(/\s+/).filter(Boolean);
+    return new Set(
+      rows.filter((row) =>
+        terms.every((term) => texts.get(row)!.some((text) => text.includes(term))),
+      ),
+    );
+  }, [rows, texts, deferredQuery]);
 
   const toggleSort = (id: string) =>
     setSort((current) =>
@@ -86,7 +125,7 @@ export default function FilterableTable<T>({
           />
           <span className={styles.filterCount} aria-live="polite">
             {selectMessage(
-              displayed.length,
+              shown.size,
               translate(
                 {
                   id: 'dbSchema.filter.count',
@@ -94,7 +133,7 @@ export default function FilterableTable<T>({
                   description:
                     'Number of rows displayed by a filtered table of the database schema, plural forms (of the displayed rows) separated by |',
                 },
-                {shown: displayed.length, total: rows.length},
+                {shown: shown.size, total: rows.length},
               ),
             )}
           </span>
@@ -132,18 +171,15 @@ export default function FilterableTable<T>({
             </tr>
           </thead>
           <tbody>
-            {displayed.map((row) => (
-              <tr key={rowKey(row)}>
-                {columns.map((column) => (
-                  <td
-                    key={column.id}
-                    className={column.numeric ? styles.numeric : undefined}>
-                    {column.render ? column.render(row) : column.text(row)}
-                  </td>
-                ))}
-              </tr>
+            {sorted.map((row) => (
+              <Row
+                key={rowKey(row)}
+                row={row}
+                columns={columns as TableColumn<unknown>[]}
+                hidden={!shown.has(row)}
+              />
             ))}
-            {!displayed.length && (
+            {!shown.size && (
               <tr>
                 <td colSpan={columns.length} className={styles.empty}>
                   <Translate
