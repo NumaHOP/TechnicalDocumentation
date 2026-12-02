@@ -9,10 +9,14 @@
  *
  * It does not report on the usage of the API in the front-end yet.
  *
- * Usage: node developper_manual/scripts/grep_api/index.mjs <NumaHOP source> -o <markdown>
+ * The links to the implementations point to the scraped revision of NumaHOP
+ * (its tag, or its commit), the paths change between the versions.
+ *
+ * Usage: node developper_manual/scripts/grep_api/index.mjs <NumaHOP source> -o <markdown> [--ref <git ref>]
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {parseArgs} from 'node:util';
 import {Language, Parser, Query} from 'web-tree-sitter';
@@ -67,6 +71,17 @@ const HANDLER_QUERY = `
     body: (_) @body
 ) @method
 `;
+
+/** The tag of the checked out revision of the source, or its commit. */
+function sourceRef(source) {
+  const git = (...args) => {
+    const result = spawnSync('git', ['-C', source, ...args], {encoding: 'utf8'});
+    return result.status === 0 ? result.stdout.trim() : '';
+  };
+  const ref = git('describe', '--tags', '--exact-match', 'HEAD') || git('rev-parse', 'HEAD');
+  if (!ref) fail(`${source}: not a git checkout, give the revision with --ref.`);
+  return ref;
+}
 
 function fail(message) {
   console.error(message);
@@ -186,8 +201,8 @@ class Handler {
     });
   }
 
-  locationLink() {
-    return `https://github.com/NumaHOP/NumaHOP/blob/master/${this.controller.filePath}#L${this.start}-L${this.end}`;
+  locationLink(ref) {
+    return `https://github.com/NumaHOP/NumaHOP/blob/${ref}/${this.controller.filePath}#L${this.start}-L${this.end}`;
   }
 }
 
@@ -254,13 +269,13 @@ class Route {
     return table;
   }
 
-  renderContent() {
+  renderContent(ref) {
     const method = `<span api-method=${this.method}>${this.method}</span>`;
     const title = this.param.length
       ? `${method} ${this.path}?${this.param.join('&')}`
       : `${method} ${this.path}`;
     const {implementation} = this;
-    const impl = `**Implementation:** [${implementation.controller.name()}](${implementation.locationLink()})`;
+    const impl = `**Implementation:** [${implementation.controller.name()}](${implementation.locationLink(ref)})`;
     const returnType =
       implementation.returnType && implementation.returnType !== 'void'
         ? `**Response Body:** ${escape(implementation.returnType)}`
@@ -305,13 +320,13 @@ class RouteIndex {
   }
 }
 
-function renderGroup({path: routePath, methods}) {
+function renderGroup({path: routePath, methods}, ref) {
   let markdown = `---\n# ${routePath}\n`;
   if ([...methods.values()].some((routes) => routes.length > 1)) {
     markdown += '\n> Doesn\'t respect oas v3.1.\n\n';
   }
   for (const routes of methods.values()) {
-    for (const route of routes) markdown += `${route.renderContent()}\n`;
+    for (const route of routes) markdown += `${route.renderContent(ref)}\n`;
   }
   return markdown;
 }
@@ -319,7 +334,7 @@ function renderGroup({path: routePath, methods}) {
 async function main() {
   const {values, positionals} = parseArgs({
     allowPositionals: true,
-    options: {output: {type: 'string', short: 'o'}},
+    options: {output: {type: 'string', short: 'o'}, ref: {type: 'string'}},
   });
   const [source] = positionals;
   if (!source || !values.output) {
@@ -329,6 +344,7 @@ async function main() {
     fs.existsSync(root),
   );
   if (!backEnd) fail(`${source}: no NumaHOP java sources found.`);
+  const ref = values.ref ?? sourceRef(source);
 
   await Parser.init();
   const java = await Language.load(require.resolve('tree-sitter-java/tree-sitter-java.wasm'));
@@ -356,7 +372,7 @@ async function main() {
     '> This documentation page is temporary. When the api will be compliant the the oas v3.1 specification this page will be removed.\n',
     // No list of the routes: the table of contents of the page lists them.
     '# Api End Points\n',
-    ...index.groups().map(renderGroup),
+    ...index.groups().map((group) => renderGroup(group, ref)),
   ].join('');
   fs.writeFileSync(values.output, markdown);
   console.log('Done');
