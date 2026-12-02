@@ -52,3 +52,9 @@ write-translations locale="fr":
 alias ui := update-include
 update-include:
 	npm run update-include
+
+# Backport a page of docs/ to the released versions, down to `to` (default:
+# the oldest one of the site).
+alias bp := backport
+backport page to="":
+	npm run backport -- {{page}} {{ if to != "" { "--to " + to } else { "" } }}
