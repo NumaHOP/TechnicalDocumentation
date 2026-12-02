@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import type * as OpenApiPlugin from 'docusaurus-plugin-openapi-docs';
 import mdbookCompat from './src/remark/mdbook-compat';
 
 const repositoryUrl = 'https://github.com/NumaHOP/Documentation';
@@ -38,6 +39,7 @@ const config: Config = {
 
   themes: [
     '@docusaurus/theme-mermaid',
+    'docusaurus-theme-openapi-docs',
     [
       '@easyops-cn/docusaurus-search-local',
       {
@@ -59,6 +61,8 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           beforeDefaultRemarkPlugins: [mdbookCompat],
           editUrl: `${repositoryUrl}/edit/main/`,
+          // Pages of the OpenAPI endpoints, the other docs are unchanged.
+          docItemComponent: '@theme/ApiItem',
         },
         blog: false,
         theme: {
@@ -69,6 +73,29 @@ const config: Config = {
   ],
 
   plugins: [
+    // The OpenAPI pages, generated from the specification of NumaHOP by
+    // `npm run generate-api` (see build_scripts/openapi).
+    [
+      'docusaurus-plugin-openapi-docs',
+      {
+        id: 'openapi',
+        docsPluginId: 'classic',
+        config: {
+          numahop: {
+            specPath: 'docs/code/api/_openapi.json',
+            outputDir: 'docs/code/api/openapi',
+            // No NumaHOP server to send the requests to.
+            hideSendButton: true,
+            sidebarOptions: {
+              groupPathsBy: 'tag',
+              categoryLinkSource: 'tag',
+            },
+          } satisfies OpenApiPlugin.Options,
+        },
+      },
+    ],
+    // Styles of the OpenAPI theme.
+    'docusaurus-plugin-sass',
     [
       '@docusaurus/plugin-content-docs',
       {

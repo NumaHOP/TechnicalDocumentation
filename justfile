@@ -3,12 +3,12 @@ install:
 	npm ci
 
 alias b := build
-build: generate-schema (generate-translations "fr")
+build: generate-schema generate-api (generate-translations "fr")
 	npm run build
 
 # Serve the site with live reload (one locale at a time, default: en).
 alias s := serve
-serve locale="en": generate-schema
+serve locale="en": generate-schema generate-api
 	if [ "{{locale}}" != "en" ]; then npm run generate-translations -- {{locale}}; fi
 	npm run start -- --locale {{locale}}
 
@@ -31,6 +31,11 @@ generate-translations locale="fr":
 alias gs := generate-schema
 generate-schema:
 	npm run generate-schema
+
+# Write the OpenAPI pages from developper_manual/assets/api.json.
+alias ga := generate-api
+generate-api:
+	npm run generate-api
 
 # Extract the translatable UI strings (navbar, sidebar, pages) for a locale.
 alias wt := write-translations
