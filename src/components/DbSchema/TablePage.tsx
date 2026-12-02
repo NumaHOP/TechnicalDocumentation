@@ -15,16 +15,17 @@ import {
   SchemaDiagram,
   TableLink,
   useDocPath,
+  SchemaProvider,
   useTablesCount,
   yesNo,
 } from './common';
 import {
-  childForeignKeys,
-  closeTables,
-  getTable,
+  useSchema,
   type Column,
   type ForeignKey,
   type Index,
+  type Schema,
+  type SchemaData,
   type Table,
 } from './data';
 import {erDiagram, keyMarkers} from './diagram';
@@ -32,7 +33,7 @@ import FilterableTable, {type TableColumn} from './FilterableTable';
 import {foreignKeyColumns} from './foreignKeyColumns';
 import styles from './styles.module.css';
 
-function columnsColumns(table: Table): TableColumn<Column>[] {
+function columnsColumns(schema: Schema, table: Table): TableColumn<Column>[] {
   const parents = (column: Column) =>
     table.foreignKeys
       .filter((fk) => fk.columns.includes(column.name))
@@ -41,7 +42,7 @@ function columnsColumns(table: Table): TableColumn<Column>[] {
         column: fk.referencedColumns[fk.columns.indexOf(column.name)]!,
       }));
   const children = (column: Column) =>
-    childForeignKeys(table.name)
+    schema.childForeignKeys(table.name)
       .filter((fk) => fk.referencedColumns.includes(column.name))
       .map((fk) => ({
         table: fk.table,
@@ -172,7 +173,8 @@ function Relationships({table}: {table: Table}): ReactNode {
   const [degree, setDegree] = useState(1);
   const tablesCount = useTablesCount();
   const explorer = `${useDocPath('database/schema/explorer')}?table=${table.name}`;
-  const close = [1, 2].map((d) => closeTables(table.name, d));
+  const schema = useSchema();
+  const close = [1, 2].map((d) => schema.closeTables(table.name, d));
   if (close[0]!.size === 1) {
     return (
       <>
@@ -184,7 +186,7 @@ function Relationships({table}: {table: Table}): ReactNode {
           </Translate>
         </p>
         <SchemaDiagram
-          value={erDiagram([table.name], {focus: table.name, attributes: 'all'})}
+          value={erDiagram(schema, [table.name], {focus: table.name, attributes: 'all'})}
           focus={table.name}
         />
       </>
@@ -230,7 +232,7 @@ function Relationships({table}: {table: Table}): ReactNode {
       <SchemaDiagram
         key={degree}
         focus={table.name}
-        value={erDiagram(close[degree - 1]!.keys(), {
+        value={erDiagram(schema, close[degree - 1]!.keys(), {
           focus: table.name,
           distances: close[degree - 1],
           // The keys of 70 tables would make the diagram unreadable.
@@ -250,8 +252,9 @@ function Relationships({table}: {table: Table}): ReactNode {
   );
 }
 
-export default function TablePage({name}: {name: string}): ReactNode {
-  const table = getTable(name);
+function TableContent({name}: {name: string}): ReactNode {
+  const schema = useSchema();
+  const table = schema.getTable(name);
   return (
     <>
       {table.comment && <p>{table.comment}</p>}
@@ -277,7 +280,7 @@ export default function TablePage({name}: {name: string}): ReactNode {
       </Heading>
       <FilterableTable
         rows={table.columns}
-        columns={columnsColumns(table)}
+        columns={columnsColumns(schema, table)}
         rowKey={(column) => column.name}
         filter={table.columns.length > 10}
       />
@@ -328,7 +331,7 @@ export default function TablePage({name}: {name: string}): ReactNode {
             Referenced by
           </Translate>
         }
-        rows={childForeignKeys(table.name)}
+        rows={schema.childForeignKeys(table.name)}
         empty={
           <Translate id="dbSchema.table.noReferencedBy" description="Displayed on the page of a database table no foreign key references">
             No table references this table.
@@ -343,5 +346,20 @@ export default function TablePage({name}: {name: string}): ReactNode {
       </Heading>
       <Relationships table={table} />
     </>
+  );
+}
+
+/** Page of a table, with the schema of its version (its _schema.json). */
+export default function TablePage({
+  schema,
+  name,
+}: {
+  schema: SchemaData;
+  name: string;
+}): ReactNode {
+  return (
+    <SchemaProvider data={schema}>
+      <TableContent name={name} />
+    </SchemaProvider>
   );
 }

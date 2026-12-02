@@ -31,8 +31,9 @@ hide_table_of_contents: true
 # ${name}
 
 import TablePage from '@site/src/components/DbSchema/TablePage';
+import schema from '../_schema.json';
 
-<TablePage name="${name}" />
+<TablePage schema={schema} name="${name}" />
 `;
 
 function parse(file) {

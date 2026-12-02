@@ -2,7 +2,7 @@
  * Mermaid entity relationship diagrams of the schema. They are built from
  * the data only, nothing in them is translated.
  */
-import {getTable, isPrimaryKey, tables, type ForeignKey, type Table} from './data';
+import {isPrimaryKey, type ForeignKey, type Schema, type Table} from './data';
 
 export type Attributes = 'all' | 'keys' | 'none';
 
@@ -48,8 +48,8 @@ function entity(table: Table, attributes: Attributes, shown: Set<string>) {
  * are unique). The line is solid when the columns are part of the primary
  * key of the child (identifying relationship).
  */
-function relationship(fk: ForeignKey): string {
-  const child = getTable(fk.table);
+function relationship(schema: Schema, fk: ForeignKey): string {
+  const child = schema.getTable(fk.table);
   const columns = child.columns.filter((c) => fk.columns.includes(c.name));
   const childSide = isUnique(child, fk.columns) ? '|o' : '}o';
   const parentSide = columns.some((c) => c.nullable) ? 'o|' : '||';
@@ -82,6 +82,7 @@ function isOnPath(fk: ForeignKey, distances: Map<string, number>): boolean {
  * ELK layout without `distances`.
  */
 export function erDiagram(
+  schema: Schema,
   names: Iterable<string>,
   {
     focus,
@@ -98,7 +99,7 @@ export function erDiagram(
   },
 ): string {
   const included = new Set(names);
-  const shown = tables.filter((table) => included.has(table.name));
+  const shown = schema.tables.filter((table) => included.has(table.name));
   const fks = shown
     .flatMap((table) => table.foreignKeys)
     .filter((fk) => included.has(fk.referencedTable))
@@ -125,6 +126,6 @@ export function erDiagram(
         keyColumns.get(table.name)!,
       ),
     ),
-    ...fks.map(relationship),
+    ...fks.map((fk) => relationship(schema, fk)),
   ].join('\n');
 }

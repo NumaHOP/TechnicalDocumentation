@@ -14,19 +14,17 @@ import {
   Code,
   labels,
   SchemaDiagram,
+  SchemaProvider,
   TableLink,
   useDocPath,
   useTablesCount,
   yesNo,
 } from './common';
 import {
-  childNames,
-  foreignKeys,
-  insertionOrder,
   parentNames,
-  selfReferencing,
-  tables,
+  useSchema,
   type Column,
+  type SchemaData,
   type Table,
 } from './data';
 import {erDiagram, keyMarkers} from './diagram';
@@ -35,7 +33,8 @@ import FilterableTable, {type TableColumn} from './FilterableTable';
 import {foreignKeyColumns} from './foreignKeyColumns';
 import styles from './styles.module.css';
 
-const columnCount = tables.reduce((sum, table) => sum + table.columns.length, 0);
+const columnCount = (tables: Table[]) =>
+  tables.reduce((sum, table) => sum + table.columns.length, 0);
 
 type SchemaPageId = 'index' | 'relationships' | 'explorer' | 'order';
 
@@ -72,7 +71,9 @@ function SchemaLinks({current}: {current: SchemaPageId}): ReactNode {
  * Overview of the schema: the tables, columns and foreign keys in tabs (the
  * query string "view" selects one).
  */
-export function SchemaPage(): ReactNode {
+function SchemaOverview(): ReactNode {
+  const schema = useSchema();
+  const {tables, foreignKeys} = schema;
   const tablesCount = useTablesCount();
   const columns: TableColumn<Table>[] = [
     {
@@ -97,7 +98,7 @@ export function SchemaPage(): ReactNode {
     {
       id: 'children',
       label: labels.children(),
-      text: (table) => String(childNames(table.name).length),
+      text: (table) => String(schema.childNames(table.name).length),
       numeric: true,
     },
   ];
@@ -112,7 +113,7 @@ export function SchemaPage(): ReactNode {
           description="Introduction of the database schema"
           values={{
             tables: tablesCount(tables.length),
-            columns: columnCount,
+            columns: columnCount(tables),
             foreignKeys: foreignKeys.length,
             migrations: (
               <Link to={useDocPath('database/migrations')}>
@@ -134,7 +135,7 @@ export function SchemaPage(): ReactNode {
         </TabItem>
         <TabItem
           value="columns"
-          label={`${translate({id: 'dbSchema.columns.title', message: 'Columns'})} (${columnCount})`}>
+          label={`${translate({id: 'dbSchema.columns.title', message: 'Columns'})} (${columnCount(tables)})`}>
           <ColumnsSearch />
         </TabItem>
         <TabItem
@@ -150,6 +151,7 @@ export function SchemaPage(): ReactNode {
 type ColumnRow = {table: Table; column: Column};
 
 function ColumnsSearch(): ReactNode {
+  const {tables} = useSchema();
   const rows: ColumnRow[] = tables.flatMap((table) =>
     table.columns.map((column) => ({table, column})),
   );
@@ -230,6 +232,7 @@ function ColumnsSearch(): ReactNode {
 }
 
 function ForeignKeysSearch(): ReactNode {
+  const {foreignKeys} = useSchema();
   const columns = foreignKeyColumns();
   return (
     <>
@@ -250,10 +253,12 @@ function ForeignKeysSearch(): ReactNode {
   );
 }
 
-export function RelationshipsPage(): ReactNode {
+function Relationships(): ReactNode {
+  const schema = useSchema();
+  const {tables} = schema;
   const tablesCount = useTablesCount();
   const linked = tables.filter(
-    (table) => table.foreignKeys.length || childNames(table.name).length,
+    (table) => table.foreignKeys.length || schema.childNames(table.name).length,
   );
   const orphans = tables.filter((table) => !linked.includes(table));
   return (
@@ -267,7 +272,7 @@ export function RelationshipsPage(): ReactNode {
         </Translate>
       </p>
       <SchemaLinks current="relationships" />
-      <SchemaDiagram value={erDiagram(linked.map((t) => t.name), {attributes: 'none'})} />
+      <SchemaDiagram value={erDiagram(schema, linked.map((t) => t.name), {attributes: 'none'})} />
 
       <Heading as="h2" id="orphans">
         <Translate
@@ -307,7 +312,8 @@ function TableList({tables: list}: {tables: Table[]}): ReactNode {
   );
 }
 
-export function OrderPage(): ReactNode {
+function Order(): ReactNode {
+  const {insertionOrder, selfReferencing} = useSchema();
   const tablesCount = useTablesCount();
   const {tables: order, deferred} = insertionOrder;
   return (
@@ -386,7 +392,7 @@ export function OrderPage(): ReactNode {
   );
 }
 
-export function ExplorerPage(): ReactNode {
+function ExplorerContent(): ReactNode {
   return (
     <>
       <p>
@@ -401,3 +407,19 @@ export function ExplorerPage(): ReactNode {
     </>
   );
 }
+
+/** A page of the schema, with the data of its version (its _schema.json). */
+function withSchema(Page: () => ReactNode) {
+  return function SchemaPageWithData({schema}: {schema: SchemaData}): ReactNode {
+    return (
+      <SchemaProvider data={schema}>
+        <Page />
+      </SchemaProvider>
+    );
+  };
+}
+
+export const SchemaPage = withSchema(SchemaOverview);
+export const RelationshipsPage = withSchema(Relationships);
+export const OrderPage = withSchema(Order);
+export const ExplorerPage = withSchema(ExplorerContent);
