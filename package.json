@@ -19,7 +19,8 @@
     "extract-translations": "node build_scripts/i18n/index.mjs extract",
     "generate-translations": "node build_scripts/i18n/index.mjs generate",
     "scrape-api": "node developper_manual/scripts/grep_api/index.mjs",
-    "update-include": "bash build_scripts/update-include.sh"
+    "update-include": "bash build_scripts/update-include.sh",
+    "release": "node build_scripts/release.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

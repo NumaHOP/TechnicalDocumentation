@@ -1,0 +1,320 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: versioned_docs/version-26.09/code/index.md:block 1 (header)
+msgid "NumaHOP Architecture"
+msgstr "Architecture de NumaHOP"
+
+#: versioned_docs/version-26.09/code/index.md:block 3 (header)
+msgid "NumaHOP Data Input/Output"
+msgstr "Schéma d’Entrées Sorties"
+
+#: versioned_docs/version-26.09/code/index.md:block 6 (header)
+msgid "Usefull external documentation"
+msgstr "Documentations externes utiles"
+
+#: versioned_docs/version-26.09/code/index.md:block 7 (unordered list)
+msgid "[angularjs](https://code.angularjs.org/1.5.8/docs/api/)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/index.md:block 7 (unordered list)
+msgid "[springboot](https://docs.spring.io/spring-boot/3.5/index.html)"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:5
+msgctxt "mermaid"
+msgid "Angular Front-End"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:6
+msgctxt "mermaid"
+msgid "View"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:7 versioned_docs/version-26.09/code/index.md:18
+msgctxt "mermaid"
+msgid "Services"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:10
+msgctxt "mermaid"
+msgid "External"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:11
+msgctxt "mermaid"
+msgid "Mails"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:12
+msgctxt "mermaid"
+msgid "Exports Targets"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:15
+msgctxt "mermaid"
+msgid "BackEnd"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:16
+msgctxt "mermaid"
+msgid "Java Application"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:17
+msgctxt "mermaid"
+msgid "Rest Controllers"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:19
+msgctxt "mermaid"
+msgid "Repository"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:21
+msgctxt "mermaid"
+msgid "Elastic Search"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:22
+msgctxt "mermaid"
+msgid "MariaDB"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:23
+msgctxt "mermaid"
+msgid "disk storage"
+msgstr ""
+
+#. mermaid diagram 1
+#: versioned_docs/version-26.09/code/index.md:27
+msgctxt "mermaid"
+msgid "REST API"
+msgstr ""
+
+#. mermaid diagram 2
+#: versioned_docs/version-26.09/code/index.md:44
+msgctxt "mermaid"
+msgid "Legend"
+msgstr ""
+
+#. mermaid diagram 2
+#: versioned_docs/version-26.09/code/index.md:46
+msgctxt "mermaid"
+msgid "Connection Wished"
+msgstr ""
+
+#. mermaid diagram 2
+#: versioned_docs/version-26.09/code/index.md:47
+msgctxt "mermaid"
+msgid "Protocol"
+msgstr ""
+
+#. mermaid diagram 2
+#: versioned_docs/version-26.09/code/index.md:48
+msgctxt "mermaid"
+msgid "DataCategory"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:54
+msgctxt "mermaid"
+msgid "Inputs"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:55
+msgctxt "mermaid"
+msgid "Koha"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:56
+msgctxt "mermaid"
+msgid "Horizon"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:57
+msgctxt "mermaid"
+msgid "ALMA"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:58
+msgctxt "mermaid"
+msgid "OpenRefine"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:59
+msgctxt "mermaid"
+msgid "Calames"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:60
+msgctxt "mermaid"
+msgid ""
+"Manual\n"
+"Creation"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:62
+msgctxt "mermaid"
+msgid ""
+"Digitization\n"
+"Provider"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:64
+msgctxt "mermaid"
+msgid ""
+"Internal\n"
+"Digitization"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:66
+msgctxt "mermaid"
+msgid "IIIF Server"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:67
+msgctxt "mermaid"
+msgid "Images"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:68
+msgctxt "mermaid"
+msgid "MetaData"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:70
+msgctxt "mermaid"
+msgid "NumaHOP"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:71
+msgctxt "mermaid"
+msgid "Outputs"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:72
+msgctxt "mermaid"
+msgid "Manual"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:73
+msgctxt "mermaid"
+msgid "Dedicated SFTP"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:74
+msgctxt "mermaid"
+msgid "Basic SFTP"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:75
+msgctxt "mermaid"
+msgid "S3 API"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:76
+msgctxt "mermaid"
+msgid "Internet Archive"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:77
+msgctxt "mermaid"
+msgid "OmekaS"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:78
+msgctxt "mermaid"
+msgid "Limgalery"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:79
+msgctxt "mermaid"
+msgid "Cantaloup"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:80
+msgctxt "mermaid"
+msgid "S3 Buckets"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:81
+msgctxt "mermaid"
+msgid "CINES"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:82
+msgctxt "mermaid"
+msgid "Custom Server"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:85
+msgctxt "mermaid"
+msgid "MarcXML"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:87
+msgctxt "mermaid"
+msgid "EAD"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:89
+msgctxt "mermaid"
+msgid "CSV, JSON"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:91
+msgctxt "mermaid"
+msgid "iiif"
+msgstr ""
+
+#. mermaid diagram 3
+#: versioned_docs/version-26.09/code/index.md:92
+msgctxt "mermaid"
+msgid "Jp2, TIF, PDF, Jpg"
+msgstr ""

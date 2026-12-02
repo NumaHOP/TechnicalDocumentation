@@ -1,0 +1,90 @@
+{
+  "version.label": {
+    "message": "26.09",
+    "description": "The label for version 26.09"
+  },
+  "sidebar.developer.category.Installation": {
+    "message": "Installation",
+    "description": "The label for category 'Installation' in sidebar 'developer'"
+  },
+  "sidebar.developer.category.Code & Architecture": {
+    "message": "Code et Architecture",
+    "description": "The label for category 'Code & Architecture' in sidebar 'developer'"
+  },
+  "sidebar.developer.category.Structure": {
+    "message": "Structure",
+    "description": "The label for category 'Structure' in sidebar 'developer'"
+  },
+  "sidebar.developer.category.REST API": {
+    "message": "API REST",
+    "description": "The label for category 'REST API' in sidebar 'developer'"
+  },
+  "sidebar.developer.category.Database": {
+    "message": "Base de données",
+    "description": "The label for category 'Database' in sidebar 'developer'"
+  },
+  "sidebar.developer.category.Appendix": {
+    "message": "Annexe",
+    "description": "The label for category 'Appendix' in sidebar 'developer'"
+  },
+  "sidebar.developer.doc.Static Configuration": {
+    "message": "Configuration",
+    "description": "The label for the doc item 'Static Configuration' in sidebar 'developer', linking to the doc install/config"
+  },
+  "sidebar.developer.doc.Post Installation": {
+    "message": "Post-Installation",
+    "description": "The label for the doc item 'Post Installation' in sidebar 'developer', linking to the doc install/post_install"
+  },
+  "sidebar.developer.doc.Docker Usage": {
+    "message": "Utilisation de Docker",
+    "description": "The label for the doc item 'Docker Usage' in sidebar 'developer', linking to the doc install/docker_usage"
+  },
+  "sidebar.developer.doc.DocUnit": {
+    "message": "DocUnit",
+    "description": "The label for the doc item 'DocUnit' in sidebar 'developer', linking to the doc code/modules/docunit"
+  },
+  "sidebar.developer.doc.Workflow": {
+    "message": "Workflow",
+    "description": "The label for the doc item 'Workflow' in sidebar 'developer', linking to the doc code/modules/workflow"
+  },
+  "sidebar.developer.doc.OpenAPI": {
+    "message": "OpenAPI",
+    "description": "The label for the doc item 'OpenAPI' in sidebar 'developer', linking to the doc code/api/open-api"
+  },
+  "sidebar.developer.doc.Scraped API": {
+    "message": "API extraite du code",
+    "description": "The label for the doc item 'Scraped API' in sidebar 'developer', linking to the doc code/api/scraped-api"
+  },
+  "sidebar.developer.doc.FileSystem": {
+    "message": "Système de fichier",
+    "description": "The label for the doc item 'FileSystem' in sidebar 'developer', linking to the doc code/file_storage"
+  },
+  "sidebar.developer.doc.Migrations": {
+    "message": "Migrations",
+    "description": "The label for the doc item 'Migrations' in sidebar 'developer', linking to the doc database/migrations"
+  },
+  "sidebar.developer.doc.Contributing": {
+    "message": "Contribuer",
+    "description": "The label for the doc item 'Contributing' in sidebar 'developer', linking to the doc contrib"
+  },
+  "sidebar.developer.doc.Glossary": {
+    "message": "Glossaire",
+    "description": "The label for the doc item 'Glossary' in sidebar 'developer', linking to the doc appendix/glossary"
+  },
+  "sidebar.developer.doc.Contributors": {
+    "message": "Contributeurs",
+    "description": "The label for the doc item 'Contributors' in sidebar 'developer', linking to the doc appendix/contributors"
+  },
+  "sidebar.developer.doc.Design Chart": {
+    "message": "Charte graphique",
+    "description": "The label for the doc item 'Design Chart' in sidebar 'developer', linking to the doc appendix/design"
+  },
+  "sidebar.developer.doc.User Manuals": {
+    "message": "Manuels Utilisateurs",
+    "description": "The label for the doc item 'User Manuals' in sidebar 'developer', linking to the doc appendix/old_manuals"
+  },
+  "sidebar.developer.category.Schema": {
+    "message": "Schéma",
+    "description": "The label for category 'Schema' in sidebar 'developer'"
+  }
+}

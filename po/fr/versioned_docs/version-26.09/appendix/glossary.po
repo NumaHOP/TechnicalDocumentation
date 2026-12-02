@@ -1,0 +1,146 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 1 (header)
+msgid "Glossary"
+msgstr "Glossaire"
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 2 (paragraph)
+msgid "All definition for terms and acronyms used in this documentation."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 3 (paragraph)
+msgid "**PGCN**: *Plateforme de Gestion de Contenu Numérisé*. Original name of NumaHOP."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 4 (paragraph)
+msgid "**OCR** : *Optical Character Recognition*. Process by which text is recognized on images."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 5 (header)
+msgid "Metadata standards and file formats"
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 6 (paragraph)
+msgid "**METS** : *Metata-Data Encoding and Transportation Standard* An XML [standard](https://www.loc.gov/standards/mets/)."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 7 (paragraph)
+msgid "**EAD** : *Encoded Archival Description*."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 8 (paragraph)
+msgid "**DC** : *DublinCore* Small Set of core metadata for bibliographic units [User Guide](https://www.dublincore.org/resources/userguide/)."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 9 (paragraph)
+msgid "**SIP** : *Submission Information Package* A file describing a package to be archived."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 10 (paragraph)
+msgid "**AIP** : *Archival Information Package* A file representing an archived packaged."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 11 (paragraph)
+msgid "**XSD** : *XML Schema Definition* An XML file describing an XML format allowing an XML parser to verify a file is well formed according to a standard."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 12 (paragraph)
+msgid "**MARC**: Format for bibliographic data [Spec](https://www.loc.gov/marc/bibliographic/)."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 13 (paragraph)
+msgid "**ALTO** : *Analyzed Layout and Text Object*."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 14 (header)
+msgid "Protocols"
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 15 (paragraph)
+msgid "**OAI-PMH** : *Open Archives Initiative Protocol for Metadata Harvesting* [Spec](https://www.openarchives.org/OAI/openarchivesprotocol.html)."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 16 (paragraph)
+msgid "**Z39.50** : A protocol to searching and retrieving data in databases between servers over TCP/IP."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 17 (paragraph)
+msgid "**IIIF** : A REST API for requesting documents and their images [SPEC](https://iiif.io/api/)."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 18 (header)
+msgid "NumaHOP Vocabulary"
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 19 (paragraph)
+msgid "**Digitalization service provider**: The company(for external digitalization) or service (internal digitalization) doing the digitalization process."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 20 (paragraph)
+msgid "**Document Unit**: Also referred as `Doc Unit` or `DU`; A Document or part of a document for collections to be processed by NumaHOP."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 21 (paragraph)
+msgid "**Workflow**: Steps the Document Unit takes trough NumaHOP. Can be defined at the project level, or the bundle level."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 22 (paragraph)
+msgid "**Notice**: Bibliographic meta-datas attached to a DU."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 23 (paragraph)
+msgid "**Condition Report**: A check of the state of the document after it was manipulated during the digitalization process."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 24 (paragraph)
+msgid "**Delivery**: The step where the digitalized documents are deposited into NumaHOP and attached to the correct Document Unit."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 25 (paragraph)
+msgid "**Import**: The step where we create the Document Unit."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 26 (header)
+msgid "Grouping of Document Units"
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 27 (paragraph)
+msgid "**Project**: A project is usually a set of documents to be digitalized by the same provider."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 28 (paragraph)
+msgid "**Bundle**: A physical set of Documentary Units averaging around 20 to 50 documents."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 29 (paragraph)
+msgid "**Train**: As in digitalization train. Smaller set of document for insurance reason."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 30 (paragraph)
+msgid "All sets of grouping are not necessarily useful for all use cases. For smaller volume of documents in a project the train is not as useful."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 31 (header)
+msgid "Design Pattenrn jargon"
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 32 (paragraph)
+msgid "**DTO**: *Data Transfer Object* an object traveling between the view and the controller."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 33 (paragraph)
+msgid "**Service**: Class containing business logic."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 34 (paragraph)
+msgid "**Repository**: Class abstracting a storage method (database, elasticsearch or file system)."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/glossary.md:block 35 (paragraph)
+msgid "**Mapper**: Class performing mapping from a domain object to another."
+msgstr ""

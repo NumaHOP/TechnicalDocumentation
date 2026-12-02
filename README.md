@@ -72,6 +72,40 @@ just serve      # english
 just serve fr   # french
 ```
 
+## Versions.
+
+The developer manual has a version per NumaHOP release
+([Docusaurus versioning](https://docusaurus.io/docs/versioning)); the release
+notes are not versioned.
+
+| Version         | Pages                                | Address                  |
+|-----------------|--------------------------------------|--------------------------|
+| Next (master)   | `docs/`                              | `/developer/next/`, "unreleased" banner, not indexed |
+| Latest release  | `versioned_docs/version-<YY.MM>/`    | `/developer/`            |
+| Older releases  | `versioned_docs/version-<YY.MM>/`    | `/developer/<YY.MM>/`    |
+
+Edit `docs/`: it becomes the next release. Each version has its reference data
+in `reference/<version>/` (`schema.xml`, `foreign_keys.xml`, `api.json`, see
+below), its PO files in `po/<lang>/versioned_docs/version-<YY.MM>/` and its
+sidebar in `versioned_sidebars/`.
+
+Build only some versions with `--versions` (or `DOCS_VERSIONS`): `all`
+(default of `npm run build`), `latest` (`npm run build:latest`, `just build
+latest`), `next` (default of `npm start`) or a list (`26.09,next`).
+
+### Releasing a version
+
+At a NumaHOP release, update `reference/next/` with the data of the release
+(or add `reference/<YY.MM>/`), then:
+
+```bash
+npm run release -- 26.09 --numahop /path/to/numahop   # checkout at the tag v26.09
+```
+
+It freezes `docs/` as the version (pages, sidebar, translations of the UI
+and of the pages), scrapes the API of the checkout and makes the version the
+default one. Add the release notes page, build and commit.
+
 ## Graphs
 
 Graphs are written in [mermaid](https://mermaid.js.org/) directly inside the
