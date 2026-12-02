@@ -34,17 +34,27 @@ The user documentation is no longer maintained here.
 npm ci        # or: just install
 ```
 
+Everything runs with npm: `npm run build` and `npm start` first generate the
+database schema, OpenAPI and translated pages (`npm run generate`). The
+`justfile` only holds shortcuts to the npm scripts, [just](https://just.systems)
+is optional.
+
+| npm script                                  | just shortcut                | Does                                            |
+|---------------------------------------------|------------------------------|-------------------------------------------------|
+| `npm run build`                             | `just build`                 | Generate then build every locale in `./build`   |
+| `npm start -- --locale fr`                  | `just serve fr`              | Generate then serve one locale with live reload |
+| `npm run serve`                             | `just open` (builds first)   | Serve the production build                      |
+| `npm run extract-translations -- fr`        | `just extract-translations`  | Update `po/fr/` from the english pages          |
+| `npm run generate-translations -- fr`       | `just generate-translations` | Write the french pages in `i18n/fr/`            |
+| `npm run generate-schema`                   | `just generate-schema`       | Write the database schema pages                 |
+| `npm run generate-api`                      | `just generate-api`          | Write the OpenAPI pages                         |
+| `npm run write-translations -- --locale fr` | `just write-translations`    | Add the new UI strings to the json files        |
+| `npm run update-include`                    | `just update-include`        | Scrape the API from `$NH_SOURCE_PATH` (bash)    |
+| `npm run typecheck`                         |                              | Generate then type check                        |
+
 ### Developping
 
-Most dependencies are optional depending on the task at hand.
-
-For updating the api section:
-- A check-out of the NumaHOP source.
-
-
-For running the scripts:
-- bash
-- just (optional)
+For updating the api section: a check-out of the NumaHOP source.
 
 ## Building and consulting offline.
 

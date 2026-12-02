@@ -54,20 +54,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Before the translated pages, which include them.
-      - name: Generate the database schema pages
-        run: npm run generate-schema
-
-      - name: Generate the OpenAPI pages
-        run: npm run generate-api
-
-      - name: Generate the translated pages
-        run: npm run generate-translations -- fr
-
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
 
+      # Generates the schema, OpenAPI and translated pages first (prebuild).
       - name: Build with Docusaurus
         run: npm run build
 
