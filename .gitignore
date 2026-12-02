@@ -2,6 +2,9 @@ node_modules
 
 # Docusaurus
 build
+
+# Archives of versions (see build_scripts/archive.mjs)
+.archives/
 .docusaurus
 .cache-loader
 

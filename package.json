@@ -21,7 +21,8 @@
     "scrape-api": "node developper_manual/scripts/grep_api/index.mjs",
     "update-include": "bash build_scripts/update-include.sh",
     "release": "node build_scripts/release.mjs",
-    "backport": "node build_scripts/backport.mjs"
+    "backport": "node build_scripts/backport.mjs",
+    "archive": "node build_scripts/archive.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
