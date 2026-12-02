@@ -145,7 +145,10 @@ these foreign keys are listed on the page (`insertionOrder` in `data.ts`).
 The API pages in `docs/code/api/` are generated:
 - `scraped-api.md` is produced by `developper_manual/scripts/grep_api/index.mjs`
   (tree-sitter java grammar, run with `web-tree-sitter`) from a checkout of the
-  NumaHOP source, before or after the renaming of its java package:
+  NumaHOP source, before or after the renaming of its java package. Its links
+  to the implementations point to the scraped revision of NumaHOP (the tag of
+  the checkout, else its commit; `npm run scrape-api -- <source> -o <file> --ref
+  <ref>` to choose it): scrape a release tag, the paths change between versions.
 
   ```bash
   NH_SOURCE_PATH=/path/to/numahop just update-include
