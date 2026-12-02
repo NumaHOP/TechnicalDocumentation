@@ -21,7 +21,7 @@ The user documentation is no longer maintained here.
 | `schema/`                  | MariaDB XML dumps the database schema pages are generated from. |
 | `build_scripts/db_schema/` | Database schema pages generation.                               |
 | `src/components/DbSchema/` | Components displaying the database schema.                      |
-| `developper_manual/`       | API scraper and old schemaspy tooling (not migrated).           |
+| `developper_manual/`       | API scraper (`just update-include`).                            |
 
 ## Dependencies
 
@@ -42,13 +42,6 @@ newer python it is compiled from source and needs the md4c library.
 ### Developping
 
 Most dependencies are optional depending on the task at hand.
-
-For updating the old database schemaspy (replaced by the schema pages):
-- A running NumaHOP instance.
-- mariadb-j-connector jarfile (provided in `vendor`)
-- OpenJdk17
-- schemaspy jarfile (provided in `vendor`)
-- curl
 
 For updating the api section:
 - python3 with the `tree_sitter`, and `tree_sitter_language_pack` libraries.
