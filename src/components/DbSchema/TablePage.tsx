@@ -3,6 +3,7 @@
  */
 import React, {useState, type ReactNode} from 'react';
 import clsx from 'clsx';
+import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import Heading from '@theme/Heading';
 
@@ -13,6 +14,7 @@ import {
   labels,
   SchemaDiagram,
   TableLink,
+  useDocPath,
   useTablesCount,
   yesNo,
 } from './common';
@@ -169,6 +171,7 @@ function ForeignKeys({
 function Relationships({table}: {table: Table}): ReactNode {
   const [degree, setDegree] = useState(1);
   const tablesCount = useTablesCount();
+  const explorer = `${useDocPath('database/schema/explorer')}?table=${table.name}`;
   const close = [1, 2].map((d) => closeTables(table.name, d));
   if (close[0]!.size === 1) {
     return (
@@ -189,31 +192,40 @@ function Relationships({table}: {table: Table}): ReactNode {
   }
   return (
     <>
-      <div className={clsx('button-group', styles.degrees)} role="group">
-        {[1, 2].map((d) => (
-          <button
-            key={d}
-            type="button"
-            aria-pressed={degree === d}
-            className={clsx(
-              'button button--sm button--secondary',
-              degree === d && 'button--active',
-            )}
-            onClick={() => setDegree(d)}>
-            {d === 1
-              ? translate({
-                  id: 'dbSchema.table.degree1',
-                  message: 'Direct relationships',
-                  description: 'Button displaying the tables directly linked to a database table',
-                })
-              : translate({
-                  id: 'dbSchema.table.degree2',
-                  message: 'Within two degrees',
-                  description: 'Button displaying the tables at most two foreign keys away from a database table',
-                })}{' '}
-            ({tablesCount(close[d - 1]!.size - 1)})
-          </button>
-        ))}
+      <div className={styles.degrees}>
+        <div className="button-group" role="group">
+          {[1, 2].map((d) => (
+            <button
+              key={d}
+              type="button"
+              aria-pressed={degree === d}
+              className={clsx(
+                'button button--sm button--secondary',
+                degree === d && 'button--active',
+              )}
+              onClick={() => setDegree(d)}>
+              {d === 1
+                ? translate({
+                    id: 'dbSchema.table.degree1',
+                    message: 'Direct relationships',
+                    description: 'Button displaying the tables directly linked to a database table',
+                  })
+                : translate({
+                    id: 'dbSchema.table.degree2',
+                    message: 'Within two degrees',
+                    description: 'Button displaying the tables at most two foreign keys away from a database table',
+                  })}{' '}
+              ({tablesCount(close[d - 1]!.size - 1)})
+            </button>
+          ))}
+        </div>
+        <Link to={explorer}>
+          <Translate
+            id="dbSchema.table.explore"
+            description="Link opening the schema explorer from the page of a database table">
+            Explore from this table
+          </Translate>
+        </Link>
       </div>
       <SchemaDiagram
         key={degree}

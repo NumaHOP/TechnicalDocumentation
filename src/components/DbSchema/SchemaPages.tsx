@@ -1,8 +1,9 @@
 /**
  * Pages of the whole schema: the overview searching the tables, columns and
- * foreign keys, the relationships and the insertion order. Their text is translated with the UI strings (code.json).
+ * foreign keys, the relationships, the explorer and the insertion order. Their text is translated with the UI strings (code.json).
  */
 import React, {type ReactNode} from 'react';
+import BrowserOnly from '@docusaurus/BrowserOnly';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import Heading from '@theme/Heading';
@@ -29,13 +30,14 @@ import {
   type Table,
 } from './data';
 import {erDiagram, keyMarkers} from './diagram';
+import Explorer from './Explorer';
 import FilterableTable, {type TableColumn} from './FilterableTable';
 import {foreignKeyColumns} from './foreignKeyColumns';
 import styles from './styles.module.css';
 
 const columnCount = tables.reduce((sum, table) => sum + table.columns.length, 0);
 
-type SchemaPageId = 'index' | 'relationships' | 'order';
+type SchemaPageId = 'index' | 'relationships' | 'explorer' | 'order';
 
 /** Links to the other pages of the schema. */
 function SchemaLinks({current}: {current: SchemaPageId}): ReactNode {
@@ -44,11 +46,13 @@ function SchemaLinks({current}: {current: SchemaPageId}): ReactNode {
     relationships: (
       <Translate id="dbSchema.relationships.title">Relationships</Translate>
     ),
+    explorer: <Translate id="dbSchema.explorer.title">Explorer</Translate>,
     order: <Translate id="dbSchema.order.title">Insertion order</Translate>,
   };
   const paths = {
     index: useDocPath('database/schema/index'),
     relationships: useDocPath('database/schema/relationships'),
+    explorer: useDocPath('database/schema/explorer'),
     order: useDocPath('database/schema/order'),
   };
   return (
@@ -378,6 +382,22 @@ export function OrderPage(): ReactNode {
           <TableList tables={[...order].reverse()} />
         </section>
       </div>
+    </>
+  );
+}
+
+export function ExplorerPage(): ReactNode {
+  return (
+    <>
+      <p>
+        <Translate
+          id="dbSchema.explorer.intro"
+          description="Introduction of the schema explorer">
+          {'Explore the relationships table by table: the diagram displays the selected table and the tables at one foreign key from it. The pinned tables stay displayed, with their relationships.'}
+        </Translate>
+      </p>
+      <SchemaLinks current="explorer" />
+      <BrowserOnly>{() => <Explorer />}</BrowserOnly>
     </>
   );
 }

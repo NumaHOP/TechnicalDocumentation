@@ -78,6 +78,8 @@ function isOnPath(fk: ForeignKey, distances: Map<string, number>): boolean {
  * With `distances` (see closeTables), the diagram displays the tables close
  * to `focus` and only the foreign keys leading away from it, with the ELK
  * layout, more readable than dagre for these star-shaped diagrams.
+ * `relationships` selects the displayed foreign keys too, `elk` sets the
+ * ELK layout without `distances`.
  */
 export function erDiagram(
   names: Iterable<string>,
@@ -85,14 +87,23 @@ export function erDiagram(
     focus,
     attributes,
     distances,
-  }: {focus?: string; attributes: Attributes; distances?: Map<string, number>},
+    relationships,
+    elk = Boolean(distances),
+  }: {
+    focus?: string;
+    attributes: Attributes;
+    distances?: Map<string, number>;
+    relationships?: (fk: ForeignKey) => boolean;
+    elk?: boolean;
+  },
 ): string {
   const included = new Set(names);
   const shown = tables.filter((table) => included.has(table.name));
   const fks = shown
     .flatMap((table) => table.foreignKeys)
     .filter((fk) => included.has(fk.referencedTable))
-    .filter((fk) => !distances || isOnPath(fk, distances));
+    .filter((fk) => !distances || isOnPath(fk, distances))
+    .filter((fk) => !relationships || relationships(fk));
 
   // Columns used by the displayed relationships, per table.
   const keyColumns = new Map<string, Set<string>>(
@@ -104,7 +115,7 @@ export function erDiagram(
   }
 
   return [
-    ...(distances ? ['---', 'config:', '  layout: elk', '---'] : []),
+    ...(elk ? ['---', 'config:', '  layout: elk', '---'] : []),
     'erDiagram',
     '  direction LR',
     ...shown.flatMap((table) =>

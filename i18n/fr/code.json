@@ -88,7 +88,7 @@
     "message": "Colonnes"
   },
   "dbSchema.diagram.legend": {
-    "message": "Notation « pattes de corbeau » : une ligne en pointillés est une clé étrangère hors de la clé primaire de la table enfant. Cliquez sur le titre d'une table pour ouvrir sa page.",
+    "message": "Notation « pattes de corbeau » : une ligne en pointillés est une clé étrangère hors de la clé primaire de la table enfant.",
     "description": "Legend of the entity relationship diagrams of the database schema"
   },
   "dbSchema.filter.count": {
@@ -320,5 +320,48 @@
   },
   "dbSchema.schema.title": {
     "message": "Schéma"
+  },
+  "dbSchema.diagram.open": {
+    "message": "Cliquez sur le titre d'une table pour ouvrir sa page.",
+    "description": "Legend of the entity relationship diagrams of the database schema"
+  },
+  "dbSchema.diagram.select": {
+    "message": "Cliquez sur une table pour afficher ses relations, épinglez une table avec le bouton de son coin supérieur gauche pour la garder affichée.",
+    "description": "Legend of the diagram of the schema explorer"
+  },
+  "dbSchema.diagram.pin": {
+    "message": "Épingler la table",
+    "description": "Label of the button of a table of the schema explorer keeping it displayed"
+  },
+  "dbSchema.diagram.unpin": {
+    "message": "Désépingler la table",
+    "description": "Label of the button of a pinned table of the schema explorer"
+  },
+  "dbSchema.explorer.title": {
+    "message": "Explorateur"
+  },
+  "dbSchema.explorer.intro": {
+    "message": "Explorez les relations table par table : le diagramme affiche la table sélectionnée et les tables à une clé étrangère d'elle. Les tables épinglées restent affichées, avec leurs relations.",
+    "description": "Introduction of the schema explorer"
+  },
+  "dbSchema.explorer.search": {
+    "message": "Sélectionner une table",
+    "description": "Placeholder of the field selecting a table in the schema explorer"
+  },
+  "dbSchema.explorer.unpinAll": {
+    "message": "Tout désépingler ({count})",
+    "description": "Button removing every pin of the schema explorer"
+  },
+  "dbSchema.explorer.selected": {
+    "message": "{table} et les {tables} qui lui sont liées.",
+    "description": "Description of the diagram of the schema explorer: the selected table and the number of tables related to it"
+  },
+  "dbSchema.table.explore": {
+    "message": "Explorer à partir de cette table",
+    "description": "Link opening the schema explorer from the page of a database table"
+  },
+  "dbSchema.explorer.noRelationship": {
+    "message": "{table} n'a pas de relation avec une autre table.",
+    "description": "Description of the diagram of the schema explorer when the selected table has no relationship"
   }
 }

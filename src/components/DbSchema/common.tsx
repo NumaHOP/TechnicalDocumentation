@@ -16,6 +16,8 @@ import {
 } from '@site/src/theme/Mermaid/fullscreen';
 
 import {useEdgeHighlight} from './highlight';
+import {entityTable, PIN_CLASS, useTablePins} from './pins';
+import {useSelfLoops} from './selfLoops';
 import styles from './styles.module.css';
 
 type Docs = NonNullable<ReturnType<typeof useActiveVersion>>['docs'];
@@ -151,28 +153,51 @@ function focusStyle(diagram: string, table: string): string {
 
 /**
  * Entity relationship diagram. Clicking the title of a table opens its page
- * (mermaid can't link the entities of these diagrams), hovering a
- * relationship or a table highlights it.
+ * (mermaid can't link the entities of these diagrams), or clicking a table
+ * selects it with `onSelect`. Hovering a relationship or a table highlights
+ * it. With `pins`, a button on each table pins it.
  */
 export function SchemaDiagram({
   value,
   focus,
   note,
+  onSelect,
+  pins,
 }: {
   value: string;
   /** Table emphasized in the diagram. */
   focus?: string;
   /** Displayed after the legend. */
   note?: ReactNode;
+  /** Called with the clicked table, instead of opening its page. */
+  onSelect?: (table: string) => void;
+  pins?: {pinned: ReadonlySet<string>; toggle: (table: string) => void};
 }): ReactNode {
   const id = useId();
   const paths = useDocPaths();
   const history = useHistory();
   const ref = useRef<HTMLDivElement>(null);
+  // Where the pointer was pressed: releasing it after panning the diagram
+  // (fullscreen) is a click too, ignored. Captured: the pan and zoom stops
+  // the propagation of the pointer events.
+  const pressed = useRef({x: 0, y: 0});
   // Shared by the diagrams of every page, enabled by default.
   const [disabled, storage] = useStorageSlot('nh.dbSchema.highlightDisabled');
   const highlight = disabled !== 'true';
+  useSelfLoops(ref);
   useEdgeHighlight(ref, highlight);
+  useTablePins(ref, pins?.pinned, {
+    pin: translate({
+      id: 'dbSchema.diagram.pin',
+      message: 'Pin the table',
+      description: 'Label of the button of a table of the schema explorer keeping it displayed',
+    }),
+    unpin: translate({
+      id: 'dbSchema.diagram.unpin',
+      message: 'Unpin the table',
+      description: 'Label of the button of a pinned table of the schema explorer',
+    }),
+  });
   const toggle = (
     <ToolbarButton
       icon="relationships"
@@ -185,21 +210,38 @@ export function SchemaDiagram({
       onClick={() => (highlight ? storage.set('true') : storage.del())}
     />
   );
-  const open = (event: React.MouseEvent) => {
+  const click = (event: React.MouseEvent) => {
+    const {x, y} = pressed.current;
+    if (Math.hypot(event.clientX - x, event.clientY - y) > 5) return;
+    const target = event.target as Element;
+    const table = entityTable(target);
+    if (!table) return;
+    if (target.closest(`.${PIN_CLASS}`)) {
+      pins?.toggle(table);
+      return;
+    }
+    if (onSelect) {
+      onSelect(table);
+      return;
+    }
     // The title of a table or the header behind it (the rows of the columns
     // cover the rest of the outer path). A table without columns is only a
     // title.
-    const target = event.target as Element;
-    const entity = target.closest('g.node[id*="-entity-"]');
     if (
-      entity?.querySelector('.outer-path') &&
+      target.closest('g.node')!.querySelector('.outer-path') &&
       !target.closest('.label.name, .outer-path')
     ) {
       return;
     }
-    const name = entity?.id.match(/-entity-(.+)-\d+$/)?.[1];
-    const path = name && paths.get(`database/schema/tables/${name}`);
+    const path = paths.get(`database/schema/tables/${table}`);
     if (path) history.push(path);
+  };
+  const keyDown = (event: React.KeyboardEvent) => {
+    const pin = (event.target as Element).closest?.(`.${PIN_CLASS}`);
+    if (pin && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      pins?.toggle(entityTable(pin)!);
+    }
   };
   return (
     <figure className={styles.diagram} data-diagram={id}>
@@ -208,7 +250,16 @@ export function SchemaDiagram({
         // text would differ from the rendered one and fail the hydration.
         <style dangerouslySetInnerHTML={{__html: focusStyle(id, focus)}} />
       )}
-      <div ref={ref} className={styles.diagramClickable} onClick={open}>
+      {/* The keyboard reaches the pins (focusable), the tables are
+          selected with the field of the explorer. */}
+      <div
+        ref={ref}
+        className={clsx(styles.diagramClickable, onSelect && styles.diagramSelectable)}
+        onPointerDownCapture={(event) => {
+          pressed.current = {x: event.clientX, y: event.clientY};
+        }}
+        onClick={click}
+        onKeyDown={keyDown}>
         <ToolbarExtrasContext.Provider value={toggle}>
           <Mermaid value={value} />
         </ToolbarExtrasContext.Provider>
@@ -218,9 +269,22 @@ export function SchemaDiagram({
           id="dbSchema.diagram.legend"
           description="Legend of the entity relationship diagrams of the database schema">
           Crow's foot notation: a dashed line is a foreign key outside the
-          primary key of the child table. Click the title of a table to open its
-          page.
-        </Translate>
+          primary key of the child table.
+        </Translate>{' '}
+        {onSelect ? (
+          <Translate
+            id="dbSchema.diagram.select"
+            description="Legend of the diagram of the schema explorer">
+            Click a table to display its relationships, pin a table with the
+            button on its top left corner to keep it displayed.
+          </Translate>
+        ) : (
+          <Translate
+            id="dbSchema.diagram.open"
+            description="Legend of the entity relationship diagrams of the database schema">
+            Click the title of a table to open its page.
+          </Translate>
+        )}
         {note && <> {note}</>}
       </figcaption>
     </figure>
