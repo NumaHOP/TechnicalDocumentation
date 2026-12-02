@@ -4,7 +4,7 @@
 
 echo "Update the api documentation from the source code...";
 if [ -d "$NH_SOURCE_PATH" ]; then 
-	python3 developper_manual/scripts/grep_api "$NH_SOURCE_PATH" -o docs/code/api/scraped-api.md
+	npm run scrape-api -- "$NH_SOURCE_PATH" -o docs/code/api/scraped-api.md
 else
 	echo "NumaHOP source not found please define the NH_SOURCE_PATH environement variable.";
 fi
