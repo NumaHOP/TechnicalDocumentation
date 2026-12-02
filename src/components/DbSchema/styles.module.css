@@ -139,11 +139,21 @@ th[aria-sort] .sortIndicator {
   list-style: none;
 }
 
+/* On one line: no margin between the items of the lists (.markdown li + li),
+   it would lower all the links but the first one. */
+.schemaLinks li {
+  margin: 0;
+}
+
 .orphans {
   columns: 16rem;
 }
 
 .degrees {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
   margin-bottom: 1rem;
 }
 
@@ -157,6 +167,56 @@ th[aria-sort] .sortIndicator {
 .diagramClickable :global(g.node[id*='-entity-'] .outer-path),
 .diagramClickable :global(g.node[id*='-entity-']:not(:has(.outer-path))) {
   cursor: pointer;
+}
+
+/* The explorer selects the clicked table, wherever it is clicked. */
+.diagramSelectable :global(g.node[id*='-entity-']) {
+  cursor: pointer;
+}
+
+/* Pins of the explorer (see pins.ts): empty, filled when pinned. The styles
+   of mermaid (circles of the nodes) are set with the id of the svg, hence the
+   !important. */
+.diagramClickable :global(.nh-pin) {
+  cursor: pointer;
+}
+
+.diagramClickable :global(.nh-pin circle) {
+  fill: var(--nh-page-background) !important;
+  stroke: var(--ifm-color-emphasis-600) !important;
+  stroke-width: 1.5px !important;
+}
+
+.diagramClickable :global(.nh-pin path) {
+  fill: var(--ifm-color-emphasis-700) !important;
+  stroke: none !important;
+}
+
+.diagramClickable :global(.nh-pin:hover circle),
+.diagramClickable :global(.nh-pin:focus-visible circle) {
+  stroke: var(--ifm-color-primary) !important;
+  stroke-width: 2.5px !important;
+}
+
+.diagramClickable :global(.nh-pin:focus) {
+  outline: none;
+}
+
+.diagramClickable :global(.nh-pinned circle) {
+  fill: var(--ifm-color-primary) !important;
+  stroke: var(--ifm-color-primary) !important;
+}
+
+.diagramClickable :global(.nh-pinned path) {
+  fill: var(--ifm-font-color-base-inverse) !important;
+}
+
+.explorerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
 }
 
 /* Highlight of the relationships on hover (see highlight.ts). The styles of

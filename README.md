@@ -131,6 +131,14 @@ the browser), clicking the title of a table opens its page (`src/components/DbSc
 and `common.tsx`). Both rely on the ids of the mermaid 12 SVG: check them when
 upgrading mermaid.
 
+The explorer (`explorer.mdx`, `Explorer.tsx`) displays the selected table,
+the tables at one foreign key from it and the pinned tables, with the
+relationships of the selected and pinned tables. Clicking a table selects it,
+the button on the top left corner of a table pins it (`pins.ts` adds it to the
+mermaid SVG). Its state is in the query string
+(`?table=lot_lot&pinned=doc_unit`): the views can be shared, the browser
+history goes back to the previous tables.
+
 The insertion order (`order.mdx`) lists the parents before their children,
 level by level; the deletion order is the reverse one. A cycle of foreign keys
 is broken on the nullable foreign keys of the table the most others wait for,

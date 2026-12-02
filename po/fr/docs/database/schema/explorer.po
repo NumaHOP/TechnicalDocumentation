@@ -1,0 +1,18 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. front matter: title
+#: docs/database/schema/explorer.mdx:2
+msgctxt "front-matter"
+msgid "Schema explorer"
+msgstr "Explorateur du schéma"
+
+#. front matter: sidebar_label
+#: docs/database/schema/explorer.mdx:3
+msgctxt "front-matter"
+msgid "Explorer"
+msgstr "Explorateur"
