@@ -1,16 +1,19 @@
+# Shortcuts to the npm scripts (see package.json). `npm run build`, `npm start`
+# and `npm run typecheck` generate the schema, OpenAPI and translated pages
+# first (`npm run generate`).
+
 alias i := install
 install:
 	npm ci
 
 alias b := build
-build: generate-schema generate-api (generate-translations "fr")
+build:
 	npm run build
 
 # Serve the site with live reload (one locale at a time, default: en).
 alias s := serve
-serve locale="en": generate-schema generate-api
-	if [ "{{locale}}" != "en" ]; then npm run generate-translations -- {{locale}}; fi
-	npm run start -- --locale {{locale}}
+serve locale="en":
+	npm start -- --locale {{locale}}
 
 # Serve the production build with every locale.
 alias o := open
@@ -42,6 +45,7 @@ alias wt := write-translations
 write-translations locale="fr":
 	npm run write-translations -- --locale {{locale}}
 
+# Update the scraped API page from a NumaHOP checkout (NH_SOURCE_PATH).
 alias ui := update-include
 update-include:
-	./build_scripts/update-include.sh
+	npm run update-include

@@ -4,19 +4,24 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
+    "generate": "npm run generate-schema && npm run generate-api && npm run generate-translations -- fr",
+    "prestart": "npm run generate",
     "start": "docusaurus start",
+    "prebuild": "npm run generate",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "clear": "docusaurus clear",
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
+    "pretypecheck": "npm run generate",
     "typecheck": "tsc",
     "generate-schema": "node build_scripts/db_schema/index.mjs",
+    "generate-api": "node build_scripts/openapi/index.mjs",
     "extract-translations": "node build_scripts/i18n/index.mjs extract",
     "generate-translations": "node build_scripts/i18n/index.mjs generate",
     "scrape-api": "node developper_manual/scripts/grep_api/index.mjs",
-    "generate-api": "node build_scripts/openapi/index.mjs && docusaurus gen-api-docs numahop"
+    "update-include": "bash build_scripts/update-include.sh"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

@@ -15,13 +15,15 @@
  * of the schema (the enums and the other plain types are copied), except the
  * schemas inherited with allOf.
  *
- * Writes docs/code/api/_openapi.json, read by `docusaurus gen-api-docs`, and
- * removes the pages it generated before in docs/code/api/openapi/.
+ * Writes docs/code/api/_openapi.json and generates the pages from it in
+ * docs/code/api/openapi/ (`docusaurus gen-api-docs`, its output summarized).
  *
  * Usage: node build_scripts/openapi/index.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -88,4 +90,17 @@ for (const operations of Object.values(spec.paths)) {
 
 fs.rmSync(PAGES, {recursive: true, force: true});
 fs.writeFileSync(OUTPUT, `${JSON.stringify(spec, null, 2)}\n`);
-console.log(`${spec.tags.length} tags, ${Object.keys(spec.paths).length} paths`);
+
+const require = createRequire(import.meta.url);
+const generation = spawnSync(
+  process.execPath,
+  [require.resolve('@docusaurus/core/bin/docusaurus.mjs'), 'gen-api-docs', 'numahop'],
+  {cwd: ROOT, encoding: 'utf8'},
+);
+if (generation.status !== 0) {
+  process.stdout.write(generation.stdout);
+  process.stderr.write(generation.stderr);
+  process.exit(generation.status ?? 1);
+}
+const pages = fs.readdirSync(PAGES).filter((file) => file.endsWith('.mdx')).length;
+console.log(`OpenAPI: ${pages} pages, ${spec.tags.length} modules`);
