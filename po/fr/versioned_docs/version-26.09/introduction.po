@@ -1,0 +1,89 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: versioned_docs/version-26.09/introduction.md:block 1 (quote)
+msgid "This documentation is in its early stages. It is not very complete or definitive and can be inexact."
+msgstr "Cette documentation est récente et en cours d’édition. Elle n'est donc pas complète et/ou peut être inexacte."
+
+#: versioned_docs/version-26.09/introduction.md:block 3 (paragraph)
+msgid "![The NumaHOP logo](/img/numahop_logo.png)"
+msgstr ""
+
+#: versioned_docs/version-26.09/introduction.md:block 5 (header)
+msgid "What is NumaHOP ?"
+msgstr "Qu'est ce que NumaHOP ?"
+
+#: versioned_docs/version-26.09/introduction.md:block 6 (paragraph)
+msgid "[NumaHOP][1] is a software solution to manage the digitalization process of documents from the import of meta-datas and condition report to the diffusion of the documents. It serves as an intermediary between the digitalization provider, the establishments and the export targets. This is mostly an automated process with occasional manual operations and verifications."
+msgstr "[NumaHOP](https://www.numahop.fr/) est une solution logicielle pour la gestion de la chaine de numérisation. Cela comprends l'import de méta données, le constat d’état des documents, jusqu’à la diffusion en masse. Elle sert intermédiaire entre les prestataires de numérisation, les établissement et les plateformes d'exports. Ce processus est semi-automatisé avec des contrôles manuels."
+
+#: versioned_docs/version-26.09/introduction.md:block 7 (header)
+msgid "What NumaHOP can do"
+msgstr "Ce que NumaHOP peut faire"
+
+#: versioned_docs/version-26.09/introduction.md:block 8 (paragraph)
+msgid "NumaHOP is composed of modules that can:"
+msgstr "NumaHOP est composé de module pouvant:"
+
+#: versioned_docs/version-26.09/introduction.md:block 9 (unordered list)
+msgid "import and convert bibliographic records into DublinCore."
+msgstr "importer des notices bibliographiques et les convertir en DublinCore."
+
+#: versioned_docs/version-26.09/introduction.md:block 9 (unordered list)
+msgid "inspect and validate images and bibliographic records of digitalized documents."
+msgstr "visionner et valider les images et les notices des documents numérisés."
+
+#: versioned_docs/version-26.09/introduction.md:block 9 (unordered list)
+msgid "make condition reports for bundles sent to the digitalization provider."
+msgstr "rédiger des constats d’états pour les documents envoyés a un prestataire de numérisation."
+
+#: versioned_docs/version-26.09/introduction.md:block 9 (unordered list)
+msgid "use workflow for managing digitalization projects."
+msgstr "utiliser des workflow pour gérer le processus de numérisation."
+
+#: versioned_docs/version-26.09/introduction.md:block 9 (unordered list)
+msgid "export documents to archiving services or digital libraries."
+msgstr "exporter les documents vers les services d'archivages et les bibliothèques numériques."
+
+#: versioned_docs/version-26.09/introduction.md:block 9 (unordered list)
+msgid "produce derived documents like OCR, METS, scaled down images."
+msgstr "produire des fichier dérivés comme de l'OCR, des fichier METS, des images de différentes résolutions."
+
+#: versioned_docs/version-26.09/introduction.md:block 10 (paragraph)
+msgid "NumaHOP is able to automatically diffuse documents in bulk. The platform supported are:"
+msgstr "NumaHOP peut diffuser les documents en masse vers les plateformes suivantes:"
+
+#: versioned_docs/version-26.09/introduction.md:block 11 (unordered list)
+msgid "An SFTP server."
+msgstr "un serveur SFTP."
+
+#: versioned_docs/version-26.09/introduction.md:block 11 (unordered list)
+msgid "OMEKA/OMEKAS."
+msgstr "une instance OMEKA/OMEKA-S."
+
+#: versioned_docs/version-26.09/introduction.md:block 11 (unordered list)
+msgid "the CINES."
+msgstr "le CINES."
+
+#: versioned_docs/version-26.09/introduction.md:block 11 (unordered list)
+msgid "Internet Archive."
+msgstr ""
+
+#: versioned_docs/version-26.09/introduction.md:block 12 (paragraph)
+msgid "NumaHOP is also able to be shared between establishments and allows to make conjoint projects."
+msgstr "NumaHOP peut aussi être partagé par plusieurs établissement pour réaliser des projets de numérisation conjoints."
+
+#: versioned_docs/version-26.09/introduction.md:block 12 (paragraph)
+#, fuzzy
+msgid "[1]: https://www.numahop.fr/"
+msgstr "[1]: https://www.numahop.fr/"
+
+#. front matter: title
+#: versioned_docs/version-26.09/introduction.md:2
+msgctxt "front-matter"
+msgid "Introduction"
+msgstr ""

@@ -1,0 +1,18 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. front matter: title
+#: versioned_docs/version-26.09/database/schema/order.mdx:2
+msgctxt "front-matter"
+msgid "Insertion and deletion order"
+msgstr "Ordre d'insertion et de suppression"
+
+#. front matter: sidebar_label
+#: versioned_docs/version-26.09/database/schema/order.mdx:3
+msgctxt "front-matter"
+msgid "Insertion order"
+msgstr "Ordre d'insertion"

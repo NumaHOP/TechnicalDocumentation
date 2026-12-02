@@ -1,0 +1,98 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 1 (header)
+msgid "File storage in NumaHOP."
+msgstr "Stockage de fichier dans NumaHOP."
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 2 (paragraph)
+msgid "NumaHOP stores a good amount of its files on the filesystem."
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 3 (paragraph)
+msgid "Here is a list of the services that store files:"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[MetaDatasCheckService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/check/MetaDatasCheckService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[DeliveryReportingService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/delivery/DeliveryReportingService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[ConditionReportAttachmentService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/document/conditionreport/ConditionReportAttachmentService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[ImportReportService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/exchange/ImportReportService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[CinesRequestHandlerService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/exchange/cines/CinesRequestHandlerService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[ExportCinesService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/exchange/cines/ExportCinesService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[ExportSipService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/exchange/cines/ExportSipService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[ExportEadService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/exchange/ead/ExportEadService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[TemplateService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/exchange/template/TemplateService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[LibraryService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/library/LibraryService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[AltoService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/storage/AltoService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 4 (unordered list)
+msgid "[UserService](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/user/UserService.java)"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 5 (header)
+msgid "Clean Up."
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 6 (paragraph)
+msgid "The clean up of these files is handled by the: [FileCleaningManager](https://github.com/NumaHOP/NumaHOP/blob/master/src/main/java/fr/progilone/pgcn/service/storage/FileCleaningManager.java)."
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 7 (paragraph)
+msgid "This service defines the following cron jobs:"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 8 (unordered list)
+msgid "`cleanDeliveryFiles`"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 8 (unordered list)
+msgid "`cleanTemporaryFiles`"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 8 (unordered list)
+msgid "`cleanExportCaches`"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 8 (unordered list)
+msgid "`gestDeliveredFiles`"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/file_storage.md:block 9 (paragraph)
+msgid "Before suppresion of the files not handled by the cron jobs this service provides the option to export a tarball of the files over ftp at the closure of the lot."
+msgstr ""

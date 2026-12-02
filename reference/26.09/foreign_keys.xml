@@ -1,0 +1,1900 @@
+<?xml version="1.0"?>
+
+<resultset statement="SELECT
+    k.CONSTRAINT_NAME,
+    k.TABLE_NAME,
+    k.COLUMN_NAME,
+    k.ORDINAL_POSITION,
+    k.REFERENCED_TABLE_NAME,
+    k.REFERENCED_COLUMN_NAME,
+    r.UPDATE_RULE,
+    r.DELETE_RULE
+FROM information_schema.KEY_COLUMN_USAGE k
+JOIN information_schema.REFERENTIAL_CONSTRAINTS r
+    ON r.CONSTRAINT_SCHEMA = k.CONSTRAINT_SCHEMA
+    AND r.CONSTRAINT_NAME = k.CONSTRAINT_NAME
+    AND r.TABLE_NAME = k.TABLE_NAME
+WHERE k.TABLE_SCHEMA = DATABASE()
+    AND k.REFERENCED_TABLE_NAME IS NOT NULL
+ORDER BY k.TABLE_NAME, k.CONSTRAINT_NAME, k.ORDINAL_POSITION" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <row>
+	<field name="CONSTRAINT_NAME">fk_check_automatic_result_check</field>
+	<field name="TABLE_NAME">check_automatic_result</field>
+	<field name="COLUMN_NAME">check_type</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">check_automatic_type</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_check_automatic_result_delivery</field>
+	<field name="TABLE_NAME">check_automatic_result</field>
+	<field name="COLUMN_NAME">delivery</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">del_delivery</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_check_automatic_result_digital_document</field>
+	<field name="TABLE_NAME">check_automatic_result</field>
+	<field name="COLUMN_NAME">digital_document</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_digital_document</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_check_automatic_result_doc_unit</field>
+	<field name="TABLE_NAME">check_automatic_result</field>
+	<field name="COLUMN_NAME">doc_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_check_automatic_result_page</field>
+	<field name="TABLE_NAME">check_automatic_result</field>
+	<field name="COLUMN_NAME">page</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_page</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_check_automatic_result_physical_document</field>
+	<field name="TABLE_NAME">check_automatic_result</field>
+	<field name="COLUMN_NAME">physical_document</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_physical_document</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_check_slip_check_slip_lines</field>
+	<field name="TABLE_NAME">check_slip_line</field>
+	<field name="COLUMN_NAME">check_slip</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">check_slip</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_configuration_ocr_lang</field>
+	<field name="TABLE_NAME">conf_activated_ocr_lang</field>
+	<field name="COLUMN_NAME">ocr_lang_configuration</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_ocr_lang</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_ocr_lang_language</field>
+	<field name="TABLE_NAME">conf_activated_ocr_lang</field>
+	<field name="COLUMN_NAME">ocr_language</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_language_ocr</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_check_automatic_type_rule</field>
+	<field name="TABLE_NAME">conf_automatic_check_rule</field>
+	<field name="COLUMN_NAME">check_type</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">check_automatic_type</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_configuration_check_rule</field>
+	<field name="TABLE_NAME">conf_automatic_check_rule</field>
+	<field name="COLUMN_NAME">check_configuration</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_configuration_check</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_classement_pac</field>
+	<field name="TABLE_NAME">conf_classement_pac</field>
+	<field name="COLUMN_NAME">conf_pac</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_sftp</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_collection_ia</field>
+	<field name="TABLE_NAME">conf_collection_ia</field>
+	<field name="COLUMN_NAME">conf_ia</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_internet_archive</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_configuration_check_library</field>
+	<field name="TABLE_NAME">conf_configuration_check</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_configuration_ftp_library</field>
+	<field name="TABLE_NAME">conf_configuration_ftp</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">conf_export_ftp_FK</field>
+	<field name="TABLE_NAME">conf_delivery_folder</field>
+	<field name="COLUMN_NAME">conf_export_ftp</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_export_ftp</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_digital_library_library</field>
+	<field name="TABLE_NAME">conf_digital_library</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_email_library</field>
+	<field name="TABLE_NAME">conf_email</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_email_prop_conf</field>
+	<field name="TABLE_NAME">conf_email_prop</field>
+	<field name="COLUMN_NAME">conf_id</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_email</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_conf_export_library</field>
+	<field name="TABLE_NAME">conf_export_ftp</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">files_gestion_delivery_folder_fk</field>
+	<field name="TABLE_NAME">conf_files_gestion</field>
+	<field name="COLUMN_NAME">active_export_ftp_delivery_folder</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_delivery_folder</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">files_gestion_export_ftp_conf_fk</field>
+	<field name="TABLE_NAME">conf_files_gestion</field>
+	<field name="COLUMN_NAME">active_export_ftp_conf</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_export_ftp</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_configuration_filesgestion_library</field>
+	<field name="TABLE_NAME">conf_files_gestion</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_internet_archive_library</field>
+	<field name="TABLE_NAME">conf_internet_archive</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_lists_omeka</field>
+	<field name="TABLE_NAME">conf_lists_omeka</field>
+	<field name="COLUMN_NAME">conf_omeka</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_omeka</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_omeka_library</field>
+	<field name="TABLE_NAME">conf_omeka</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_conf_sftp_library</field>
+	<field name="TABLE_NAME">conf_sftp</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_configuration_viewsformat_library</field>
+	<field name="TABLE_NAME">conf_views_format_configuration</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_check_slip_delivered_document</field>
+	<field name="TABLE_NAME">del_delivered_document</field>
+	<field name="COLUMN_NAME">check_slip</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">check_slip</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_del_delivered_document_delivery</field>
+	<field name="TABLE_NAME">del_delivered_document</field>
+	<field name="COLUMN_NAME">delivery</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">del_delivery</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_del_delivered_document_digital</field>
+	<field name="TABLE_NAME">del_delivered_document</field>
+	<field name="COLUMN_NAME">digital_document</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_digital_document</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_delivery_lot</field>
+	<field name="TABLE_NAME">del_delivery</field>
+	<field name="COLUMN_NAME">lot_identifier</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lot_lot</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_delivery_multi_delivery</field>
+	<field name="TABLE_NAME">del_delivery</field>
+	<field name="COLUMN_NAME">multi_lots_delivery</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">del_multi_lots_delivery</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_del_slip_delivery</field>
+	<field name="TABLE_NAME">del_slip</field>
+	<field name="COLUMN_NAME">delivery</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">del_delivery</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_del_slip_config_library</field>
+	<field name="TABLE_NAME">del_slip_config</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_del_slip_line</field>
+	<field name="TABLE_NAME">del_slip_line</field>
+	<field name="COLUMN_NAME">slip</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">del_slip</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_archive_collection</field>
+	<field name="TABLE_NAME">doc_archive_collection</field>
+	<field name="COLUMN_NAME">item</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_archive_item</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_archive_contributor</field>
+	<field name="TABLE_NAME">doc_archive_contributor</field>
+	<field name="COLUMN_NAME">item</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_archive_item</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_archive_coverage</field>
+	<field name="TABLE_NAME">doc_archive_coverage</field>
+	<field name="COLUMN_NAME">item</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_archive_item</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_archive_creator</field>
+	<field name="TABLE_NAME">doc_archive_creator</field>
+	<field name="COLUMN_NAME">item</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_archive_item</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_archive_header</field>
+	<field name="TABLE_NAME">doc_archive_header</field>
+	<field name="COLUMN_NAME">item</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_archive_item</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_archive_language</field>
+	<field name="TABLE_NAME">doc_archive_language</field>
+	<field name="COLUMN_NAME">item</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_archive_item</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_archive_subject</field>
+	<field name="TABLE_NAME">doc_archive_subject</field>
+	<field name="COLUMN_NAME">item</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_archive_item</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_bibliographic_record_doc_unit</field>
+	<field name="TABLE_NAME">doc_bibliographic_record</field>
+	<field name="COLUMN_NAME">doc_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_bibliographic_record_lib_library</field>
+	<field name="TABLE_NAME">doc_bibliographic_record</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_check_page</field>
+	<field name="TABLE_NAME">doc_check</field>
+	<field name="COLUMN_NAME">page</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_page</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_check_slip_config_library</field>
+	<field name="TABLE_NAME">doc_check_slip_config</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_condreport_docunit</field>
+	<field name="TABLE_NAME">doc_condreport</field>
+	<field name="COLUMN_NAME">doc_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_condreport_attachment_report</field>
+	<field name="TABLE_NAME">doc_condreport_attachment</field>
+	<field name="COLUMN_NAME">report</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_condreport</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_condreport_binding_detail</field>
+	<field name="TABLE_NAME">doc_condreport_desc</field>
+	<field name="COLUMN_NAME">detail</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_condreport_detail</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_condreport_binding_property</field>
+	<field name="TABLE_NAME">doc_condreport_desc</field>
+	<field name="COLUMN_NAME">property</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_condreport_desc_property</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_condreport_binding_value</field>
+	<field name="TABLE_NAME">doc_condreport_desc</field>
+	<field name="COLUMN_NAME">value</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_condreport_desc_value</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_condreport_binding_value_property</field>
+	<field name="TABLE_NAME">doc_condreport_desc_value</field>
+	<field name="COLUMN_NAME">property</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_condreport_desc_property</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_condreport_detail_report</field>
+	<field name="TABLE_NAME">doc_condreport_detail</field>
+	<field name="COLUMN_NAME">report</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_condreport</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_report_prop_conf_bind</field>
+	<field name="TABLE_NAME">doc_condreport_property_config</field>
+	<field name="COLUMN_NAME">desc_property</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_condreport_desc_property</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_report_prop_conf_lib</field>
+	<field name="TABLE_NAME">doc_condreport_property_config</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_prop_conf_type_conf</field>
+	<field name="TABLE_NAME">doc_condreport_property_config_type</field>
+	<field name="COLUMN_NAME">conf</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_condreport_property_config</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_condreport_slip_config_library</field>
+	<field name="TABLE_NAME">doc_condreport_slip_config</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_digital_document_doc_unit</field>
+	<field name="TABLE_NAME">doc_digital_document</field>
+	<field name="COLUMN_NAME">doc_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_export_property</field>
+	<field name="TABLE_NAME">doc_export_property</field>
+	<field name="COLUMN_NAME">record</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_export_data</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_export_property_type</field>
+	<field name="TABLE_NAME">doc_export_property</field>
+	<field name="COLUMN_NAME">type</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_property_type</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_check_digital_document</field>
+	<field name="TABLE_NAME">doc_global_check</field>
+	<field name="COLUMN_NAME">digital_document</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_digital_document</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_page_digital_document</field>
+	<field name="TABLE_NAME">doc_page</field>
+	<field name="COLUMN_NAME">digital_document</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_digital_document</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_page_sample</field>
+	<field name="TABLE_NAME">doc_page</field>
+	<field name="COLUMN_NAME">sample</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_sample</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_physical_document_doc_unit</field>
+	<field name="TABLE_NAME">doc_physical_document</field>
+	<field name="COLUMN_NAME">doc_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_physical_document_train_train</field>
+	<field name="TABLE_NAME">doc_physical_document</field>
+	<field name="COLUMN_NAME">train</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">train_train</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_physical_document_digital_digital</field>
+	<field name="TABLE_NAME">doc_physical_document_digital</field>
+	<field name="COLUMN_NAME">physical_document</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_physical_document</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_physical_document_digital_physical</field>
+	<field name="TABLE_NAME">doc_physical_document_digital</field>
+	<field name="COLUMN_NAME">digital_document</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_digital_document</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_property_record</field>
+	<field name="TABLE_NAME">doc_property</field>
+	<field name="COLUMN_NAME">record</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_bibliographic_record</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_property_type</field>
+	<field name="TABLE_NAME">doc_property</field>
+	<field name="COLUMN_NAME">type</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_property_type</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_sample_delivery</field>
+	<field name="TABLE_NAME">doc_sample</field>
+	<field name="COLUMN_NAME">delivery</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">del_delivery</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_sample_digital_document</field>
+	<field name="TABLE_NAME">doc_sample</field>
+	<field name="COLUMN_NAME">digital_document</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_digital_document</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_ocr_lang</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">active_ocr_lang</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_language_ocr</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_coll_ia</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">collection_ia</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_collection_ia</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_coll_omeka</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">collection_omeka</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_lists_omeka</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_exp_data</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">export_data</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_export_data</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_ia_item</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">archive_item</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_archive_item</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_items_omeka</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">items_omeka</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_lists_omeka</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_library</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_lot_lot</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">lot</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lot_lot</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_pac</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">classement_pac</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_classement_pac</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_parent</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">parent</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_project</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">project</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">proj_project</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_sibling</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">sibling</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit_sibling</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_unit_workflow</field>
+	<field name="TABLE_NAME">doc_unit</field>
+	<field name="COLUMN_NAME">workflow</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_workflow</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_workflow_model</field>
+	<field name="TABLE_NAME">doc_workflow</field>
+	<field name="COLUMN_NAME">model</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">workflow_model</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_workflow_state_model_state</field>
+	<field name="TABLE_NAME">doc_workflow_state</field>
+	<field name="COLUMN_NAME">model_state</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">workflow_model_state</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_doc_workflow_state_workflow</field>
+	<field name="TABLE_NAME">doc_workflow_state</field>
+	<field name="COLUMN_NAME">workflow</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_workflow</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_cines_report_doc_unit</field>
+	<field name="TABLE_NAME">exc_cines_report</field>
+	<field name="COLUMN_NAME">doc_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_csv_mapping_library</field>
+	<field name="TABLE_NAME">exc_csv_mapping</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_csv_mapping_rule_mapping</field>
+	<field name="TABLE_NAME">exc_csv_mapping_rule</field>
+	<field name="COLUMN_NAME">mapping</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">exc_csv_mapping</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_csv_mapping_rule_property</field>
+	<field name="TABLE_NAME">exc_csv_mapping_rule</field>
+	<field name="COLUMN_NAME">property</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_property_type</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_doc_unit_doc_unit</field>
+	<field name="TABLE_NAME">exc_doc_unit</field>
+	<field name="COLUMN_NAME">doc_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_doc_unit_report</field>
+	<field name="TABLE_NAME">exc_doc_unit</field>
+	<field name="COLUMN_NAME">report</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">exc_import_report</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_doc_unit_dupl_doc</field>
+	<field name="TABLE_NAME">exc_doc_unit_dupl</field>
+	<field name="COLUMN_NAME">doc_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_doc_unit_dupl_imp</field>
+	<field name="TABLE_NAME">exc_doc_unit_dupl</field>
+	<field name="COLUMN_NAME">imp_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">exc_doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_doc_unit_msg_imp_unit</field>
+	<field name="TABLE_NAME">exc_doc_unit_msg</field>
+	<field name="COLUMN_NAME">imp_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">exc_doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_import_file_report</field>
+	<field name="TABLE_NAME">exc_import_file</field>
+	<field name="COLUMN_NAME">report</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">exc_import_report</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_import_report_csv_mapping</field>
+	<field name="TABLE_NAME">exc_import_report</field>
+	<field name="COLUMN_NAME">csv_mapping</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">exc_csv_mapping</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_import_report_library</field>
+	<field name="TABLE_NAME">exc_import_report</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_import_report_lot</field>
+	<field name="TABLE_NAME">exc_import_report</field>
+	<field name="COLUMN_NAME">lot</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lot_lot</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_import_report_mapping</field>
+	<field name="TABLE_NAME">exc_import_report</field>
+	<field name="COLUMN_NAME">mapping</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">exc_mapping</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_import_report_mapping_perio</field>
+	<field name="TABLE_NAME">exc_import_report</field>
+	<field name="COLUMN_NAME">mapping_children</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">exc_mapping</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_import_report_parent</field>
+	<field name="TABLE_NAME">exc_import_report</field>
+	<field name="COLUMN_NAME">parent</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">exc_import_report</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_import_report_project</field>
+	<field name="TABLE_NAME">exc_import_report</field>
+	<field name="COLUMN_NAME">project</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">proj_project</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_internet_archive_report_doc_unit</field>
+	<field name="TABLE_NAME">exc_internet_archive_report</field>
+	<field name="COLUMN_NAME">doc_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_mapping_library</field>
+	<field name="TABLE_NAME">exc_mapping</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_mapping_rule_mapping</field>
+	<field name="TABLE_NAME">exc_mapping_rule</field>
+	<field name="COLUMN_NAME">mapping</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">exc_mapping</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_mapping_rule_property</field>
+	<field name="TABLE_NAME">exc_mapping_rule</field>
+	<field name="COLUMN_NAME">property</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_property_type</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_exc_template_library</field>
+	<field name="TABLE_NAME">exc_template</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_page_parent</field>
+	<field name="TABLE_NAME">hlp_page</field>
+	<field name="COLUMN_NAME">parent</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">hlp_page</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_metadata_values_doc_unit</field>
+	<field name="TABLE_NAME">image_metadata_values</field>
+	<field name="COLUMN_NAME">doc_unit</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_unit</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_metadata_values_to_properties</field>
+	<field name="TABLE_NAME">image_metadata_values</field>
+	<field name="COLUMN_NAME">metadata</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">image_metadata_properties</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_library_configuration_check</field>
+	<field name="TABLE_NAME">lib_library</field>
+	<field name="COLUMN_NAME">active_configuration_check</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_configuration_check</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_library_configuration_export_ftp</field>
+	<field name="TABLE_NAME">lib_library</field>
+	<field name="COLUMN_NAME">active_configuration_export_ftp</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_export_ftp</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_library_configuration_ftp</field>
+	<field name="TABLE_NAME">lib_library</field>
+	<field name="COLUMN_NAME">active_configuration_ftp</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_configuration_ftp</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_library_configuration_ocr_lang</field>
+	<field name="TABLE_NAME">lib_library</field>
+	<field name="COLUMN_NAME">active_configuration_ocr_lang</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_ocr_lang</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lib_address</field>
+	<field name="TABLE_NAME">lib_library</field>
+	<field name="COLUMN_NAME">address</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">user_address</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lib_role</field>
+	<field name="TABLE_NAME">lib_library</field>
+	<field name="COLUMN_NAME">role</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">user_role</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lib_parameter_library</field>
+	<field name="TABLE_NAME">lib_parameter</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lib_parameter_value_cines_lib_parameter</field>
+	<field name="TABLE_NAME">lib_parameter_value_cines</field>
+	<field name="COLUMN_NAME">parameter</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_parameter</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_coll_ia</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">collection_ia</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_collection_ia</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_coll_omeka</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">collection_omeka</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_lists_omeka</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_configuration_check</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">active_configuration_check</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_configuration_check</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_configuration_export_ftp</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">active_configuration_export_ftp</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_export_ftp</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_configuration_ftp</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">active_configuration_ftp</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_configuration_ftp</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_configuration_viewsformat</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">active_format_configuration</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_views_format_configuration</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_items_omeka</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">items_omeka</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_lists_omeka</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_ocr_lang</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">active_ocr_lang</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_language_ocr</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_omeka_conf</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">omeka_configuration</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_omeka</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_pac</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">classement_pac</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_classement_pac</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_project</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">project</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">proj_project</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_provider</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">provider</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">user_user</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_lot_workflow_model</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">workflow_model</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">workflow_model</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">lot_delivery_folder_fk</field>
+	<field name="TABLE_NAME">lot_lot</field>
+	<field name="COLUMN_NAME">active_export_ftp_delivery_folder</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_delivery_folder</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_platform_library</field>
+	<field name="TABLE_NAME">plat_platform</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_platform_lot</field>
+	<field name="TABLE_NAME">plat_platform</field>
+	<field name="COLUMN_NAME">lot</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lot_lot</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_project_configuration_check</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">active_configuration_check</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_configuration_check</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_project_configuration_export_ftp</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">active_configuration_export_ftp</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_export_ftp</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_project_configuration_ftp</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">active_configuration_ftp</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_configuration_ftp</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_project_configuration_viewsformat</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">active_format_configuration</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_views_format_configuration</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_project_library</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_project_provider</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">provider</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">user_user</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_project_workflow_model</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">workflow_model</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">workflow_model</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_proj_coll_ia</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">collection_ia</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_collection_ia</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_proj_coll_omeka</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">collection_omeka</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_lists_omeka</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_proj_items_omeka</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">items_omeka</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_lists_omeka</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_proj_omeka_conf</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">omeka_configuration</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_omeka</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_proj_pac</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">classement_pac</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_classement_pac</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">proj_delivery_folder_fk</field>
+	<field name="TABLE_NAME">proj_project</field>
+	<field name="COLUMN_NAME">active_export_ftp_delivery_folder</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_delivery_folder</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_library_project_library</field>
+	<field name="TABLE_NAME">proj_project_library</field>
+	<field name="COLUMN_NAME">proj_library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_project_project_library</field>
+	<field name="TABLE_NAME">proj_project_library</field>
+	<field name="COLUMN_NAME">project</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">proj_project</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_platform_project_platform</field>
+	<field name="TABLE_NAME">proj_project_platform</field>
+	<field name="COLUMN_NAME">proj_platform</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">plat_platform</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_project_project_platform</field>
+	<field name="TABLE_NAME">proj_project_platform</field>
+	<field name="COLUMN_NAME">project</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">proj_project</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_project_project_user</field>
+	<field name="TABLE_NAME">proj_project_user</field>
+	<field name="COLUMN_NAME">project</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">proj_project</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_proj_user_project_user</field>
+	<field name="TABLE_NAME">proj_project_user</field>
+	<field name="COLUMN_NAME">proj_user</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">user_user</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_sto_stored_file_format_config</field>
+	<field name="TABLE_NAME">sto_stored_file</field>
+	<field name="COLUMN_NAME">format_configuration</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">conf_views_format_configuration</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_sto_stored_file_page</field>
+	<field name="TABLE_NAME">sto_stored_file</field>
+	<field name="COLUMN_NAME">page</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">doc_page</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_train_project</field>
+	<field name="TABLE_NAME">train_train</field>
+	<field name="COLUMN_NAME">project</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">proj_project</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_role_authorization_authorization</field>
+	<field name="TABLE_NAME">user_role_authorization</field>
+	<field name="COLUMN_NAME">user_authorization</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">user_authorization</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_role_authorization_role</field>
+	<field name="TABLE_NAME">user_role_authorization</field>
+	<field name="COLUMN_NAME">role</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">user_role</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_user_address</field>
+	<field name="TABLE_NAME">user_user</field>
+	<field name="COLUMN_NAME">address</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">user_address</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_user_dashboard</field>
+	<field name="TABLE_NAME">user_user</field>
+	<field name="COLUMN_NAME">dashboard</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">user_dashboard</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_user_library</field>
+	<field name="TABLE_NAME">user_user</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_user_role</field>
+	<field name="TABLE_NAME">user_user</field>
+	<field name="COLUMN_NAME">role</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">user_role</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_workflow_group_library</field>
+	<field name="TABLE_NAME">workflow_group</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_workflow_group_user_group</field>
+	<field name="TABLE_NAME">workflow_group_user</field>
+	<field name="COLUMN_NAME">workflow_group</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">workflow_group</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_workflow_group_user_user</field>
+	<field name="TABLE_NAME">workflow_group_user</field>
+	<field name="COLUMN_NAME">workflow_user</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">user_user</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_workflow_model_library</field>
+	<field name="TABLE_NAME">workflow_model</field>
+	<field name="COLUMN_NAME">library</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">lib_library</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_workflow_model_state_group</field>
+	<field name="TABLE_NAME">workflow_model_state</field>
+	<field name="COLUMN_NAME">group</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">workflow_group</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+
+  <row>
+	<field name="CONSTRAINT_NAME">fk_workflow_model_state_model</field>
+	<field name="TABLE_NAME">workflow_model_state</field>
+	<field name="COLUMN_NAME">model</field>
+	<field name="ORDINAL_POSITION">1</field>
+	<field name="REFERENCED_TABLE_NAME">workflow_model</field>
+	<field name="REFERENCED_COLUMN_NAME">identifier</field>
+	<field name="UPDATE_RULE">RESTRICT</field>
+	<field name="DELETE_RULE">RESTRICT</field>
+  </row>
+</resultset>

@@ -1,0 +1,2613 @@
+{
+  "developer": [
+    "introduction",
+    {
+      "type": "category",
+      "label": "Installation",
+      "link": {
+        "type": "doc",
+        "id": "install/index"
+      },
+      "items": [
+        {
+          "type": "doc",
+          "id": "install/config",
+          "label": "Static Configuration"
+        },
+        {
+          "type": "doc",
+          "id": "install/post_install",
+          "label": "Post Installation"
+        },
+        {
+          "type": "doc",
+          "id": "install/docker_usage",
+          "label": "Docker Usage"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Code & Architecture",
+      "link": {
+        "type": "doc",
+        "id": "code/index"
+      },
+      "items": [
+        {
+          "type": "category",
+          "label": "Structure",
+          "link": {
+            "type": "doc",
+            "id": "code/structure"
+          },
+          "items": [
+            {
+              "type": "doc",
+              "id": "code/modules/docunit",
+              "label": "DocUnit"
+            },
+            {
+              "type": "doc",
+              "id": "code/modules/workflow",
+              "label": "Workflow"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "REST API",
+          "link": {
+            "type": "doc",
+            "id": "code/api"
+          },
+          "items": [
+            {
+              "type": "category",
+              "label": "OpenAPI",
+              "link": {
+                "type": "doc",
+                "id": "code/api/open-api"
+              },
+              "items": [
+                {
+                  "type": "category",
+                  "label": "Account",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/account-resource"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/reset-password",
+                      "label": "resetPassword",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/change-password",
+                      "label": "changePassword",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/is-authenticated-1",
+                      "label": "isAuthenticated_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-account-1",
+                      "label": "getAccount_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Admin logs",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/admin-logs-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-log-file",
+                      "label": "getLogFile",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Audit delivery",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/audit-delivery-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-revisions-3",
+                      "label": "getRevisions_3",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Audit doc unit",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/audit-doc-unit-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-revisions-3-1",
+                      "label": "getRevisions_3_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Audit lot",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/audit-lot-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-revisions-2",
+                      "label": "getRevisions_2",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Audit mapping",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/audit-mapping-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-revisions-2-1",
+                      "label": "getRevisions_2_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Audit project",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/audit-project-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-revisions-1",
+                      "label": "getRevisions_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Audit train",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/audit-train-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-revisions",
+                      "label": "getRevisions",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Authorization",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/authorization-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-5",
+                      "label": "findAll_5",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-21",
+                      "label": "getById_21",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Automatic check",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/automatic-check-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/check-facile",
+                      "label": "checkFacile",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Bibliographic record",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/bibliographic-record-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-8-2-1-2",
+                      "label": "search_8_2_1_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-29-1-1",
+                      "label": "create_29_1_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-21-1-2-1",
+                      "label": "getById_21_1_2_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-20",
+                      "label": "update_20",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-32",
+                      "label": "delete_32",
+                      "className": "api-method delete"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/duplicate",
+                      "label": "duplicate",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Check configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/check-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-8-2-1-1",
+                      "label": "search_8_2_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-27",
+                      "label": "create_27",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-21-1-1",
+                      "label": "getById_21_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-19",
+                      "label": "update_19",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-31",
+                      "label": "delete_31",
+                      "className": "api-method delete"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-doc-unit",
+                      "label": "getByDocUnit",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Check",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/check-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-errors",
+                      "label": "getErrors",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-28",
+                      "label": "create_28",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-document-summary-results-1-1-1-1-1-1-1",
+                      "label": "getDocumentSummaryResults_1_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-20-1-1-1-1",
+                      "label": "update_20_1_1_1_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip-pdf-3",
+                      "label": "generateSlipPdf_3",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-check-slip-pdf",
+                      "label": "generateCheckSlipPdf",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-check-slip",
+                      "label": "generateCheckSlip",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip-3",
+                      "label": "generateSlip_3",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Check slip configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/check-slip-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-20",
+                      "label": "getById_20",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-18",
+                      "label": "update_18",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Cines language code",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/cines-language-code-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-list-by-active",
+                      "label": "getListByActive",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-12",
+                      "label": "update_12",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Condition report attachment",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/condition-report-attachment-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-by-report",
+                      "label": "findByReport",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/upload-attachments",
+                      "label": "uploadAttachments",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/download-thumbnail-1",
+                      "label": "downloadThumbnail_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-29",
+                      "label": "delete_29",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Condition report",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/condition-report-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-summary-by-doc-unit-1-1-1",
+                      "label": "getSummaryByDocUnit_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-2-1",
+                      "label": "search_2_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/export-report-odt",
+                      "label": "exportReportOdt",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/propagate-report",
+                      "label": "propagateReport",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-by-identifier-2",
+                      "label": "findByIdentifier_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-17",
+                      "label": "update_17",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-30",
+                      "label": "delete_30",
+                      "className": "api-method delete"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip-pdf-2",
+                      "label": "generateSlipPdf_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip-2",
+                      "label": "generateSlip_2",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Condition report detail",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/condition-report-detail-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-by-condition-report",
+                      "label": "findByConditionReport",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-24",
+                      "label": "create_24",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-by-identifier-1",
+                      "label": "findByIdentifier_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-15-1",
+                      "label": "update_15_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-26",
+                      "label": "delete_26",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Condition report slip configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/condition-report-slip-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-19",
+                      "label": "getById_19",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-13",
+                      "label": "update_13",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Csv mapping",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/csv-mapping-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-4-1-2",
+                      "label": "findAll_4_1_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-17",
+                      "label": "create_17",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-15-1",
+                      "label": "getById_15_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/udpate-2",
+                      "label": "udpate_2",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-20",
+                      "label": "delete_20",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Delivery configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/delivery-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-14",
+                      "label": "getById_14",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-11",
+                      "label": "update_11",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Delivery",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/delivery-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-lot-1-1-1-1-1-1-1-1-1-1",
+                      "label": "getByLot_1_1_1_1_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-16",
+                      "label": "create_16",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-15-1-1-1-1-1-1-1-1",
+                      "label": "getById_15_1_1_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-12-1-1",
+                      "label": "update_12_1_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-19",
+                      "label": "delete_19",
+                      "className": "api-method delete"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip-pdf-delivery-controller",
+                      "label": "generateSlipPDF-delivery-controller",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip-lot-pdf",
+                      "label": "generateSlipLotPDF",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip-lot-csv",
+                      "label": "generateSlipLotCSV",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip-csv",
+                      "label": "generateSlipCSV",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Description property",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/description-property-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-4",
+                      "label": "findAll_4",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-26",
+                      "label": "create_26",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-16",
+                      "label": "update_16",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-28",
+                      "label": "delete_28",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Description value",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/description-value-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-by-property",
+                      "label": "findByProperty",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-25",
+                      "label": "create_25",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-15",
+                      "label": "update_15",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-27",
+                      "label": "delete_27",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Digital document",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/digital-document-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-with-page-count-1-1-1-1-1-1-1-1-1-1-1-1",
+                      "label": "getByIdWithPageCount_1_1_1_1_1_1_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-11-1",
+                      "label": "update_11_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-all-documents-to-check-1",
+                      "label": "getAllDocumentsToCheck_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Digital library configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/digital-library-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-8-1",
+                      "label": "search_8_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-22",
+                      "label": "create_22",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-18",
+                      "label": "getById_18",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/udpate-6",
+                      "label": "udpate_6",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-25",
+                      "label": "delete_25",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Digital library diffusion",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/digital-library-diffusion-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/mass-export-2",
+                      "label": "massExport_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/export-doc-unit-to-digital-library",
+                      "label": "exportDocUnitToDigitalLibrary",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Doc property type",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/doc-property-type-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-4-1-1",
+                      "label": "findAll_4_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-15",
+                      "label": "create_15",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-13",
+                      "label": "getById_13",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-10",
+                      "label": "update_10",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-18",
+                      "label": "delete_18",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Doc unit",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/doc-unit-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-siblings-by-doc-unit-id-1-1-1-1-1-1-1-1",
+                      "label": "getSiblingsByDocUnitId_1_1_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-15-1-1-1-1-1-1-1-1-1-1-1-1-1-1",
+                      "label": "create_15_1_1_1_1_1_1_1_1_1_1_1_1_1_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-13-1-1",
+                      "label": "getById_13_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-10-1-1-1-1",
+                      "label": "update_10_1_1_1_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-17",
+                      "label": "delete_17",
+                      "className": "api-method delete"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/init-doc-check-history",
+                      "label": "initDocCheckHistory",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Export cines",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/export-cines-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-sip-1-1-1-1",
+                      "label": "getSip_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/export-doc-unit-to-cines-with-ead-1",
+                      "label": "exportDocUnitToCinesWithEad_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/save-export-data",
+                      "label": "saveExportData",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-dc-by-id",
+                      "label": "getDcById",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/regenerate-mets",
+                      "label": "regenerateMets",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Export",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/export-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/export-doc-unit-to-rdfxml",
+                      "label": "exportDocUnitToRdfxml",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-ead",
+                      "label": "getEad",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/export-lot-to-csv-1",
+                      "label": "exportLotToCsv_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Export ftp configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/export-ftp-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-7-3-1",
+                      "label": "search_7_3_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-14",
+                      "label": "create_14",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-12",
+                      "label": "getById_12",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-9",
+                      "label": "update_9",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-16",
+                      "label": "delete_16",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Export internet archive",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/export-internet-archive-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/prepare",
+                      "label": "prepare",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/save-1",
+                      "label": "save_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/mass-export",
+                      "label": "massExport",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Export omeka",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/export-omeka-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/mass-export-1",
+                      "label": "massExport_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/export-doc-unit-to-omeka-with-dc",
+                      "label": "exportDocUnitToOmekaWithDc",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "File cleaning",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/file-cleaning-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/clean-orphan-files",
+                      "label": "cleanOrphanFiles",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Files gestion config",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/files-gestion-config-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-config",
+                      "label": "createConfig",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/save-config",
+                      "label": "saveConfig",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-library",
+                      "label": "getByLibrary",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Ftp configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/ftp-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-7-2",
+                      "label": "search_7_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-13",
+                      "label": "create_13",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-11",
+                      "label": "getById_11",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-8",
+                      "label": "update_8",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-15",
+                      "label": "delete_15",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Health",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/health-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/mirror-rest",
+                      "label": "mirrorRest",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Help page",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/help-page-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-7-2-1",
+                      "label": "search_7_2_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-12",
+                      "label": "create_12",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-10",
+                      "label": "getById_10",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/save",
+                      "label": "save",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-14",
+                      "label": "delete_14",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Image metadata",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/image-metadata-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-3",
+                      "label": "findAll_3",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-12-1-1",
+                      "label": "create_12_1_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-7",
+                      "label": "update_7",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Import",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/import-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/import-file-1",
+                      "label": "importFile_1",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Import report",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/import-report-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-2",
+                      "label": "findAll_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-one-1-1-1",
+                      "label": "findOne_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-13",
+                      "label": "delete_13",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Imported doc unit",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/imported-doc-unit-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-process",
+                      "label": "updateProcess",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-by-import-report",
+                      "label": "findByImportReport",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Internal account",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/internal-account-resource"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/is-authenticated",
+                      "label": "isAuthenticated",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-account",
+                      "label": "getAccount",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-current-sessions",
+                      "label": "getCurrentSessions",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/invalidate-session",
+                      "label": "invalidateSession",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Internet archive configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/internet-archive-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-4-1-3",
+                      "label": "findAll_4_1_3",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-21",
+                      "label": "create_21",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-17",
+                      "label": "getById_17",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/udpate-5",
+                      "label": "udpate_5",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-24",
+                      "label": "delete_24",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Library",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/library-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-7-1",
+                      "label": "search_7_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-11",
+                      "label": "create_11",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-10-1-1-1-1-1-1",
+                      "label": "getById_10_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-7-1",
+                      "label": "update_7_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-13-1",
+                      "label": "delete_13_1",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Library parameter",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/library-parameter-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-cines-default-values-by-library",
+                      "label": "getCinesDefaultValuesByLibrary",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-10",
+                      "label": "create_10",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-9",
+                      "label": "getById_9",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-6",
+                      "label": "update_6",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-12",
+                      "label": "delete_12",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Logs",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/logs-resource"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-list",
+                      "label": "getList",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/change-level",
+                      "label": "changeLevel",
+                      "className": "api-method put"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Lot",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/lot-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-lots-for-widget-1-1-1-1-1-1-1-1-1-1-1",
+                      "label": "getLotsForWidget_1_1_1_1_1_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-10-2-1-1-1-1",
+                      "label": "create_10_2_1_1_1_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-9-1",
+                      "label": "getById_9_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-6-3-1",
+                      "label": "update_6_3_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-11",
+                      "label": "delete_11",
+                      "className": "api-method delete"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip-pdf-1",
+                      "label": "generateSlipPdf_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip-1",
+                      "label": "generateSlip_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Mailbox configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/mailbox-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-7",
+                      "label": "search_7",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-20",
+                      "label": "create_20",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-16",
+                      "label": "getById_16",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/udpate-4",
+                      "label": "udpate_4",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-23",
+                      "label": "delete_23",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Mapping",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/mapping-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-by-library-and-type-1-1",
+                      "label": "findByLibraryAndType_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-10-1",
+                      "label": "create_10_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-9-1-2",
+                      "label": "getById_9_1_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-6-2",
+                      "label": "update_6_2",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-10",
+                      "label": "delete_10",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Multi lots delivery",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/multi-lots-delivery-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-6",
+                      "label": "search_6",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-9",
+                      "label": "create_9",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-9-1-1",
+                      "label": "getById_9_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-6-1",
+                      "label": "update_6_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-9",
+                      "label": "delete_9",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Numahop",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/numahop-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-build",
+                      "label": "getBuild",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Oai pmh",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/oai-pmh-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/check-query-1",
+                      "label": "checkQuery_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/import-oai-pmh",
+                      "label": "importOaiPmh",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Ocr lang configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/ocr-lang-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search",
+                      "label": "search",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-8",
+                      "label": "create_8",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-8",
+                      "label": "getById_8",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-5",
+                      "label": "update_5",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-8",
+                      "label": "delete_8",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Ocr language",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/ocr-language-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-5",
+                      "label": "search_5",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Omeka configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/omeka-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-4-1-3-2",
+                      "label": "findAll_4_1_3_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-19",
+                      "label": "create_19",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-15",
+                      "label": "getById_15",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/udpate-3",
+                      "label": "udpate_3",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-22",
+                      "label": "delete_22",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Physical document",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/physical-document-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-7",
+                      "label": "getById_7",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-4",
+                      "label": "update_4",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-by-train-identifier-1",
+                      "label": "findByTrainIdentifier_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Project",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/project-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-projects-for-widget-1-1-1-1-1-1",
+                      "label": "getProjectsForWidget_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-8-1",
+                      "label": "create_8_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-6",
+                      "label": "getById_6",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-4-1-1-1-1-1",
+                      "label": "update_4_1_1_1_1_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-7",
+                      "label": "delete_7",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Property configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/property-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-by-library-1-1",
+                      "label": "findByLibrary_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-23",
+                      "label": "create_23",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-14",
+                      "label": "update_14",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Role",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/role-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-2-1",
+                      "label": "findAll_2_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-7",
+                      "label": "create_7",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-5",
+                      "label": "getById_5",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/udpate-1",
+                      "label": "udpate_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-6",
+                      "label": "delete_6",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Sample",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/sample-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-sample",
+                      "label": "getSample",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Search",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/search-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/suggest-1-1",
+                      "label": "suggest_1_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Sftp configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/sftp-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-4-1-3-1",
+                      "label": "findAll_4_1_3_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-18",
+                      "label": "create_18",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-15-2",
+                      "label": "getById_15_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/udpate-3-1",
+                      "label": "udpate_3_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-21",
+                      "label": "delete_21",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Statistics",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/statistics-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-users-group-by-library-1-1-1-1-1-1-1-1",
+                      "label": "getUsersGroupByLibrary_1_1_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Statistics delivery",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/statistics-delivery-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-provider-delivery-stats",
+                      "label": "getProviderDeliveryStats",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Statistics doc unit",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/statistics-doc-unit-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-exported-doc-unit-list-1-1-1-1-1-1-1-1",
+                      "label": "getExportedDocUnitList_1_1_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Statistics workflow",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/statistics-workflow-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-users-activity-statistics-1-1-1-1-1-1-1-1",
+                      "label": "getUsersActivityStatistics_1_1_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Template",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/template-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-templates",
+                      "label": "findTemplates",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-6",
+                      "label": "create_6",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/download-template",
+                      "label": "downloadTemplate",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/udpate-1-1",
+                      "label": "udpate_1_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-5",
+                      "label": "delete_5",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Train",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/train-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-simple-for-project-1-1-1-1-1",
+                      "label": "findAllSimpleForProject_1_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-5",
+                      "label": "create_5",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-4",
+                      "label": "getById_4",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-3",
+                      "label": "update_3",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-4",
+                      "label": "delete_4",
+                      "className": "api-method delete"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip-pdf",
+                      "label": "generateSlipPdf",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/generate-slip",
+                      "label": "generateSlip",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "User",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/user-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-5-1",
+                      "label": "search_5_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-4",
+                      "label": "create_4",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-4-1-1-1-1-1",
+                      "label": "getById_4_1_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-3-1-1",
+                      "label": "update_3_1_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-4-1",
+                      "label": "delete_4_1",
+                      "className": "api-method delete"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/save-dashboard",
+                      "label": "saveDashboard",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Viewer",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/viewer-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-zooms",
+                      "label": "getZooms",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-file-infos",
+                      "label": "getFileInfos",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-default",
+                      "label": "getDefault",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-table-of-content",
+                      "label": "getTableOfContent",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-thumbnail",
+                      "label": "getThumbnail",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-master",
+                      "label": "getMaster",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-pdf-master",
+                      "label": "getPdfMaster",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-manifest-viewer",
+                      "label": "getManifestViewer",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-sampled-manifest-viewer",
+                      "label": "getSampledManifestViewer",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Views format configuration",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/views-format-configuration-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-4",
+                      "label": "search_4",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-3",
+                      "label": "create_3",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-3",
+                      "label": "getById_3",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-2",
+                      "label": "update_2",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-3",
+                      "label": "delete_3",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Workflow",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/workflow-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/process-state-1-1-1-1-1-1-1-1",
+                      "label": "processState_1_1_1_1_1_1_1_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/valid-doc-workflow-state-1-1-1-1-1",
+                      "label": "validDocWorkflowState_1_1_1_1_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-by-identifier",
+                      "label": "findByIdentifier",
+                      "className": "api-method get"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Workflow group",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/workflow-group-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-3",
+                      "label": "search_3",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-2",
+                      "label": "create_2",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-2",
+                      "label": "getById_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update-1",
+                      "label": "update_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-2",
+                      "label": "delete_2",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Workflow model",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/workflow-model-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-2",
+                      "label": "search_2",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create-1",
+                      "label": "create_1",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id-1",
+                      "label": "getById_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/update",
+                      "label": "update",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete-1",
+                      "label": "delete_1",
+                      "className": "api-method delete"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Z 3950",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/z-3950-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/search-1",
+                      "label": "search_1",
+                      "className": "api-method post"
+                    }
+                  ]
+                },
+                {
+                  "type": "category",
+                  "label": "Z 3950 server",
+                  "link": {
+                    "type": "doc",
+                    "id": "code/api/openapi/z-3950-server-controller"
+                  },
+                  "items": [
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/find-all-1",
+                      "label": "findAll_1",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/create",
+                      "label": "create",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/get-by-id",
+                      "label": "getById",
+                      "className": "api-method get"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/udpate",
+                      "label": "udpate",
+                      "className": "api-method post"
+                    },
+                    {
+                      "type": "doc",
+                      "id": "code/api/openapi/delete",
+                      "label": "delete",
+                      "className": "api-method delete"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "doc",
+              "id": "code/api/scraped-api",
+              "label": "Scraped API"
+            }
+          ]
+        },
+        {
+          "type": "doc",
+          "id": "code/file_storage",
+          "label": "FileSystem"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Database",
+      "link": {
+        "type": "doc",
+        "id": "database/index"
+      },
+      "items": [
+        {
+          "type": "doc",
+          "id": "database/migrations",
+          "label": "Migrations"
+        },
+        {
+          "type": "category",
+          "label": "Schema",
+          "link": {
+            "type": "doc",
+            "id": "database/schema/index"
+          },
+          "items": [
+            "database/schema/relationships",
+            "database/schema/explorer",
+            "database/schema/order",
+            {
+              "type": "autogenerated",
+              "dirName": "database/schema/tables"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "doc",
+      "id": "contrib",
+      "label": "Contributing"
+    },
+    {
+      "type": "category",
+      "label": "Appendix",
+      "items": [
+        {
+          "type": "doc",
+          "id": "appendix/glossary",
+          "label": "Glossary"
+        },
+        {
+          "type": "doc",
+          "id": "appendix/contributors",
+          "label": "Contributors"
+        },
+        {
+          "type": "doc",
+          "id": "appendix/design",
+          "label": "Design Chart"
+        },
+        {
+          "type": "doc",
+          "id": "appendix/old_manuals",
+          "label": "User Manuals"
+        }
+      ]
+    }
+  ]
+}

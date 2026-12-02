@@ -1,0 +1,10 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: versioned_docs/version-26.09/appendix/design.md:block 1 (header)
+msgid "Color palette"
+msgstr ""

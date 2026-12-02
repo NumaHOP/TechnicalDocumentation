@@ -1,0 +1,175 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: versioned_docs/version-26.09/install/config.md:block 1 (header)
+msgid "NumaHOP Configuration."
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 2 (paragraph)
+msgid "NumaHOP is configured in yaml files called `application.yml` or `application-<profile>.yml`."
+msgstr "La configuration de NumaHOP se fait dans des fichiers yaml nomes `application.yml`ou `application-<profile>.yml`."
+
+#: versioned_docs/version-26.09/install/config.md:block 3 (paragraph)
+msgid "When NumaHOP is started it search and load configs in this order:"
+msgstr "Quand NumaHOP demare il cherce and charge les fichiers de configuration dans cet ordre:"
+
+#: versioned_docs/version-26.09/install/config.md:block 4 (unordered list)
+msgid "Inside the packaged war/jar ressources."
+msgstr "Dans les ressources a l'interieur du packet jar."
+
+#: versioned_docs/version-26.09/install/config.md:block 4 (unordered list)
+msgid "In the folder `./config`(relative to its current directory)."
+msgstr "Dans le dossier `./config` (relatif a son repertoir d'execution)."
+
+#: versioned_docs/version-26.09/install/config.md:block 5 (header)
+msgid "Profiles"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 6 (paragraph)
+msgid "There can be multiple files sourced by NumaHOP with a profile system. First the `application.yml` is sourced and then the profiles one. Each load overrides the keys redefined."
+msgstr "NumaHOP peut charger plusieurs fichier de configuration a l'aide d'un system de profile.En premier il charge le fichier `application.yml` et ensuite les fichiers des profils actifs.Chaque chargement écrase les clès de configuration déjà définies."
+
+#: versioned_docs/version-26.09/install/config.md:block 7 (paragraph)
+msgid "To activate a profile the flag `--spring.profiles.active` can be passed to the war:"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 9 (paragraph)
+msgid "The resulting files will be sourced in this order:"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 10 (unordered list)
+msgid "Inside the jar:"
+msgstr "À l'interieur du jar:"
+
+#: versioned_docs/version-26.09/install/config.md:block 10 (unordered list)
+msgid "`application.yml`"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 10 (unordered list)
+msgid "`application-dev.yml`"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 10 (unordered list)
+msgid "`application-prod.yml`"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 10 (unordered list)
+msgid "In the working directory:"
+msgstr "À l'interieur du répertoir de travail:"
+
+#: versioned_docs/version-26.09/install/config.md:block 10 (unordered list)
+msgid "`./config/application.yml`"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 10 (unordered list)
+msgid "`./config/application-dev.yml`"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 10 (unordered list)
+msgid "`./config/application-prod.yml`"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 11 (header)
+msgid "application.yml"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 12 (paragraph)
+msgid "Most of the properties in the yaml files are used either by spring-boot or other dependencies but some are custom. All uses of custom properties can be found in the codebase using this command: `grep -e \"@Value\\(\\$\\{.*\\}\\)\"`."
+msgstr "La plupart des propriétées disponible dans les fichier de configuration sontdéfinies par SpringBoot certaines le sont par NumaHOP. Toute les utilisation despropriétées de NumaHOP peuvent être trouvées en utilisant la commande: `grep -e \"@Value\\(\\$\\{.*\\}\\)\"`"
+
+#: versioned_docs/version-26.09/install/config.md:block 13 (header)
+msgid "Important/UseFull properties to define"
+msgstr "Propriétées importantes et utiles"
+
+#: versioned_docs/version-26.09/install/config.md:block 14 (header)
+msgid "Instances (Must be set)"
+msgstr "Instances (Doit être définie)"
+
+#: versioned_docs/version-26.09/install/config.md:block 15 (paragraph)
+msgid "Each establishments using numahop must be declared, choose an id for each libraries using Numahop and sotre it there."
+msgstr "Chaque etablissements dans numahop doit etre declare ici. L'id doit correspondreavec l'id de l'etablissement dans la table `library` en base de donnees."
+
+#: versioned_docs/version-26.09/install/config.md:block 18 (header)
+msgid "Admin (Must be set)"
+msgstr "Admin (Doit être définie)"
+
+#: versioned_docs/version-26.09/install/config.md:block 19 (paragraph)
+msgid "The admin is the only account present after the installation. It is very important to define:"
+msgstr "Le compte admin est le seul compte present apres installation."
+
+#: versioned_docs/version-26.09/install/config.md:block 21 (paragraph)
+msgid "The password is encrypted using the bcrypt method you can get a good password to encrypt like this:"
+msgstr "Le mot de pass est encrypte en utilisant bcrypt. Vous pouvez obtenir un bonmot de passe avec cette commande:"
+
+#: versioned_docs/version-26.09/install/config.md:block 23 (paragraph)
+msgid "Then encrypt it with a bcrypt implementation. But pay attention not all bcrypt algorithms are secure. The easiest way to encrypt the password is as such it requires a `python3` installation with the `python3-bcrypt` library:"
+msgstr "Ensuit encrypez le avec une implementation de bcrypt. Point d'attention toutes lesimplémentations de bcrypt ne sont pas sécurisées. Une option est d'encrypter le mot depasse en utilisant `python3` avec le packet `python3-bcrypt`:"
+
+#: versioned_docs/version-26.09/install/config.md:block 25 (paragraph)
+msgid "Where pwd is you password."
+msgstr "Ou `pwd` est votre mot de passe."
+
+#: versioned_docs/version-26.09/install/config.md:block 27 (header)
+msgid "Jhipster Remember Me key (Must be set)"
+msgstr "Jhipster Remember Me key (Doit être définie)"
+
+#: versioned_docs/version-26.09/install/config.md:block 28 (paragraph)
+msgid "This is the key needed to make the rememberme service work. It needs to be unique to your installation."
+msgstr "C'est la cle qui permet au service rememberme de fonctionner. Elle doit être uniquepour votre installation."
+
+#: versioned_docs/version-26.09/install/config.md:block 30 (paragraph)
+msgid "Same as the password you can get a good randomized key like this:"
+msgstr "De la meme maniere que pour le mot de passe vous pouvez obtenirune bonne clé comme ceci:"
+
+#: versioned_docs/version-26.09/install/config.md:block 33 (header)
+msgid "Database and elasticsearch (Must be set)"
+msgstr "Base de données et elasticsearch (Doit être définie)"
+
+#: versioned_docs/version-26.09/install/config.md:block 34 (paragraph)
+msgid "The information needed by numahop to connect to the database and elasticsearch."
+msgstr "Les informations dont NumaHOP a besoin pour se connecter à la base de données et elasticsearch."
+
+#: versioned_docs/version-26.09/install/config.md:block 36 (header)
+msgid "Filesystem"
+msgstr "Sytème de fichier"
+
+#: versioned_docs/version-26.09/install/config.md:block 37 (paragraph)
+msgid "These configuration options define where numahop can find the executables it needs, where to put the various files it generates and where to look for files to import."
+msgstr "Ces options de configuration définissent où NumaHOP peut trouver les executables dont il a besoin, ainsi que l'endroit où il doit placer les différent fichiers qu'il génère."
+
+#: versioned_docs/version-26.09/install/config.md:block 41 (header)
+msgid "Server"
+msgstr "Serveur"
+
+#: versioned_docs/version-26.09/install/config.md:block 42 (paragraph)
+msgid "The port used by numahop on the server."
+msgstr "Le port utilisé par NumaHOP."
+
+#: versioned_docs/version-26.09/install/config.md:block 45 (header)
+msgid "Image Sizes"
+msgstr "Tailles d'images"
+
+#: versioned_docs/version-26.09/install/config.md:block 48 (header)
+msgid "Cron jobs."
+msgstr "Cron jobs"
+
+#: versioned_docs/version-26.09/install/config.md:block 49 (paragraph)
+msgid "Some services are annotated with `@Scheduled`. These are cron jobs configured in the cron section:"
+msgstr "Plusieurs services de NumaHOP sont annotés avec `@Scheduled`. Ce sontdes con jobs configurable."
+
+#: versioned_docs/version-26.09/install/config.md:block 51 (paragraph)
+msgid "The value is a [cron expression][1] used to configure when to run the job."
+msgstr "La valeur de chaque clé est une [expression cron](https://docs.spring.io/spring-framework/reference/integration/scheduling.html#scheduling-cron-expression \"Cron Expression\") utilisée pour configurer quand la tache doit être executée."
+
+#: versioned_docs/version-26.09/install/config.md:block 53 (header)
+msgid "Mail"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/config.md:block 55 (html)
+#, fuzzy
+msgid "[1]: https://docs.spring.io/spring-framework/reference/integration/scheduling.html#scheduling-cron-expression \"Cron Expression\""
+msgstr "[1]: https://docs.spring.io/spring-framework/reference/integration/scheduling.html#scheduling-cron-expression \"Cron Expression\""

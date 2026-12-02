@@ -1,0 +1,18 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: versioned_docs/version-26.09/appendix/contributors.md:block 1 (header)
+msgid "Contributors"
+msgstr "Contributeurs"
+
+#: versioned_docs/version-26.09/appendix/contributors.md:block 2 (paragraph)
+msgid "Tech'Advantage: Developpement of Numahop from the initial version."
+msgstr ""
+
+#: versioned_docs/version-26.09/appendix/contributors.md:block 3 (paragraph)
+msgid "Persée: Dockerisation of Numahop."
+msgstr ""

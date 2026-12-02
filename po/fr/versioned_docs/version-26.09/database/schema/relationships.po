@@ -1,0 +1,18 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. front matter: title
+#: versioned_docs/version-26.09/database/schema/relationships.mdx:2
+msgctxt "front-matter"
+msgid "Relationships between the tables"
+msgstr "Relations entre les tables"
+
+#. front matter: sidebar_label
+#: versioned_docs/version-26.09/database/schema/relationships.mdx:3
+msgctxt "front-matter"
+msgid "Relationships"
+msgstr "Relations"

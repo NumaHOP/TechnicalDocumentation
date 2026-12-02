@@ -1,0 +1,34 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: versioned_docs/version-26.09/code/modules/docunit.md:block 1 (header)
+msgid "The DocUnit Module"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/modules/docunit.md:block 2 (paragraph)
+msgid "This module manages document units."
+msgstr ""
+
+#: versioned_docs/version-26.09/code/modules/docunit.md:block 3 (header)
+msgid "Module files"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/modules/docunit.md:block 4 (paragraph)
+msgid "Domain Objects:"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/modules/docunit.md:block 5 (paragraph)
+msgid "Services:"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/modules/docunit.md:block 6 (paragraph)
+msgid "Controllers:"
+msgstr ""
+
+#: versioned_docs/version-26.09/code/modules/docunit.md:block 7 (paragraph)
+msgid "Manages document units."
+msgstr ""

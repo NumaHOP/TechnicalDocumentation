@@ -1,0 +1,94 @@
+#
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: versioned_docs/version-26.09/install/post_install.md:block 1 (header)
+msgid "Post installation"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 2 (paragraph)
+msgid "Now you have an installed and working numahop instance. But the base installation of numahop is rather empty. The first thing you must create before anything else is the libraries declared inside the yaml configuration files."
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 3 (paragraph)
+msgid "Here is a list of things you might want to create:"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 4 (unordered list)
+msgid "User Groups and Users"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 4 (unordered list)
+msgid "Workflow Models"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 4 (unordered list)
+msgid "Contidion Report"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 4 (unordered list)
+msgid "Mail Templates"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 4 (unordered list)
+msgid "Export Configurations"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 4 (unordered list)
+msgid "Bibliographic Records mappings"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 4 (unordered list)
+msgid "Automatic Controls settings"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 5 (paragraph)
+msgid "There is a default account with login `admin`. This account should only be used to create new users and the administration tools."
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 6 (header)
+msgid "Adding a Library"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 7 (paragraph)
+msgid "There should already be a library present with identifier `lib_library`. This one can be used. If you want more or one with another identifer it should be configured right after installation. Each library must be referenced in the database and its identifier registered in the config file."
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 8 (paragraph)
+msgid "For each libraries declared create a library through the interface. Then you need to edit the libraries inside the database to make the column `identifier` match the names declared inside the yaml files. If the library you created isn't defined in the yaml file you need to edit the yaml file and add an identifer to it and restart numahop."
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 10 (paragraph)
+msgid "Once the libraries are created you can create the rest of the objects you need for your use of NumaHOP."
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 11 (paragraph)
+msgid "If you have created other objects before the library column update by accident here is how to fix it:"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 13 (header)
+msgid "First user and user groups"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 14 (paragraph)
+msgid "I advise you create a admin user profile with all rights allowed for each libraries as the admin account configured in the yaml file can do some of the things but there are a lot of functionality that are disallowed on this account."
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 15 (paragraph)
+msgid "You can also create user profiles that suits your needs."
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 16 (header)
+msgid "WorkflowModel and workflow groups."
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 17 (header)
+msgid "Mappings"
+msgstr ""
+
+#: versioned_docs/version-26.09/install/post_install.md:block 18 (header)
+msgid "FtpConfiguration"
+msgstr ""
