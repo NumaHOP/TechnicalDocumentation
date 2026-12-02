@@ -63,7 +63,7 @@ jobs:
 
       # Before the translated pages, which include them.
       - name: Generate the database schema pages
-        run: python3 build_scripts/db_schema
+        run: npm run generate-schema
 
       - name: Generate the translated pages
         run: python3 build_scripts/i18n generate fr
