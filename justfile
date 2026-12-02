@@ -27,10 +27,10 @@ alias gt := generate-translations
 generate-translations locale="fr":
 	python3 build_scripts/i18n generate {{locale}}
 
-# Write the database schema pages from schema/*.xml (python3 only).
+# Write the database schema pages from schema/*.xml.
 alias gs := generate-schema
 generate-schema:
-	python3 build_scripts/db_schema
+	npm run generate-schema
 
 # Extract the translatable UI strings (navbar, sidebar, pages) for a locale.
 alias wt := write-translations
