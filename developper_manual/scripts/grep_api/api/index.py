@@ -259,13 +259,8 @@ class Api:
         with open(render_file, "w") as f:
             print("<!-- i18n:skip -->", file=f)
             print("> This documentation page is temporary. When the api will be compliant the the oas v3.1 specification this page will be removed.", file=f)
+            # No list of the routes: the table of contents of the page lists them.
             print("# Api End Points", file=f)
-            self.api_index.for_groups(
-                lambda r, _: print(
-                    f"* [{r}](#{r.print_md_link()})",
-                    file=f,
-                )
-            )
             self.api_index.for_groups(lambda r, ms: render_group_to_md(f, r, ms))
 
 
