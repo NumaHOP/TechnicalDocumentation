@@ -1,26 +1,29 @@
 #!/usr/bin/env node
 /**
- * Generate the database schema pages from the MariaDB XML dumps.
+ * Generate the database schema pages of each documentation version from the
+ * MariaDB XML dumps of its NumaHOP version:
  *
- *     schema/schema.xml        mariadb-dump --xml --no-data numahop
- *     schema/foreign_keys.xml  mariadb --xml numahop < foreign_keys.sql
+ *     reference/<version>/schema.xml        mariadb-dump --xml --no-data numahop
+ *     reference/<version>/foreign_keys.xml  mariadb --xml numahop < foreign_keys.sql
  *
  * Writes the data read by the components of src/components/DbSchema in
- * docs/database/schema/_schema.json, and a page per table in
- * docs/database/schema/tables/. The pages contain no text: their interface is
- * translated with the other UI strings (i18n/<lang>/code.json) and the data
- * stays as it is in the database.
+ * <docs of the version>/database/schema/_schema.json, and a page per table in
+ * <docs of the version>/database/schema/tables/. The pages contain no text:
+ * their interface is translated with the other UI strings
+ * (i18n/<lang>/code.json) and the data stays as it is in the database.
  *
- * Usage: node build_scripts/db_schema/index.mjs [--schema <file>] [--foreign-keys <file>]
+ * Usage: [DOCS_VERSIONS=...] node build_scripts/db_schema/index.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
-import {parseArgs} from 'node:util';
 import {DOMParser} from '@xmldom/xmldom';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const OUTPUT = path.join(ROOT, 'docs', 'database', 'schema');
+import {
+  docsDirectory,
+  referenceDirectory,
+  ROOT,
+  selectedVersions,
+} from '../versions.mjs';
 
 const tablePage = ({name, position}) => `---
 sidebar_position: ${position}
@@ -142,7 +145,15 @@ function fail(message) {
   process.exit(1);
 }
 
-function generate(schema, foreignKeysFile) {
+function generate(version) {
+  const reference = path.join(ROOT, referenceDirectory(version));
+  const schema = path.join(reference, 'schema.xml');
+  const foreignKeysFile = path.join(reference, 'foreign_keys.xml');
+  const OUTPUT = path.join(ROOT, docsDirectory(version), 'database', 'schema');
+  if (!fs.existsSync(schema)) {
+    console.log(`warning: ${path.relative(ROOT, schema)} not found, no schema pages for ${version}`);
+    return;
+  }
   const database = elements(parse(schema), 'database')[0];
   if (!database) fail(`${schema}: no <database> element, is it a mariadb-dump XML?`);
 
@@ -179,16 +190,7 @@ function generate(schema, foreignKeysFile) {
     );
   });
   const count = [...foreignKeys.values()].reduce((sum, fks) => sum + fks.length, 0);
-  console.log(`${tables.length} tables, ${count} foreign keys`);
+  console.log(`${version}: ${tables.length} tables, ${count} foreign keys`);
 }
 
-const {values: args} = parseArgs({
-  options: {
-    schema: {type: 'string', default: path.join(ROOT, 'schema', 'schema.xml')},
-    'foreign-keys': {
-      type: 'string',
-      default: path.join(ROOT, 'schema', 'foreign_keys.xml'),
-    },
-  },
-});
-generate(args.schema, args['foreign-keys']);
+for (const version of selectedVersions()) generate(version);

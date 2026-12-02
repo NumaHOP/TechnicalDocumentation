@@ -24,14 +24,25 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {extractMessages} from './md2po.mjs';
 import * as mermaid from './mermaid.mjs';
 import {formatPo, merge, newEntry, parsePo} from './po.mjs';
+import {docsDirectory, NEXT, selectedVersions} from '../versions.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-// Source directory -> Docusaurus plugin directory in i18n/<lang>/.
-const SECTIONS = {
-  docs: 'docusaurus-plugin-content-docs',
-  'release-notes': 'docusaurus-plugin-content-docs-release-notes',
-};
+/**
+ * Source directory -> directory of its translated pages in i18n/<lang>/: the
+ * versions of the developer manual selected by DOCS_VERSIONS (see
+ * build_scripts/versions.mjs) and the release notes. The PO files of a source
+ * directory are in po/<lang>/<source directory>/.
+ */
+function sections() {
+  return Object.fromEntries([
+    ...selectedVersions().map((version) => [
+      docsDirectory(version),
+      `docusaurus-plugin-content-docs/${version === NEXT ? 'current' : `version-${version}`}`,
+    ]),
+    ['release-notes', 'docusaurus-plugin-content-docs-release-notes/current'],
+  ]);
+}
 
 // Pages starting with this comment are copied without translation
 // (used by the generated API pages).
@@ -92,7 +103,7 @@ function translateFrontMatter(frontMatter, translations) {
 /** [section, path relative to the section] of every page, sorted. */
 export function sourcePages() {
   const pages = [];
-  for (const section of Object.keys(SECTIONS)) {
+  for (const section of Object.keys(sections())) {
     const files = fs
       .readdirSync(path.join(ROOT, section), {recursive: true})
       .filter((file) => ['.md', '.mdx'].includes(path.extname(file)))
@@ -110,15 +121,16 @@ export function sourcePages() {
   return pages;
 }
 
-// Directories of generated pages, copied without translation.
+// Directories of generated pages in the versions of the manual, copied
+// without translation.
 const GENERATED = [
   // docusaurus-plugin-openapi-docs (npm run generate-api)
-  'docs/code/api/openapi/',
+  'code/api/openapi/',
 ];
 
-const isSkipped = (markdown, source) =>
+const isSkipped = (markdown, page) =>
   markdown.trimStart().startsWith(SKIP_MARKER) ||
-  GENERATED.some((directory) => source.startsWith(directory));
+  GENERATED.some((directory) => page.startsWith(directory));
 
 const poPath = (lang, section, page) =>
   path.join(ROOT, 'po', lang, section, page.replace(/\.mdx?$/, '.po'));
@@ -173,7 +185,7 @@ function orderMetadata(metadata) {
 function extract(lang) {
   const expected = new Set();
   for (const [section, page] of sourcePages()) {
-    if (isSkipped(read(`${section}/${page}`), `${section}/${page}`)) continue;
+    if (isSkipped(read(`${section}/${page}`), page)) continue;
     const template = buildTemplate(section, page);
     if (!template.length) continue; // MDX page without title
     const target = poPath(lang, section, page);
@@ -196,13 +208,16 @@ function extract(lang) {
     console.log(`updated ${relative}`);
   }
 
-  const poRoot = path.join(ROOT, 'po', lang);
-  const existing = fs.existsSync(poRoot)
-    ? fs
-        .readdirSync(poRoot, {recursive: true})
-        .filter((file) => file.endsWith('.po'))
-        .map((file) => path.join(poRoot, file))
-    : [];
+  // The PO files of the extracted sections only.
+  const existing = Object.keys(sections()).flatMap((section) => {
+    const poRoot = path.join(ROOT, 'po', lang, section);
+    return fs.existsSync(poRoot)
+      ? fs
+          .readdirSync(poRoot, {recursive: true})
+          .filter((file) => file.endsWith('.po'))
+          .map((file) => path.join(poRoot, file))
+      : [];
+  });
   for (const orphan of existing.filter((file) => !expected.has(file)).sort()) {
     console.log(`warning: ${path.relative(ROOT, orphan)} has no source page anymore`);
   }
@@ -262,8 +277,9 @@ function translatePage(markdown, translations, mdx, file) {
 }
 
 function generate(lang) {
-  for (const [section, plugin] of Object.entries(SECTIONS)) {
-    const target = path.join(ROOT, 'i18n', lang, plugin, 'current');
+  const translated = sections();
+  for (const [section, directory] of Object.entries(translated)) {
+    const target = path.join(ROOT, 'i18n', lang, directory);
     fs.rmSync(target, {recursive: true, force: true});
     // The other files, which the pages may require (the data of the OpenAPI
     // pages).
@@ -276,9 +292,9 @@ function generate(lang) {
   for (const [section, page] of sourcePages()) {
     const source = `${section}/${page}`;
     const markdown = read(source);
-    const target = path.join(ROOT, 'i18n', lang, SECTIONS[section], 'current', page);
+    const target = path.join(ROOT, 'i18n', lang, translated[section], page);
     fs.mkdirSync(path.dirname(target), {recursive: true});
-    const translations = isSkipped(markdown, source)
+    const translations = isSkipped(markdown, page)
       ? new Map()
       : loadTranslations(poPath(lang, section, page));
     // Untranslated pages are copied too: links from translated pages to them

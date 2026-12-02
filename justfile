@@ -1,23 +1,26 @@
 # Shortcuts to the npm scripts (see package.json). `npm run build`, `npm start`
 # and `npm run typecheck` generate the schema, OpenAPI and translated pages
-# first (`npm run generate`).
+# first. `versions`: all, latest, next or a list ("26.09,next"), see
+# build_scripts/versions.mjs.
 
 alias i := install
 install:
 	npm ci
 
+# Build the selected versions, every locale (default: every version).
 alias b := build
-build:
-	npm run build
+build versions="all":
+	npm run build -- --versions {{versions}}
 
-# Serve the site with live reload (one locale at a time, default: en).
+# Serve the site with live reload (one locale and, by default, the "next"
+# version).
 alias s := serve
-serve locale="en":
-	npm start -- --locale {{locale}}
+serve locale="en" versions="next":
+	npm start -- --locale {{locale}} --versions {{versions}}
 
 # Serve the production build with every locale.
 alias o := open
-open: build
+open versions="all": (build versions)
 	npm run serve
 
 # Update po/<locale>/ from the english pages.

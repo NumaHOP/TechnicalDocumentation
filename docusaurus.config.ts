@@ -3,8 +3,25 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type * as OpenApiPlugin from 'docusaurus-plugin-openapi-docs';
 import mdbookCompat from './src/remark/mdbook-compat';
+import {
+  docsDirectory,
+  NEXT,
+  pluginVersionName,
+  releasedVersions,
+  selectedVersions,
+} from './build_scripts/versions.mjs';
 
 const repositoryUrl = 'https://github.com/NumaHOP/Documentation';
+
+// Versions of the developer manual (see build_scripts/versions.mjs): "next"
+// (NumaHOP master, docs/) and the releases (versioned_docs/). DOCS_VERSIONS
+// selects the built ones.
+const released = releasedVersions();
+const included = selectedVersions();
+// The latest release is the default version, when it is built.
+const lastVersion = pluginVersionName(
+  included.find((version) => version !== NEXT) ?? NEXT,
+);
 
 const config: Config = {
   title: 'NumaHOP Documentation',
@@ -63,6 +80,20 @@ const config: Config = {
           editUrl: `${repositoryUrl}/edit/main/`,
           // Pages of the OpenAPI endpoints, the other docs are unchanged.
           docItemComponent: '@theme/ApiItem',
+          onlyIncludeVersions: included.map(pluginVersionName),
+          lastVersion,
+          versions: {
+            // Before the first release, "next" is the only version, at the
+            // root of the manual.
+            ...(released.length > 0 && {
+              current: {
+                label: 'Next',
+                path: 'next',
+                banner: 'unreleased',
+                noIndex: true,
+              },
+            }),
+          },
         },
         blog: false,
         theme: {
@@ -80,18 +111,23 @@ const config: Config = {
       {
         id: 'openapi',
         docsPluginId: 'classic',
-        config: {
-          numahop: {
-            specPath: 'docs/code/api/_openapi.json',
-            outputDir: 'docs/code/api/openapi',
-            // No NumaHOP server to send the requests to.
-            hideSendButton: true,
-            sidebarOptions: {
-              groupPathsBy: 'tag',
-              categoryLinkSource: 'tag',
-            },
-          } satisfies OpenApiPlugin.Options,
-        },
+        // A configuration per version, named after it
+        // (`docusaurus gen-api-docs <version>`).
+        config: Object.fromEntries(
+          [NEXT, ...released].map((version) => [
+            version,
+            {
+              specPath: `${docsDirectory(version)}/code/api/_openapi.json`,
+              outputDir: `${docsDirectory(version)}/code/api/openapi`,
+              // No NumaHOP server to send the requests to.
+              hideSendButton: true,
+              sidebarOptions: {
+                groupPathsBy: 'tag',
+                categoryLinkSource: 'tag',
+              },
+            } satisfies OpenApiPlugin.Options,
+          ]),
+        ),
       },
     ],
     // Styles of the OpenAPI theme.
@@ -140,6 +176,9 @@ const config: Config = {
           position: 'left',
           label: 'Release Notes',
         },
+        ...(released.length > 0
+          ? [{type: 'docsVersionDropdown', position: 'right'} as const]
+          : []),
         {
           type: 'localeDropdown',
           position: 'right',
