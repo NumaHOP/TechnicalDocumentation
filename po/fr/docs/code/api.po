@@ -14,7 +14,7 @@ msgid "Note: The open-api auto documentation is incorect because NumaHOP doesn't
 msgstr ""
 
 #: docs/code/api.md:block 3 (unordered list)
-msgid "[Open Api documentation](api/open-api.md)"
+msgid "[Open Api documentation](api/open-api.mdx)"
 msgstr ""
 
 #: docs/code/api.md:block 3 (unordered list)

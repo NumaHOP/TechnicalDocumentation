@@ -11,6 +11,8 @@ on:
       - "po/**"
       - "build_scripts/i18n/**"
       - "build_scripts/db_schema/**"
+      - "build_scripts/openapi/**"
+      - "developper_manual/assets/**"
       - "schema/**"
       - "src/**"
       - "static/**"
@@ -55,6 +57,9 @@ jobs:
       # Before the translated pages, which include them.
       - name: Generate the database schema pages
         run: npm run generate-schema
+
+      - name: Generate the OpenAPI pages
+        run: npm run generate-api
 
       - name: Generate the translated pages
         run: npm run generate-translations -- fr

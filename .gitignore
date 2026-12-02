@@ -8,6 +8,10 @@ build
 # Translated pages, generated from po/ (see build_scripts/i18n)
 i18n/*/docusaurus-plugin-content-docs*/current/
 
+# OpenAPI pages, generated from developper_manual/assets/api.json (see build_scripts/openapi)
+docs/code/api/_openapi.json
+docs/code/api/openapi/
+
 # Database schema pages, generated from schema/ (see build_scripts/db_schema)
 docs/database/schema/_schema.json
 docs/database/schema/tables/

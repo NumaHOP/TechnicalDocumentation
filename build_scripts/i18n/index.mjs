@@ -110,7 +110,15 @@ export function sourcePages() {
   return pages;
 }
 
-const isSkipped = (markdown) => markdown.trimStart().startsWith(SKIP_MARKER);
+// Directories of generated pages, copied without translation.
+const GENERATED = [
+  // docusaurus-plugin-openapi-docs (npm run generate-api)
+  'docs/code/api/openapi/',
+];
+
+const isSkipped = (markdown, source) =>
+  markdown.trimStart().startsWith(SKIP_MARKER) ||
+  GENERATED.some((directory) => source.startsWith(directory));
 
 const poPath = (lang, section, page) =>
   path.join(ROOT, 'po', lang, section, page.replace(/\.mdx?$/, '.po'));
@@ -165,7 +173,7 @@ function orderMetadata(metadata) {
 function extract(lang) {
   const expected = new Set();
   for (const [section, page] of sourcePages()) {
-    if (isSkipped(read(`${section}/${page}`))) continue;
+    if (isSkipped(read(`${section}/${page}`), `${section}/${page}`)) continue;
     const template = buildTemplate(section, page);
     if (!template.length) continue; // MDX page without title
     const target = poPath(lang, section, page);
@@ -254,15 +262,23 @@ function translatePage(markdown, translations, mdx, file) {
 }
 
 function generate(lang) {
-  for (const plugin of Object.values(SECTIONS)) {
-    fs.rmSync(path.join(ROOT, 'i18n', lang, plugin, 'current'), {recursive: true, force: true});
+  for (const [section, plugin] of Object.entries(SECTIONS)) {
+    const target = path.join(ROOT, 'i18n', lang, plugin, 'current');
+    fs.rmSync(target, {recursive: true, force: true});
+    // The other files, which the pages may require (the data of the OpenAPI
+    // pages).
+    fs.cpSync(path.join(ROOT, section), target, {
+      recursive: true,
+      filter: (file) =>
+        fs.statSync(file).isDirectory() || !['.md', '.mdx'].includes(path.extname(file)),
+    });
   }
   for (const [section, page] of sourcePages()) {
     const source = `${section}/${page}`;
     const markdown = read(source);
     const target = path.join(ROOT, 'i18n', lang, SECTIONS[section], 'current', page);
     fs.mkdirSync(path.dirname(target), {recursive: true});
-    const translations = isSkipped(markdown)
+    const translations = isSkipped(markdown, source)
       ? new Map()
       : loadTranslations(poPath(lang, section, page));
     // Untranslated pages are copied too: links from translated pages to them
