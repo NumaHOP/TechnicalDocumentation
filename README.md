@@ -124,6 +124,27 @@ links to pages missing from a version are reported, the generated pages
 (schema, OpenAPI) and the scraped API are refused: they come from the
 reference data of each version.
 
+### Archiving the old versions
+
+The versions released more than 24 months ago (`ARCHIVE_AFTER_MONTHS` in
+`build_scripts/archive.mjs`), never the latest release, are removed from the
+site and kept as downloads. The monthly workflow `.github/workflows/archive.yml`
+does it and opens a pull request (enable "Allow GitHub Actions to create and
+approve pull requests" in the Actions settings):
+
+```bash
+npm run archive -- --check              # the versions to archive
+npm run archive -- 24.03                # .archives/numahop-docs-24.03.tar.gz
+npm run archive -- 24.03 --remove       # removes it from the site
+```
+
+An archive holds the english site of the version alone (`site/`, not indexed,
+with an "archived" banner, to open with any static server:
+`npx http-server site`) and its sources with their PO files (`sources/`). It
+is published as the release `archive-<version>` of the repository and listed
+in `archived-versions.json`, displayed by the page `/archives` (linked from the
+version dropdown).
+
 ## Graphs
 
 Graphs are written in [mermaid](https://mermaid.js.org/) directly inside the

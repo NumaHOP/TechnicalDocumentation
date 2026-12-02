@@ -58,3 +58,10 @@ update-include:
 alias bp := backport
 backport page to="":
 	npm run backport -- {{page}} {{ if to != "" { "--to " + to } else { "" } }}
+
+# The versions to archive, then archive one (see build_scripts/archive.mjs).
+archive-check:
+	npm run archive -- --check
+
+archive version:
+	npm run archive -- {{version}}

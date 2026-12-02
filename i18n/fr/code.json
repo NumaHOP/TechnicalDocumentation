@@ -367,5 +367,28 @@
   "dbSchema.explorer.openPage": {
     "message": "Ouvrir la page de la table",
     "description": "Item of the context menu of a table of the schema explorer opening the page of the table"
+  },
+  "archives.title": {
+    "message": "Versions archivées",
+    "description": "Title of the page listing the archived versions of the developer manual"
+  },
+  "archives.intro": {
+    "message": "Les versions du manuel développeur publiées il y a plus de deux ans sont archivées : téléchargez-les pour les consulter hors ligne. Une archive contient la documentation en anglais et ses sources, avec leurs traductions.",
+    "description": "Introduction of the page listing the archived versions of the developer manual"
+  },
+  "archives.version": {
+    "message": "Version"
+  },
+  "archives.released": {
+    "message": "Publiée"
+  },
+  "archives.archived": {
+    "message": "Archivée"
+  },
+  "archives.download": {
+    "message": "Téléchargement"
+  },
+  "archives.none": {
+    "message": "Aucune version n'est encore archivée."
   }
 }

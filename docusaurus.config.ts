@@ -4,6 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 import type * as OpenApiPlugin from 'docusaurus-plugin-openapi-docs';
 import mdbookCompat from './src/remark/mdbook-compat';
 import {
+  archivedVersions,
   docsDirectory,
   NEXT,
   pluginVersionName,
@@ -18,6 +19,11 @@ const repositoryUrl = 'https://github.com/NumaHOP/Documentation';
 // selects the built ones.
 const released = releasedVersions();
 const included = selectedVersions();
+// Build of the archive of a version (see build_scripts/archive.mjs): the
+// english site of the version alone, opened from any static server, not
+// indexed.
+const archive = process.env.DOCS_ARCHIVE;
+const archived = archivedVersions();
 // The latest release is the default version, when it is built.
 const lastVersion = pluginVersionName(
   included.find((version) => version !== NEXT) ?? NEXT,
@@ -33,7 +39,8 @@ const config: Config = {
   },
 
   url: 'https://numahop.github.io',
-  baseUrl: '/Documentation/',
+  baseUrl: archive ? '/' : '/Documentation/',
+  noIndex: Boolean(archive),
   organizationName: 'NumaHOP',
   projectName: 'Documentation',
 
@@ -41,7 +48,7 @@ const config: Config = {
 
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'fr'],
+    locales: archive ? ['en'] : ['en', 'fr'],
   },
 
   markdown: {
@@ -148,6 +155,13 @@ const config: Config = {
   ],
 
   themeConfig: {
+    ...(archive && {
+      announcementBar: {
+        id: 'archived',
+        content: `Archived documentation of NumaHOP ${archive}, no longer maintained. Current documentation: <a href="https://numahop.github.io/Documentation/">numahop.github.io/Documentation</a>`,
+        isCloseable: false,
+      },
+    }),
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -177,7 +191,17 @@ const config: Config = {
           label: 'Release Notes',
         },
         ...(released.length > 0
-          ? [{type: 'docsVersionDropdown', position: 'right'} as const]
+          ? [
+              {
+                type: 'docsVersionDropdown',
+                position: 'right',
+                // The archives page, once a version is archived.
+                ...(archived.length > 0 &&
+                  !archive && {
+                    dropdownItemsAfter: [{to: '/archives', label: 'Archived versions'}],
+                  }),
+              } as const,
+            ]
           : []),
         {
           type: 'localeDropdown',
