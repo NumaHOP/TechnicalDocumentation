@@ -15,6 +15,7 @@ import {
   ToolbarExtrasContext,
 } from '@site/src/theme/Mermaid/fullscreen';
 
+import {SchemaContext, schemaOf, type SchemaData} from './data';
 import {useEdgeHighlight} from './highlight';
 import {entityTable, PIN_CLASS, useTablePins} from './pins';
 import {useSelfLoops} from './selfLoops';
@@ -24,6 +25,17 @@ type Docs = NonNullable<ReturnType<typeof useActiveVersion>>['docs'];
 
 // Shared by the links: the tables have thousands of them.
 const docPathsCache = new WeakMap<Docs, Map<string, string>>();
+
+/** Gives the schema of a version to the components (see useSchema). */
+export function SchemaProvider({
+  data,
+  children,
+}: {
+  data: SchemaData;
+  children: ReactNode;
+}): ReactNode {
+  return <SchemaContext.Provider value={schemaOf(data)}>{children}</SchemaContext.Provider>;
+}
 
 /** Path of the pages of the developer docs, by doc id. */
 function useDocPaths(): Map<string, string> {

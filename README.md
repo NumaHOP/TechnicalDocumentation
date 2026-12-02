@@ -94,7 +94,9 @@ now):
 `docs/database/schema/tables/`. These files are not versioned. The other
 pages (`index.mdx`, `relationships.mdx`, `order.mdx`) are versioned: their
 front matter is translated in the PO files, their content is displayed by the
-components of `src/components/DbSchema/`.
+components of `src/components/DbSchema/`. Each page imports the `_schema.json`
+of its folder and gives it to the components (`SchemaProvider`, `useSchema`):
+the pages of each documentation version display the schema of their version.
 
 The overview (`index.mdx`) searches the tables, columns and foreign keys in
 tabs (`?view=columns`, `?view=foreign-keys`). The pages under it are

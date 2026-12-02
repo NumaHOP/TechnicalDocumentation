@@ -11,31 +11,34 @@ import {useHistory, useLocation} from '@docusaurus/router';
 import Translate, {translate} from '@docusaurus/Translate';
 
 import {SchemaDiagram, TableLink, useTablesCount} from './common';
-import {childNames, getTable, parentNames, tables} from './data';
+import {parentNames, useSchema, type Schema} from './data';
 import {erDiagram} from './diagram';
 import styles from './styles.module.css';
 import TableMenu, {type Menu} from './TableMenu';
 
-const names = new Set(tables.map((table) => table.name));
-
-function neighbors(name: string): string[] {
-  return [...new Set([...parentNames(getTable(name)), ...childNames(name)])].filter(
-    (neighbor) => neighbor !== name,
-  );
+function neighbors(schema: Schema, name: string): string[] {
+  return [
+    ...new Set([...parentNames(schema.getTable(name)), ...schema.childNames(name)]),
+  ].filter((neighbor) => neighbor !== name);
 }
 
 /** Table displayed first: the one with the most relationships. */
-export const defaultTable = tables.reduce((best, table) =>
-  neighbors(table.name).length > neighbors(best.name).length ? table : best,
-).name;
+function defaultTable(schema: Schema): string {
+  return schema.tables.reduce((best, table) =>
+    neighbors(schema, table.name).length > neighbors(schema, best.name).length
+      ? table
+      : best,
+  ).name;
+}
 
 type State = {table: string; pinned: string[]};
 
-function parse(search: string): State {
+function parse(schema: Schema, search: string): State {
+  const names = new Set(schema.tables.map((table) => table.name));
   const params = new URLSearchParams(search);
   const table = params.get('table');
   return {
-    table: table && names.has(table) ? table : defaultTable,
+    table: table && names.has(table) ? table : defaultTable(schema),
     pinned: [...new Set((params.get('pinned') ?? '').split(','))].filter((name) =>
       names.has(name),
     ),
@@ -43,10 +46,10 @@ function parse(search: string): State {
 }
 
 /** State in the query string, a new history entry when `push`. */
-function useExplorerState(): [State, (state: State, push: boolean) => void] {
+function useExplorerState(schema: Schema): [State, (state: State, push: boolean) => void] {
   const location = useLocation();
   const history = useHistory();
-  const state = useMemo(() => parse(location.search), [location.search]);
+  const state = useMemo(() => parse(schema, location.search), [schema, location.search]);
   const setState = ({table, pinned}: State, push: boolean) => {
     // The table names need no encoding, the commas stay readable.
     const search = `?table=${table}${pinned.length ? `&pinned=${pinned.join(',')}` : ''}`;
@@ -57,20 +60,22 @@ function useExplorerState(): [State, (state: State, push: boolean) => void] {
 }
 
 export default function Explorer(): ReactNode {
-  const [{table, pinned}, setState] = useExplorerState();
+  const schema = useSchema();
+  const names = useMemo(() => new Set(schema.tables.map((t) => t.name)), [schema]);
+  const [{table, pinned}, setState] = useExplorerState(schema);
   const [query, setQuery] = useState('');
   const [menu, setMenu] = useState<Menu | null>(null);
   const closeMenu = useCallback(() => setMenu(null), []);
   const listId = useId();
   const tablesCount = useTablesCount();
   const pinnedSet = useMemo(() => new Set(pinned), [pinned]);
-  const close = useMemo(() => neighbors(table), [table]);
+  const close = useMemo(() => neighbors(schema, table), [schema, table]);
 
   // The relationships of the selected and of the pinned tables: the ones
   // between the other tables would hide the paths from the selected one.
   const value = useMemo(
     () =>
-      erDiagram(new Set([table, ...close, ...pinned]), {
+      erDiagram(schema, new Set([table, ...close, ...pinned]), {
         focus: table,
         attributes: 'keys',
         elk: true,
@@ -79,7 +84,7 @@ export default function Explorer(): ReactNode {
             (name) => name === table || pinnedSet.has(name),
           ),
       }),
-    [table, close, pinned, pinnedSet],
+    [schema, table, close, pinned, pinnedSet],
   );
 
   const select = (name: string) => {
@@ -124,7 +129,7 @@ export default function Explorer(): ReactNode {
           })}
         />
         <datalist id={listId}>
-          {tables.map((t) => (
+          {schema.tables.map((t) => (
             <option key={t.name} value={t.name} />
           ))}
         </datalist>
