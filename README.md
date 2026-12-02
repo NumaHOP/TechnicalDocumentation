@@ -39,8 +39,7 @@ npm ci        # or: just install
 Most dependencies are optional depending on the task at hand.
 
 For updating the api section:
-- python3 with the `tree_sitter`, and `tree_sitter_language_pack` libraries.
-- A check-out of the nuamahop source.
+- A check-out of the NumaHOP source.
 
 
 For running the scripts:
@@ -134,8 +133,9 @@ these foreign keys are listed on the page (`insertionOrder` in `data.ts`).
 ## Generated documentation.
 
 The API pages in `docs/code/api/` are generated:
-- `scraped-api.md` is produced by the python script in
-  `developper_manual/scripts/grep_api` from a checkout of the NumaHOP source:
+- `scraped-api.md` is produced by `developper_manual/scripts/grep_api/index.mjs`
+  (tree-sitter java grammar, run with `web-tree-sitter`) from a checkout of the
+  NumaHOP source, before or after the renaming of its java package:
 
   ```bash
   NH_SOURCE_PATH=/path/to/numahop just update-include
