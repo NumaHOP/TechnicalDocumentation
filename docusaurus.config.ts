@@ -12,7 +12,7 @@ import {
   selectedVersions,
 } from './build_scripts/versions.mjs';
 
-const repositoryUrl = 'https://github.com/NumaHOP/Documentation';
+const repositoryUrl = 'https://github.com/NumaHOP/TechnicalDocumentation';
 
 // Versions of the developer manual (see build_scripts/versions.mjs): "next"
 // (NumaHOP master, docs/) and the releases (versioned_docs/). DOCS_VERSIONS
@@ -39,10 +39,10 @@ const config: Config = {
   },
 
   url: 'https://numahop.github.io',
-  baseUrl: archive ? '/' : '/Documentation/',
+  baseUrl: archive ? '/' : '/TechnicalDocumentation/',
   noIndex: Boolean(archive),
   organizationName: 'NumaHOP',
-  projectName: 'Documentation',
+  projectName: 'TechnicalDocumentation',
 
   onBrokenLinks: 'throw',
 
@@ -158,7 +158,7 @@ const config: Config = {
     ...(archive && {
       announcementBar: {
         id: 'archived',
-        content: `Archived documentation of NumaHOP ${archive}, no longer maintained. Current documentation: <a href="https://numahop.github.io/Documentation/">numahop.github.io/Documentation</a>`,
+        content: `Archived documentation of NumaHOP ${archive}, no longer maintained. Current documentation: <a href="https://numahop.github.io/TechnicalDocumentation/">numahop.github.io/TechnicalDocumentation</a>`,
         isCloseable: false,
       },
     }),

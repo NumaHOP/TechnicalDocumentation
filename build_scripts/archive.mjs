@@ -35,7 +35,7 @@ import {
 } from './versions.mjs';
 
 export const ARCHIVE_AFTER_MONTHS = 24;
-const REPOSITORY = 'NumaHOP/Documentation';
+const REPOSITORY = 'NumaHOP/TechnicalDocumentation';
 const OUTPUT = path.join(ROOT, '.archives');
 
 const require = createRequire(import.meta.url);

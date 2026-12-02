@@ -63,7 +63,7 @@ For updating the api section: a check-out of the NumaHOP source.
 
 ```bash
 just build    # npm run build, output in ./build
-just open     # build then serve every locale on http://localhost:3000/Documentation/
+just open     # build then serve every locale on http://localhost:3000/TechnicalDocumentation/
 ```
 
 To watch changes and rebuild on the fly (only one locale at a time in dev mode):

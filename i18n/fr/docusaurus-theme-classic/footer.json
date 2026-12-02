@@ -25,6 +25,6 @@
   },
   "link.item.label.Documentation sources": {
     "message": "Sources de la documentation",
-    "description": "The label of footer link with label=Documentation sources linking to https://github.com/NumaHOP/Documentation"
+    "description": "The label of footer link with label=Documentation sources linking to https://github.com/NumaHOP/TechnicalDocumentation"
   }
 }
