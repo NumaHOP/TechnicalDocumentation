@@ -12,7 +12,9 @@
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
-    "generate-schema": "node build_scripts/db_schema/index.mjs"
+    "generate-schema": "node build_scripts/db_schema/index.mjs",
+    "extract-translations": "node build_scripts/i18n/index.mjs extract",
+    "generate-translations": "node build_scripts/i18n/index.mjs generate"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
@@ -35,6 +37,13 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.3.0",
     "@xmldom/xmldom": "^0.9.12",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm-strikethrough": "^2.0.1",
+    "mdast-util-gfm-table": "^2.0.1",
+    "mdast-util-gfm-task-list-item": "^2.0.1",
+    "micromark-extension-gfm-strikethrough": "^2.1.0",
+    "micromark-extension-gfm-table": "^2.1.2",
+    "micromark-extension-gfm-task-list-item": "^2.1.0",
     "typescript": "~6.0.2"
   },
   "browserslist": {

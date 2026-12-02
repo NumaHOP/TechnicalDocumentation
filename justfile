@@ -9,7 +9,7 @@ build: generate-schema (generate-translations "fr")
 # Serve the site with live reload (one locale at a time, default: en).
 alias s := serve
 serve locale="en": generate-schema
-	if [ "{{locale}}" != "en" ]; then python3 build_scripts/i18n generate {{locale}}; fi
+	if [ "{{locale}}" != "en" ]; then npm run generate-translations -- {{locale}}; fi
 	npm run start -- --locale {{locale}}
 
 # Serve the production build with every locale.
@@ -17,15 +17,15 @@ alias o := open
 open: build
 	npm run serve
 
-# Update po/<locale>/ from the english pages (needs mdpo and gettext).
+# Update po/<locale>/ from the english pages.
 alias et := extract-translations
 extract-translations locale="fr":
-	python3 build_scripts/i18n extract {{locale}}
+	npm run extract-translations -- {{locale}}
 
-# Write the translated pages of a locale from po/<locale>/ (needs mdpo).
+# Write the translated pages of a locale from po/<locale>/.
 alias gt := generate-translations
 generate-translations locale="fr":
-	python3 build_scripts/i18n generate {{locale}}
+	npm run generate-translations -- {{locale}}
 
 # Write the database schema pages from schema/*.xml.
 alias gs := generate-schema

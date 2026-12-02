@@ -17,7 +17,7 @@ The user documentation is no longer maintained here.
 | `src/`                     | Landing page, theme CSS and the mdbook compatibility plugin.    |
 | `sidebars.ts`              | Sidebar of the developer manual.                                |
 | `sidebars-release-notes.ts`| Sidebar of the release notes, add new releases here.            |
-| `build_scripts/i18n/`      | PO extraction and translated pages generation (mdpo).           |
+| `build_scripts/i18n/`      | PO extraction and translated pages generation.                  |
 | `schema/`                  | MariaDB XML dumps the database schema pages are generated from. |
 | `build_scripts/db_schema/` | Database schema pages generation.                               |
 | `src/components/DbSchema/` | Components displaying the database schema.                      |
@@ -29,15 +29,10 @@ The user documentation is no longer maintained here.
 
 - node >= 20 (CI uses node 24)
 - npm
-- python 3.11 with [mdpo](https://github.com/mondeja/mdpo) (generates the translated pages)
 
 ```bash
 npm ci        # or: just install
-python3.11 -m venv .venv && .venv/bin/pip install -r build_scripts/i18n/requirements.txt
 ```
-
-mdpo depends on pymd4c, which only ships wheels up to python 3.11. With a
-newer python it is compiled from source and needs the md4c library.
 
 ### Developping
 
@@ -47,8 +42,6 @@ For updating the api section:
 - python3 with the `tree_sitter`, and `tree_sitter_language_pack` libraries.
 - A check-out of the nuamahop source.
 
-For updating the translations:
-- gettext (`msgmerge` marks the changed messages as fuzzy).
 
 For running the scripts:
 - bash
@@ -188,7 +181,7 @@ are not versioned: do not edit them.
 
 | Message context | Content                                                             |
 |-----------------|---------------------------------------------------------------------|
-| _(none)_        | Page text: headings, paragraphs, lists, tables (extracted by mdpo). |
+| _(none)_        | Page text: headings, paragraphs, lists, tables.                     |
 | `front-matter`  | `title`, `sidebar_label` and `description` of the front matter.     |
 | `mermaid`       | Labels of the mermaid flowcharts: nodes, subgraphs and edges.       |
 
@@ -196,7 +189,15 @@ Code blocks and HTML blocks are not translated. Pages starting with
 `<!-- i18n:skip -->` (the generated API pages) are copied as is. Only the front
 matter of the MDX pages is translated, their body is copied as is.
 
-Mermaid labels are found by `build_scripts/i18n/mermaid_labels.py`, which only
+The page text is extracted by `build_scripts/i18n/md2po.mjs`, which keeps the
+messages and references written by mdpo, used until now: the messages are
+normalized (emphasis `*`, strong `**`, `<url>` links whose text is the URL,
+`[text][ref]` links to a reference definition) and the link reference
+definitions are added as fuzzy messages. `build_scripts/i18n/po.mjs` merges the
+PO files like `msgmerge --previous`. The translated pages keep the layout of the
+english page: each translated message replaces the content of its block.
+
+Mermaid labels are found by `build_scripts/i18n/mermaid.mjs`, which only
 supports flowcharts. Write the labels of a diagram in english; a translated
 label containing special characters is quoted automatically.
 

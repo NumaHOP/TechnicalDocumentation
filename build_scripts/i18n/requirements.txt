@@ -1,2 +1,0 @@
-# pymd4c, used by mdpo, only ships wheels up to CPython 3.11.
-mdpo==2.1.4
