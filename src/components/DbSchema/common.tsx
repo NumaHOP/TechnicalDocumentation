@@ -162,6 +162,7 @@ export function SchemaDiagram({
   focus,
   note,
   onSelect,
+  onMenu,
   pins,
 }: {
   value: string;
@@ -171,6 +172,8 @@ export function SchemaDiagram({
   note?: ReactNode;
   /** Called with the clicked table, instead of opening its page. */
   onSelect?: (table: string) => void;
+  /** Called with the table and the point of a context menu (right click). */
+  onMenu?: (table: string, point: {x: number; y: number}) => void;
   pins?: {pinned: ReadonlySet<string>; toggle: (table: string) => void};
 }): ReactNode {
   const id = useId();
@@ -236,6 +239,19 @@ export function SchemaDiagram({
     const path = paths.get(`database/schema/tables/${table}`);
     if (path) history.push(path);
   };
+  const contextMenu = (event: React.MouseEvent) => {
+    const target = event.target as Element;
+    const table = onMenu && entityTable(target);
+    if (!table) return;
+    event.preventDefault();
+    // From the keyboard (context menu key on a pin), no point: the element.
+    if (!event.clientX && !event.clientY) {
+      const box = target.getBoundingClientRect();
+      onMenu(table, {x: box.right, y: box.bottom});
+    } else {
+      onMenu(table, {x: event.clientX, y: event.clientY});
+    }
+  };
   const keyDown = (event: React.KeyboardEvent) => {
     const pin = (event.target as Element).closest?.(`.${PIN_CLASS}`);
     if (pin && (event.key === 'Enter' || event.key === ' ')) {
@@ -259,6 +275,7 @@ export function SchemaDiagram({
           pressed.current = {x: event.clientX, y: event.clientY};
         }}
         onClick={click}
+        onContextMenu={contextMenu}
         onKeyDown={keyDown}>
         <ToolbarExtrasContext.Provider value={toggle}>
           <Mermaid value={value} />
@@ -275,8 +292,9 @@ export function SchemaDiagram({
           <Translate
             id="dbSchema.diagram.select"
             description="Legend of the diagram of the schema explorer">
-            Click a table to display its relationships, pin a table with the
-            button on its top left corner to keep it displayed.
+            Click a table to display its relationships, right-click it to open
+            its page, pin a table with the button on its top left corner to
+            keep it displayed.
           </Translate>
         ) : (
           <Translate

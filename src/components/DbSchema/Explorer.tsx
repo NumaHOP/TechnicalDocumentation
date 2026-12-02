@@ -6,7 +6,7 @@
  * the views can be shared and the browser history goes back to the previous
  * tables. Rendered in the browser only: the diagram is anyway.
  */
-import React, {useId, useMemo, useState, type ReactNode} from 'react';
+import React, {useCallback, useId, useMemo, useState, type ReactNode} from 'react';
 import {useHistory, useLocation} from '@docusaurus/router';
 import Translate, {translate} from '@docusaurus/Translate';
 
@@ -14,6 +14,7 @@ import {SchemaDiagram, TableLink, useTablesCount} from './common';
 import {childNames, getTable, parentNames, tables} from './data';
 import {erDiagram} from './diagram';
 import styles from './styles.module.css';
+import TableMenu, {type Menu} from './TableMenu';
 
 const names = new Set(tables.map((table) => table.name));
 
@@ -58,6 +59,8 @@ function useExplorerState(): [State, (state: State, push: boolean) => void] {
 export default function Explorer(): ReactNode {
   const [{table, pinned}, setState] = useExplorerState();
   const [query, setQuery] = useState('');
+  const [menu, setMenu] = useState<Menu | null>(null);
+  const closeMenu = useCallback(() => setMenu(null), []);
   const listId = useId();
   const tablesCount = useTablesCount();
   const pinnedSet = useMemo(() => new Set(pinned), [pinned]);
@@ -163,8 +166,19 @@ export default function Explorer(): ReactNode {
         value={value}
         focus={table}
         onSelect={select}
+        onMenu={(name, point) => setMenu({table: name, ...point})}
         pins={{pinned: pinnedSet, toggle}}
       />
+      {menu && (
+        <TableMenu
+          menu={menu}
+          selected={menu.table === table}
+          pinned={pinnedSet.has(menu.table)}
+          onSelect={() => select(menu.table)}
+          onToggle={() => toggle(menu.table)}
+          onClose={closeMenu}
+        />
+      )}
     </>
   );
 }

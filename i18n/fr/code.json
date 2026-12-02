@@ -326,7 +326,7 @@
     "description": "Legend of the entity relationship diagrams of the database schema"
   },
   "dbSchema.diagram.select": {
-    "message": "Cliquez sur une table pour afficher ses relations, épinglez une table avec le bouton de son coin supérieur gauche pour la garder affichée.",
+    "message": "Cliquez sur une table pour afficher ses relations, faites un clic droit pour ouvrir sa page, épinglez une table avec le bouton de son coin supérieur gauche pour la garder affichée.",
     "description": "Legend of the diagram of the schema explorer"
   },
   "dbSchema.diagram.pin": {
@@ -363,5 +363,9 @@
   "dbSchema.explorer.noRelationship": {
     "message": "{table} n'a pas de relation avec une autre table.",
     "description": "Description of the diagram of the schema explorer when the selected table has no relationship"
+  },
+  "dbSchema.explorer.openPage": {
+    "message": "Ouvrir la page de la table",
+    "description": "Item of the context menu of a table of the schema explorer opening the page of the table"
   }
 }
