@@ -106,6 +106,24 @@ It freezes `docs/` as the version (pages, sidebar, translations of the UI
 and of the pages), scrapes the API of the checkout and makes the version the
 default one. Add the release notes page, build and commit.
 
+### Backporting a page
+
+The documentation is not dense: a page fixed in `docs/` can be copied to the
+released versions, with its translations:
+
+```bash
+npm run backport -- docs/install/config.md --dry-run   # the differences
+npm run backport -- docs/install/config.md             # down to the oldest version
+npm run backport -- docs/install/config.md --to 26.09  # down to 26.09
+just backport docs/install/config.md 26.09
+```
+
+Translate the page first (`npm run extract-translations`, then the PO file):
+its PO file is copied too. A page missing from a version is not added, the
+links to pages missing from a version are reported, the generated pages
+(schema, OpenAPI) and the scraped API are refused: they come from the
+reference data of each version.
+
 ## Graphs
 
 Graphs are written in [mermaid](https://mermaid.js.org/) directly inside the
