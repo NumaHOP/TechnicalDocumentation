@@ -78,7 +78,7 @@ msgid "NumaHOP Vocabulary"
 msgstr ""
 
 #: docs/appendix/glossary.md:block 19 (paragraph)
-msgid "**Digitalization service provider**: The company(for external digitalization) or service (internal digitalization) doing the digitalization process."
+msgid "**Digitization service provider**: The company(for external digitization) or service (internal digitization) doing the digitization process."
 msgstr ""
 
 #: docs/appendix/glossary.md:block 20 (paragraph)
@@ -94,11 +94,11 @@ msgid "**Notice**: Bibliographic meta-datas attached to a DU."
 msgstr ""
 
 #: docs/appendix/glossary.md:block 23 (paragraph)
-msgid "**Condition Report**: A check of the state of the document after it was manipulated during the digitalization process."
+msgid "**Condition Report**: A check of the state of the document after it was manipulated during the digitization process."
 msgstr ""
 
 #: docs/appendix/glossary.md:block 24 (paragraph)
-msgid "**Delivery**: The step where the digitalized documents are deposited into NumaHOP and attached to the correct Document Unit."
+msgid "**Delivery**: The step where the digitized documents are deposited into NumaHOP and attached to the correct Document Unit."
 msgstr ""
 
 #: docs/appendix/glossary.md:block 25 (paragraph)
@@ -110,7 +110,7 @@ msgid "Grouping of Document Units"
 msgstr ""
 
 #: docs/appendix/glossary.md:block 27 (paragraph)
-msgid "**Project**: A project is usually a set of documents to be digitalized by the same provider."
+msgid "**Project**: A project is usually a set of documents to be digitized by the same provider."
 msgstr ""
 
 #: docs/appendix/glossary.md:block 28 (paragraph)
@@ -118,7 +118,7 @@ msgid "**Bundle**: A physical set of Documentary Units averaging around 20 to 50
 msgstr ""
 
 #: docs/appendix/glossary.md:block 29 (paragraph)
-msgid "**Train**: As in digitalization train. Smaller set of document for insurance reason."
+msgid "**Train**: As in digitization train. Smaller set of document for insurance reason."
 msgstr ""
 
 #: docs/appendix/glossary.md:block 30 (paragraph)

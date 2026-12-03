@@ -82,7 +82,7 @@ msgid "`exchange`: archiving and diffusion of the document units."
 msgstr ""
 
 #: versioned_docs/version-26.09/code/structure.md:block 7 (unordered list)
-msgid "`sample`: Module managing the sample mode of digitalized documents. (No reason of being a separated module refactor needed)."
+msgid "`sample`: Module managing the sample mode of digitized documents. (No reason of being a separated module refactor needed)."
 msgstr ""
 
 #: versioned_docs/version-26.09/code/structure.md:block 7 (unordered list)
