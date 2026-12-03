@@ -34,7 +34,7 @@ All definition for terms and acronyms used in this documentation.
 
 ## NumaHOP Vocabulary
 
-**Digitalization service provider**: The company(for external digitalization) or service (internal digitalization) doing the digitalization process.
+**Digitization service provider**: The company(for external digitization) or service (internal digitization) doing the digitization process.
 
 **Document Unit**: Also referred as `Doc Unit` or `DU`; A Document or part of a document for collections to be processed by NumaHOP.
 
@@ -42,18 +42,18 @@ All definition for terms and acronyms used in this documentation.
 
 **Notice**: Bibliographic meta-datas attached to a DU.
 
-**Condition Report**: A check of the state of the document after it was manipulated during the digitalization process.
+**Condition Report**: A check of the state of the document after it was manipulated during the digitization process.
 
-**Delivery**: The step where the digitalized documents are deposited into NumaHOP and attached to the correct Document Unit.
+**Delivery**: The step where the digitized documents are deposited into NumaHOP and attached to the correct Document Unit.
 
 **Import**: The step where we create the Document Unit.
 
 ### Grouping of Document Units
-**Project**: A project is usually a set of documents to be digitalized by the same provider. 
+**Project**: A project is usually a set of documents to be digitized by the same provider. 
 
 **Bundle**: A physical set of Documentary Units averaging around 20 to 50 documents.
 
-**Train**: As in digitalization train. Smaller set of document for insurance reason.
+**Train**: As in digitization train. Smaller set of document for insurance reason.
 
 All sets of grouping are not necessarily useful for all use cases. For smaller volume of documents in a project the train is not as useful.
 

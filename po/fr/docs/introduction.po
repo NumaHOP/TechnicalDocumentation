@@ -18,7 +18,7 @@ msgid "What is NumaHOP ?"
 msgstr "Qu'est ce que NumaHOP ?"
 
 #: docs/introduction.md:block 6 (paragraph)
-msgid "[NumaHOP][1] is a software solution to manage the digitalization process of documents from the import of meta-datas and condition report to the diffusion of the documents. It serves as an intermediary between the digitalization provider, the establishments and the export targets. This is mostly an automated process with occasional manual operations and verifications."
+msgid "[NumaHOP][1] is a software solution to manage the digitization process of documents from the import of meta-datas and condition report to the diffusion of the documents. It serves as an intermediary between the digitization provider, the establishments and the export targets. This is mostly an automated process with occasional manual operations and verifications."
 msgstr "[NumaHOP](https://www.numahop.fr/) est une solution logicielle pour la gestion de la chaine de numérisation. Cela comprends l'import de méta données, le constat d’état des documents, jusqu’à la diffusion en masse. Elle sert intermédiaire entre les prestataires de numérisation, les établissement et les plateformes d'exports. Ce processus est semi-automatisé avec des contrôles manuels."
 
 #: docs/introduction.md:block 7 (header)
@@ -34,15 +34,15 @@ msgid "import and convert bibliographic records into DublinCore."
 msgstr "importer des notices bibliographiques et les convertir en DublinCore."
 
 #: docs/introduction.md:block 9 (unordered list)
-msgid "inspect and validate images and bibliographic records of digitalized documents."
+msgid "inspect and validate images and bibliographic records of digitized documents."
 msgstr "visionner et valider les images et les notices des documents numérisés."
 
 #: docs/introduction.md:block 9 (unordered list)
-msgid "make condition reports for bundles sent to the digitalization provider."
+msgid "make condition reports for bundles sent to the digitization provider."
 msgstr "rédiger des constats d’états pour les documents envoyés a un prestataire de numérisation."
 
 #: docs/introduction.md:block 9 (unordered list)
-msgid "use workflow for managing digitalization projects."
+msgid "use workflow for managing digitization projects."
 msgstr "utiliser des workflow pour gérer le processus de numérisation."
 
 #: docs/introduction.md:block 9 (unordered list)

@@ -23,7 +23,7 @@ All the modules are:
 - `document`:
 - `statistics`:
 - `exchange`: archiving and diffusion of the document units.
-- `sample`: Module managing the sample mode of digitalized documents. (No reason of being a separated module refactor needed).
+- `sample`: Module managing the sample mode of digitized documents. (No reason of being a separated module refactor needed).
 - `check`: Module managing automatic checks (Not triggered or performed by users).
 - `help`: Module managing the help page content.
 - `imagemetadata`:

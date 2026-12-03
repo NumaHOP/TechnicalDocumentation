@@ -12,7 +12,7 @@ slug: /
 </div>
 
 ## What is NumaHOP ?
-[NumaHOP][1] is a software solution to manage the digitalization process of documents from the import of meta-datas and condition report to the diffusion of the documents. It serves as an intermediary between the digitalization provider, the establishments and the export targets. This is mostly an automated process with occasional manual operations and verifications.
+[NumaHOP][1] is a software solution to manage the digitization process of documents from the import of meta-datas and condition report to the diffusion of the documents. It serves as an intermediary between the digitization provider, the establishments and the export targets. This is mostly an automated process with occasional manual operations and verifications.
 
   [1]: https://www.numahop.fr/
 
@@ -21,9 +21,9 @@ slug: /
 NumaHOP is composed of modules that can:
 
 - import and convert bibliographic records into DublinCore.
-- inspect and validate images and bibliographic records of digitalized documents.
-- make condition reports for bundles sent to the digitalization provider.
-- use workflow for managing digitalization projects.
+- inspect and validate images and bibliographic records of digitized documents.
+- make condition reports for bundles sent to the digitization provider.
+- use workflow for managing digitization projects.
 - export documents to archiving services or digital libraries.
 - produce derived documents like OCR, METS, scaled down images.
 
